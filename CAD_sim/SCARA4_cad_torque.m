@@ -56,7 +56,7 @@ AMAX = [8   0.4  10 20];           % rad/s^2, m/s^2
 % Drive train / motors (ASSUMED values marked)
 N_GEAR   = [20 NaN 16 4.5];        % belt ratios (Z handled by leadscrew)
 LEAD     = 8e-3;                   % T8 lead [m/rev]          ASSUMED
-ETA_Z    = 0.6;                    % leadscrew efficiency     ASSUMED
+ETA_Z = [0.75 0.66 0.53];                    % leadscrew efficiency     ASSUMED
 J_ROTOR  = [54 54 54 54]*1e-7;     % kg*m^2 (54 g*cm^2; J3 pancake ASSUMED)
 T_RATED  = [0.40 0.40 0.40 0.13];  % holding torque [N*m] at I_RATED
 I_RATED  = [1.7 1.7 1.7 1.0];      % rated phase current [A]
