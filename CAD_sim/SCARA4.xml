@@ -1,0 +1,1573 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<SimscapeMultibodyImportXML version="2.0" xmlns="urn:mathworks:SimscapeMultibody:import" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Created by="" on="11/29/26||23:38:33" using="Simscape Multibody Link Version 7.4" from="SolidWorks 34.0.0"/>
+<ModelUnits mass="kilogram" length="meter"/>
+<DataUnits mass="kilogram" length="meter"/>
+<RootAssembly name="SCARA Robot 3D Model" uid="SCARA Robot 3D Model" version="301">
+<AssemblyFile name="SCARA Robot 3D Model.SLDASM" type="SolidWorks Assembly"/>
+<InstanceTree>
+<Instance name="tool^SCARA Robot 3D Model-2" uid="tool^SCARA Robot 3D Model-2" entityUid="tool^SCARA Robot 3D Model" rigid="true">
+<Transform>
+<Rotation>-0.15744692971558771 0.98752744990867702 7.3565447528638413e-15 -0.98752744990867702 -0.15744692971558771 -1.6119969984200821e-14 -1.4760647466448523e-14 -9.8028296610545446e-15 0.99999999999999989</Rotation>
+<Translation>0.26178534094643213 0.57046919722459899 -0.051649235855384439</Translation>
+</Transform>
+<Instance name="Gripper Mechanism_Gripper Mechanism-1" uid="Gripper Mechanism_Gripper Mechanism-1" grounded="true" entityUid="Gripper Mechanism_Gripper Mechanism" rigid="true">
+<Transform>
+<Rotation>0.98939898297679052 0.14522276847826793 -7.8043463513350632e-16 0.14522276847826793 -0.98939898297679052 1.908902621351554e-14 2.0000000000000013e-15 -1.8999999999999985e-14 -1</Rotation>
+<Translation>0.3307722007318889 0.020501607751341022 0.16522822528487394</Translation>
+</Transform>
+<Instance name="Gripper Hand Left_Gripper Hand Left-1" uid="Gripper Hand Left_Gripper Hand Left-1" grounded="true" entityUid="Gripper Hand Left_Gripper Hand Left*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0.00011448873009795024 0.053906414996113955 0.027111729424657005</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper End_Gripper End-1" uid="Gripper End_Gripper End-1" grounded="true" entityUid="Gripper End_Gripper End*:*Default">
+<Transform>
+<Rotation>0 1 0 0 0 1 1 0 0</Rotation>
+<Translation>-0.023385511269901987 0.044906414996113975 0.11411172942465697</Translation>
+</Transform>
+</Instance>
+<Instance name="Servo Motor MG996R 3D Model_Servo Motor MG996R 3D Model-1" uid="Servo Motor MG996R 3D Model_Servo Motor MG996R 3D Model-1" grounded="true" entityUid="Servo Motor MG996R 3D Model_Servo Motor MG996R 3D Model*:*Default">
+<Transform>
+<Rotation>0 0 -1 0 1 0 1 0 0</Rotation>
+<Translation>0.030662266708126995 -0.00029358500388598774 0.062361729424656995</Translation>
+</Transform>
+</Instance>
+<Instance name="Servo Holder_Servo Holder-1" uid="Servo Holder_Servo Holder-1" grounded="true" entityUid="Servo Holder_Servo Holder*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0.030662266708126967 0.030906414996113962 0.053361729424656987</Translation>
+</Transform>
+</Instance>
+<Instance name="Servo MG996R Horn_Servo MG996R Horn-1" uid="Servo MG996R Horn_Servo MG996R Horn-1" grounded="true" entityUid="Servo MG996R Horn_Servo MG996R Horn*:*Default">
+<Transform>
+<Rotation>0.46850317882351011 0 -0.88346181096426923 0 0.99999999999999989 0 0.88346181096426923 0 0.46850317882351011</Rotation>
+<Translation>0.030662266708126995 0.044906414996114002 0.052111729424656986</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper Cover_Gripper Cover-1" uid="Gripper Cover_Gripper Cover-1" grounded="true" entityUid="Gripper Cover_Gripper Cover*:*Default">
+<Transform>
+<Rotation>-1 0 0 0 -1 0 0 0 1</Rotation>
+<Translation>0.030662266708126967 0.056406414996113985 0.052111729424656986</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper rail 6mm_Gripper rail 6mm-1" uid="Gripper rail 6mm_Gripper rail 6mm-1" grounded="true" entityUid="Gripper rail 6mm_Gripper rail 6mm*:*Default">
+<Transform>
+<Rotation>0 1 0 0.56869324358606399 0 0.82254969132543099 0.82254969132543099 0 -0.56869324358606399</Rotation>
+<Translation>-0.031837733291873033 0.044906414996113975 0.075111729424656992</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper Hand Right_Gripper Hand Left-2" uid="Gripper Hand Right_Gripper Hand Left-2" grounded="true" entityUid="Gripper Hand Right_Gripper Hand Left*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0.061210044686155957 0.031906414996113991 0.027111729424657005</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper rail 6mm_Gripper rail 6mm-2" uid="Gripper rail 6mm_Gripper rail 6mm-2" grounded="true" entityUid="Gripper rail 6mm_Gripper rail 6mm*:*Default">
+<Transform>
+<Rotation>0 -1 0 0.83869490531507729 0 0.54460155691894019 -0.54460155691894019 0 0.83869490531507729</Rotation>
+<Translation>0.093162266708126967 0.044906414996113975 0.029111729424656993</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper Mechanism Slider_Gripper Mechanism Slider-1" uid="Gripper Mechanism Slider_Gripper Mechanism Slider-1" grounded="true" entityUid="Gripper Mechanism Slider_Gripper Mechanism Slider*:*Default">
+<Transform>
+<Rotation>0 1 0 1 0 0 0 0 -1</Rotation>
+<Translation>-0.020885511269902041 0.044906414996113975 0.052111729424656993</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper Mechanism Slider_Gripper Mechanism Slider-2" uid="Gripper Mechanism Slider_Gripper Mechanism Slider-2" grounded="true" entityUid="Gripper Mechanism Slider_Gripper Mechanism Slider*:*Default">
+<Transform>
+<Rotation>0 -1 0 -1 0 -1.0000000000000088e-15 1.0000000000000088e-15 0 -1</Rotation>
+<Translation>0.082210044686155975 0.044906414996114002 0.052111729424656986</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper Hand Left_Gripper Hand Left-2" uid="Gripper Hand Left_Gripper Hand Left-2" grounded="true" entityUid="Gripper Hand Left_Gripper Hand Left*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0.000114488730097978 0.031906414996113991 0.027111729424657005</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper End_Gripper End-2" uid="Gripper End_Gripper End-2" grounded="true" entityUid="Gripper End_Gripper End*:*Default">
+<Transform>
+<Rotation>0 -1 0 0 0 1 -1 0 0</Rotation>
+<Translation>0.084710044686155977 0.044906414996113975 0.11411172942465699</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper link 2_Gripper link 2-1" uid="Gripper link 2_Gripper link 2-1" grounded="true" entityUid="Gripper link 2_Gripper link 2*:*Default">
+<Transform>
+<Rotation>-0.89714759495954288 0 -0.44173090548240801 0 1 0 0.44173090548240801 0 -0.89714759495954288</Rotation>
+<Translation>0.00011448873011399296 0.03990641499611397 0.052111729424656986</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper link 1_Gripper link 1-2" uid="Gripper link 1_Gripper link 1-2" grounded="true" entityUid="Gripper link 1_Gripper link 1*:*Default">
+<Transform>
+<Rotation>0.89714759495968355 0 0.44173090548212185 0 0.99999999999999989 0 -0.44173090548212185 0 0.89714759495968366</Rotation>
+<Translation>0.061210044686154985 0.047406414996114005 0.052111729424657992</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper link 1_Gripper link 1-1" uid="Gripper link 1_Gripper link 1-1" grounded="true" entityUid="Gripper link 1_Gripper link 1*:*Default">
+<Transform>
+<Rotation>0.89714759495954488 0 0.44173090548240401 0 1 0 -0.44173090548240401 0 0.89714759495954488</Rotation>
+<Translation>0.024337473794021985 0.047406414996113977 0.040184994976631999</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper Hand Right_Gripper Hand Left-1" uid="Gripper Hand Right_Gripper Hand Left-1" grounded="true" entityUid="Gripper Hand Right_Gripper Hand Left*:*Default">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0.061210044686155957 0.053906414996113983 0.027111729424657005</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper link 2_Gripper link 2-2" uid="Gripper link 2_Gripper link 2-2" grounded="true" entityUid="Gripper link 2_Gripper link 2*:*Default">
+<Transform>
+<Rotation>-0.8971475949596841 0 0.44173090548212113 0 -0.99999999999999989 0 0.44173090548212113 0 0.89714759495968421</Rotation>
+<Translation>0.036987059622242996 0.044906414996114002 0.064038463872674978</Translation>
+</Transform>
+</Instance>
+<Instance name="Gripper to J3 connector_Gripper to J3 connector-1" uid="Gripper to J3 connector_Gripper to J3 connector-1" grounded="true" entityUid="Gripper to J3 connector_Gripper to J3 connector*:*Default">
+<Transform>
+<Rotation>0 0 1 -1 0 0 0 -1 0</Rotation>
+<Translation>0.030662266708126967 0.044906414996113975 0.017111729424656996</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="J3 Coupler_J3 Coupler-1" uid="J3 Coupler_J3 Coupler-1" grounded="true" entityUid="J3 Coupler_J3 Coupler*:*Default">
+<Transform>
+<Rotation>-0.44385616023277019 0 0.89609804654592429 0.89609804654592429 -1.8976824319835711e-14 0.44385616023277019 1.6999999999999994e-14 0.99999999999999978 8.4332670444226355e-15</Rotation>
+<Translation>0.36763085013684282 -0.019475894315767989 0.15261649586021592</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="link2^SCARA Robot 3D Model-1" uid="link2^SCARA Robot 3D Model-1" entityUid="link2^SCARA Robot 3D Model" rigid="true">
+<Transform>
+<Rotation>0.85523569287793233 -0.51823923976055997 -2.1257652639859373e-14 0.51823923976055997 0.85523569287793233 3.2455139311193055e-15 1.6498350612112968e-14 -1.3792229098800581e-14 1</Rotation>
+<Translation>-0.13983418542866519 0.036625808726868284 -0.051649235855394354</Translation>
+</Transform>
+<Instance name="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm-1" uid="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm-1" grounded="true" entityUid="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm*:*Default">
+<Transform>
+<Rotation>0.49290129867781102 2.6203589024020949e-16 0.8700852313203159 0.8700852313203159 -1.8537445815652229e-14 -0.49290129867781102 1.6000000000000001e-14 1 -9.3651246748784036e-15</Rotation>
+<Translation>0.3676308501368391 -0.019475894315844997 0.178616495860216</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Pulley - Parametric_GT2 Pulley - Parametric-1" uid="GT2 Pulley - Parametric_GT2 Pulley - Parametric-1" grounded="true" entityUid="GT2 Pulley - Parametric_GT2 Pulley - Parametric*:*Default">
+<Transform>
+<Rotation>0.52924470024757408 0 0.84846923766266014 0.84846923766266014 -1.9000000000000001e-14 -0.52924470024757408 1.6000000000000008e-14 1 -9.9999999999999968e-15</Rotation>
+<Translation>0.25617358760478598 0.069313342807023032 0.18881649586021804</Translation>
+</Transform>
+</Instance>
+<Instance name="J2 Coupler_J2 Coupler-1" uid="J2 Coupler_J2 Coupler-1" grounded="true" entityUid="J2 Coupler_J2 Coupler*:*Default">
+<Transform>
+<Rotation>0.14852704326335403 0 0.9889083463190339 0.9889083463190339 -1.9208403949092166e-14 -0.14852704326335403 1.8999999999999998e-14 1 -2.8220138220037205e-15</Rotation>
+<Translation>0.26086652497455703 0.06557484861237306 0.20961649586021797</Translation>
+</Transform>
+</Instance>
+<Instance name="NEMA 17 Stepper L24mm - 20mm shaft_NEMA 17 Stepper L24mm - 20mm shaft-1" uid="NEMA 17 Stepper L24mm - 20mm shaft_NEMA 17 Stepper L24mm - 20mm shaft-1" grounded="true" entityUid="NEMA 17 Stepper L24mm - 20mm shaft_NEMA 17 Stepper L24mm - 20mm shaft*:*Default">
+<Transform>
+<Rotation>0.78215622829511311 1.262674300449809e-16 -0.62308236577451215 -0.62308236577451215 -1.9100587333050047e-14 -0.78215622829511311 -1.1999999999999996e-14 1 -1.4860968337607153e-14</Rotation>
+<Translation>0.25617358760478598 0.069313342807024031 0.14661649586021799</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Pulley - 90 teeth - J3_GT2 Pulley - Parametric-1" uid="GT2 Pulley - 90 teeth - J3_GT2 Pulley - Parametric-1" grounded="true" entityUid="GT2 Pulley - 90 teeth - J3_GT2 Pulley - Parametric*:*Default">
+<Transform>
+<Rotation>-0.89609804654601799 3.8824975213666447e-16 -0.44385616023258101 -0.44385616023258101 -1.880769175330885e-14 0.89609804654601799 -8.0000000000000069e-15 1 1.7025862884374339e-14</Rotation>
+<Translation>0.3676308501368391 -0.01947589431584501 0.18881649586021598</Translation>
+</Transform>
+</Instance>
+<Instance name="Arm 2 Cover_Arm 2 Cover-1" uid="Arm 2 Cover_Arm 2 Cover-1" grounded="true" entityUid="Arm 2 Cover_Arm 2 Cover*:*Default">
+<Transform>
+<Rotation>0.78215622829510467 1.2626743004481188e-16 -0.6230823657745227 -0.6230823657745227 -1.9100587333049918e-14 -0.78215622829510467 -1.199999999999999e-14 1 -1.4860968337606986e-14</Rotation>
+<Translation>0.37349702184905204 -0.024149012059159009 0.17061649586021599</Translation>
+</Transform>
+</Instance>
+<Instance name="Arm 2_Arm 2-1" uid="Arm 2_Arm 2-1" grounded="true" entityUid="Arm 2_Arm 2*:*Default">
+<Transform>
+<Rotation>0.78215622829510301 -1.2626743004478526e-16 0.62308236577452492 -0.62308236577452492 1.9100587333049899e-14 0.78215622829510301 -1.1999999999999998e-14 -1 1.4860968337606961e-14</Rotation>
+<Translation>0.37349702184905204 -0.024149012059160993 0.20961649586021597</Translation>
+</Transform>
+</Instance>
+<Instance name="Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm-1" uid="Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm-1" grounded="true" entityUid="Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm*:*Default">
+<Transform>
+<Rotation>-0.99999994457840669 0 0.00033293120004102006 -0.00033293120004102006 1.899999789397951e-14 -0.99999994457840669 0 -1 -1.8999998946989729e-14</Rotation>
+<Translation>0.3676308501368391 -0.019475894315844997 0.178616495860216</Translation>
+</Transform>
+</Instance>
+<Instance name="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm-2" uid="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm-2" grounded="true" entityUid="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm*:*Default">
+<Transform>
+<Rotation>-0.90836961547916328 0 -0.41816819782742615 0.41816819782742615 1.9022917390808902e-14 -0.90836961547916328 8.0000000000000022e-15 -1 -1.7259022694104107e-14</Rotation>
+<Translation>0.36763085013683905 -0.019475894315845024 0.17061649586021599</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Belt 400mm 2_GT2 Belt 400mm-1" uid="GT2 Belt 400mm 2_GT2 Belt 400mm-1" grounded="true" entityUid="GT2 Belt 400mm 2_GT2 Belt 400mm*:*Default">
+<Transform>
+<Rotation>0.78215622829510467 1.2626743004481188e-16 -0.6230823657745227 -0.6230823657745227 -1.9100587333049918e-14 -0.78215622829510467 -1.199999999999999e-14 1 -1.4860968337606986e-14</Rotation>
+<Translation>0.3676308501368391 -0.019475894315850034 0.18881649586021598</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="base^SCARA Robot 3D Model-1" uid="base^SCARA Robot 3D Model-1" grounded="true" entityUid="base^SCARA Robot 3D Model" rigid="true">
+<Transform>
+<Rotation>1 0 0 0 1 0 0 0 1</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+<Instance name="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft-1" uid="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft-1" grounded="true" entityUid="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft*:*Default">
+<Transform>
+<Rotation>-0.71210381396746902 0.70207418278482803 -1.2035557419169235e-16 0.70207418278482803 0.71210381396746902 1.6970135961027564e-14 1.1999999999999999e-14 1.1999999999999999e-14 -0.99999999999999978</Rotation>
+<Translation>-0.089368977006907005 -0.00015607441370000001 0.063026147736675003</Translation>
+</Transform>
+</Instance>
+<Instance name="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm-2" uid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm-2" grounded="true" entityUid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm*:*Default">
+<Transform>
+<Rotation>0.79904168553026655 -1.4146125071558816e-16 0.60127563129146566 0.60127563129146566 -1.810644901807701e-14 -0.79904168553026655 1.0999999999999994e-14 1 -1.4382750339544797e-14</Rotation>
+<Translation>-0.036499999999999998 0 -0.0074999999999999997</Translation>
+</Transform>
+</Instance>
+<Instance name="Thrust Bearing - 40x60x13_Thrust Bearing - 40x60x13-2" uid="Thrust Bearing - 40x60x13_Thrust Bearing - 40x60x13-2" grounded="true" entityUid="Thrust Bearing - 40x60x13_Thrust Bearing - 40x60x13*:*Default">
+<Transform>
+<Rotation>0.8675021812430902 0 0.49743337798993809 0.49743337798993809 -1.8022981022216792e-14 -0.8675021812430902 9.0000000000000011e-15 1 -1.5615039262375624e-14</Rotation>
+<Translation>0.042500000000000003 0 0.01</Translation>
+</Transform>
+</Instance>
+<Instance name="Base_Base-1" uid="Base_Base-1" grounded="true" entityUid="Base_Base*:*Default">
+<Transform>
+<Rotation>1 0 0 0 -1.7999999999999999e-14 -1 0 1 -1.7999999999999999e-14</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+</Instance>
+<Instance name="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm-1" uid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm-1" grounded="true" entityUid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm*:*Default">
+<Transform>
+<Rotation>0.72117615551385383 3.3861459966753965e-16 0.69275172516440386 0.69275172516440386 -1.7674731553044205e-14 -0.72117615551385383 1.1999999999999996e-14 1 -1.298117079924937e-14</Rotation>
+<Translation>-0.036499999999999998 0 0.0030000000000000001</Translation>
+</Transform>
+</Instance>
+<Instance name="Thrust Bearing - 40x60x13_Thrust Bearing - 40x60x13-1" uid="Thrust Bearing - 40x60x13_Thrust Bearing - 40x60x13-1" grounded="true" entityUid="Thrust Bearing - 40x60x13_Thrust Bearing - 40x60x13*:*Default">
+<Transform>
+<Rotation>0.83716910433122438 -1.2976581989464191e-16 0.54694413860398527 0.54694413860398527 -1.8084779352481254e-14 -0.83716910433122438 1.0000000000000005e-14 1 -1.5069043877962036e-14</Rotation>
+<Translation>0.042500000000000003 0 -0.012999999999999999</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Belt 300mm 2_GT2 Belt 400mm-1" uid="GT2 Belt 300mm 2_GT2 Belt 400mm-1" grounded="true" entityUid="GT2 Belt 300mm 2_GT2 Belt 400mm*:*Default">
+<Transform>
+<Rotation>1 0 -2.0000000000000002e-15 -2.0000000000000002e-15 -1.7999999999999999e-14 -1 0 1 -1.7999999999999999e-14</Rotation>
+<Translation>0.042500000000000003 0 -0.0172</Translation>
+</Transform>
+</Instance>
+<Instance name="Micro switch_Micro switch-1" uid="Micro switch_Micro switch-1" grounded="true" entityUid="Micro switch_Micro switch*:*Default">
+<Transform>
+<Rotation>0.88294759285892721 0.46947156278589008 0 0.46947156278589008 -0.88294759285892721 1.6999986395171032e-14 8.0000000000000022e-15 -1.5000000000000002e-14 -0.99999999999999978</Rotation>
+<Translation>-0.0087410590573300008 -0.0025547267960770001 0.016</Translation>
+</Transform>
+</Instance>
+<Instance name="Ball Bearing 35x47x7mm_Ball Bearing 30x42x7mm-1" uid="Ball Bearing 35x47x7mm_Ball Bearing 30x42x7mm-1" grounded="true" entityUid="Ball Bearing 35x47x7mm_Ball Bearing 30x42x7mm*:*Default">
+<Transform>
+<Rotation>0.84153909339270383 -2.3265868911790615e-16 0.54019621832421794 0.54019621832421794 -1.8149347005990027e-14 -0.84153909339270383 9.9999999999999984e-15 1 -1.5147703681068667e-14</Rotation>
+<Translation>0.042500000000000003 0 0</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Pulley - Parametric_GT2 Pulley - Parametric-1" uid="GT2 Pulley - Parametric_GT2 Pulley - Parametric-1" grounded="true" entityUid="GT2 Pulley - Parametric_GT2 Pulley - Parametric*:*Default">
+<Transform>
+<Rotation>-1 0 -4.0000000000000003e-15 4.0000000000000003e-15 1.7999999999999999e-14 -1 0 -1 -1.7999999999999999e-14</Rotation>
+<Translation>-0.069256775442503998 0.032295412408101999 -0.019699999999999</Translation>
+</Transform>
+</Instance>
+<Instance name="Arduino Mega case p2_Arduino UNO case p2-1" uid="Arduino Mega case p2_Arduino UNO case p2-1" grounded="true" entityUid="Arduino Mega case p2_Arduino UNO case p2*:*Default">
+<Transform>
+<Rotation>1 0 0 0 -1.7999999999999999e-14 -1 0 1 -1.7999999999999999e-14</Rotation>
+<Translation>-0.15049999999999999 0.059999999999999998 0.0080000000000009994</Translation>
+</Transform>
+</Instance>
+<Instance name="Arduino Mega case_Arduino UNO case p1-1" uid="Arduino Mega case_Arduino UNO case p1-1" grounded="true" entityUid="Arduino Mega case_Arduino UNO case p1*:*Default">
+<Transform>
+<Rotation>1 0 0 0 -1.7999999999999999e-14 -1 0 1 -1.7999999999999999e-14</Rotation>
+<Translation>-0.14999999999999999 0.060000000000000997 -0.032499999999999002</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Belt 200mm_GT2 Belt 400mm-1" uid="GT2 Belt 200mm_GT2 Belt 400mm-1" grounded="true" entityUid="GT2 Belt 200mm_GT2 Belt 400mm*:*Default">
+<Transform>
+<Rotation>0.71210381396746703 0 -0.70207418278483003 -0.70207418278483003 -1.7999999999999999e-14 -0.71210381396746703 -1.3e-14 1 -1.3e-14</Rotation>
+<Translation>-0.036499999999999998 1.0000000000000001e-15 -0.025700000000000001</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Pulley - 22 - 80 teeth_GT2 Pulley - Parametric-1" uid="GT2 Pulley - 22 - 80 teeth_GT2 Pulley - Parametric-1" grounded="true" entityUid="GT2 Pulley - 22 - 80 teeth_GT2 Pulley - Parametric*:*Default">
+<Transform>
+<Rotation>0.86959160270039793 0 0.49377165219659297 0.49377165219659297 -1.8055356868536179e-14 -0.86959160270039793 8.9999999999999979e-15 1 -1.5652648848607161e-14</Rotation>
+<Translation>-0.036499999999999998 0 -0.026700000000000002</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="z_carriage^SCARA Robot 3D Model-1" uid="z_carriage^SCARA Robot 3D Model-1" entityUid="z_carriage^SCARA Robot 3D Model" rigid="true">
+<Transform>
+<Rotation>0.31598183420231851 -0.94876523990613115 -1.1713870507694234e-14 0.94876523990613115 0.31598183420231851 -1.3733752948382873e-14 1.6731477699513677e-14 -6.7740967153503536e-15 1.0000000000000002</Rotation>
+<Translation>0.029070772046400038 -0.040322522696009659 -0.051649235855394708</Translation>
+</Transform>
+<Instance name="Z-axis Mount Platform_Z-axis Mount Platform-1" uid="Z-axis Mount Platform_Z-axis Mount Platform-1" grounded="true" entityUid="Z-axis Mount Platform_Z-axis Mount Platform*:*Default">
+<Transform>
+<Rotation>0.287608985142003 1.0104567953719077e-15 0.95774791655507507 -0.95774791655507507 1.5965178507979007e-14 0.287608985142003 -1.5000000000000002e-14 -1.0000000000000002 5.559491678827122e-15</Rotation>
+<Translation>0.042500000000000003 -5.0029425047171117e-15 0.27361649586021614</Translation>
+</Transform>
+</Instance>
+<Instance name="Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm-1" uid="Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm-1" grounded="true" entityUid="Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm*:*Default">
+<Transform>
+<Rotation>0.83735115270239424 4.843619846149437e-15 0.54666538857693514 0.54666538857693514 -1.0209291202925085e-16 -0.83735115270239424 -4.0000000000000035e-15 1 -2.7333269428846738e-15</Rotation>
+<Translation>0.26086652497455898 0.065574848612376002 0.23161649586021504</Translation>
+</Transform>
+</Instance>
+<Instance name="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft-1" uid="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft-1" grounded="true" entityUid="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft*:*Default">
+<Transform>
+<Rotation>-0.28760898514198102 0.95774791655508174 -4.8314311090938508e-16 0.95774791655508174 0.28760898514198102 1.5516654688894147e-14 1.5000000000000002e-14 4.0000000000000019e-15 -1.0000000000000004</Rotation>
+<Translation>-0.00029999010770300275 -0.02168737410879 0.33464264359689111</Translation>
+</Transform>
+</Instance>
+<Instance name="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm-2" uid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm-2" grounded="true" entityUid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm*:*Default">
+<Transform>
+<Rotation>0.94795231748225184 -4.2987412888291465e-15 0.31841231725551689 -0.31841231725551689 -2.3554920126423765e-16 0.94795231748225184 -3.9999999999999995e-15 -1 -1.5920615862775833e-15</Rotation>
+<Translation>0.17466921248460196 0.039690039949596002 0.2356164958602161</Translation>
+</Transform>
+</Instance>
+<Instance name="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm-2" uid="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm-2" grounded="true" entityUid="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm*:*Default">
+<Transform>
+<Rotation>0.83735115270090799 7.0335570452469596e-16 0.54666538857921199 0.54666538857921199 -1.7540813649944613e-14 -0.83735115270090799 9.0000000000000027e-15 1.0000000000000002 -1.5072320748616341e-14</Rotation>
+<Translation>0.26086652497455698 0.065574848612373005 0.23861649586021805</Translation>
+</Transform>
+</Instance>
+<Instance name="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm-1" uid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm-1" grounded="true" entityUid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm*:*Default">
+<Transform>
+<Rotation>0.95134561729705314 -4.3165915705924857e-16 0.30812581269619216 -0.30812581269619216 1.813980758008275e-14 0.95134561729705314 -5.9999999999999997e-15 -1.0000000000000002 1.7124221111346954e-14</Rotation>
+<Translation>0.17466921248459999 0.039690039949592006 0.24461649586021711</Translation>
+</Transform>
+</Instance>
+<Instance name="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm-2" uid="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm-2" grounded="true" entityUid="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm*:*Default">
+<Transform>
+<Rotation>0.97319354706405092 1.3603078614431425e-16 0.22998765174002495 0.22998765174002495 -1.7967852847808053e-14 -0.97319354706405092 3.9999999999999979e-15 1 -1.7517483847152907e-14</Rotation>
+<Translation>0.065008339680116004 0.041828514733901 0.2386164958602171</Translation>
+</Transform>
+</Instance>
+<Instance name="Micro switch_Micro switch-1" uid="Micro switch_Micro switch-1" grounded="true" entityUid="Micro switch_Micro switch*:*Default">
+<Transform>
+<Rotation>0.71061697776210198 0.70357907225574601 5.6638221055777493e-15 0.70357907225574601 -0.71061697776210198 1.3860444279924286e-15 5.0000000000000039e-15 2.9999999999999935e-15 -1</Rotation>
+<Translation>0.21299464509803803 0.041222814866270996 0.22861649586021809</Translation>
+</Transform>
+</Instance>
+<Instance name="Arm 1_Arm 1-1" uid="Arm 1_Arm 1-1" grounded="true" entityUid="Arm 1_Arm 1*:*Default">
+<Transform>
+<Rotation>0.95774791655507507 -5.9673441630346569e-15 0.287608985142003 0.287608985142003 -9.9019354470396789e-16 -0.95774791655507507 6.0000000000000028e-15 1.0000000000000004 7.6790599429694687e-16</Rotation>
+<Translation>0.26086652497455598 0.065574848612375003 0.22861649586021809</Translation>
+</Transform>
+</Instance>
+<Instance name="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm-1" uid="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm-1" grounded="true" entityUid="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm*:*Default">
+<Transform>
+<Rotation>0.83735115270090799 3.2375544509228089e-16 0.54666538857921199 0.54666538857921199 -1.8788635991453365e-14 -0.83735115270090799 1.0000000000000005e-14 1 -1.590967190131725e-14</Rotation>
+<Translation>0.26086652497455692 0.065574848612372991 0.21661649586021808</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Pulley - 92 teeth - J2_GT2 Pulley - Parametric-1" uid="GT2 Pulley - 92 teeth - J2_GT2 Pulley - Parametric-1" grounded="true" entityUid="GT2 Pulley - 92 teeth - J2_GT2 Pulley - Parametric*:*Default">
+<Transform>
+<Rotation>0.98890834631903468 -6.359571038871947e-15 -0.14852704326334695 -0.14852704326334695 -1.9459949716820883e-15 -0.98890834631903468 6.000000000000002e-15 1 -2.8689789522181527e-15</Rotation>
+<Translation>0.26086652497455498 0.065574848612379 0.24681649586021809</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Pulley - 23 - 80 teeth_GT2 Pulley - Parametric-1" uid="GT2 Pulley - 23 - 80 teeth_GT2 Pulley - Parametric-1" grounded="true" entityUid="GT2 Pulley - 23 - 80 teeth_GT2 Pulley - Parametric*:*Default">
+<Transform>
+<Rotation>-0.99758108086875263 -2.5061723425720445e-16 0.069512495946636971 -0.069512495946636971 1.7982536728277477e-14 -0.99758108086875263 -1.000000000000002e-15 -1.0000000000000004 -1.7956459455637552e-14</Rotation>
+<Translation>0.17466921248459999 0.039690039949592006 0.2638164958602171</Translation>
+</Transform>
+</Instance>
+<Instance name="Arm 1 Cover_Arm 1 Cover-1" uid="Arm 1 Cover_Arm 1 Cover-1" grounded="true" entityUid="Arm 1 Cover_Arm 1 Cover*:*Default">
+<Transform>
+<Rotation>0.95774791655507507 5.6918872567323867e-15 -0.287608985142003 0.287608985142003 1.9074746163695558e-15 0.95774791655507507 6.0000000000000028e-15 -1.0000000000000002 1.8984192225813051e-16</Rotation>
+<Translation>0.26086652497455598 0.065574848612375017 0.27361649586021813</Translation>
+</Transform>
+</Instance>
+<Instance name="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm-3" uid="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm-3" grounded="true" entityUid="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm*:*Default">
+<Transform>
+<Rotation>0.83716910433122405 7.0740328443659615e-16 0.54694413860398594 0.54694413860398594 -1.7537835213877264e-14 -0.83716910433122405 8.9999999999999995e-15 1.0000000000000004 -1.5069043877962036e-14</Rotation>
+<Translation>0.019991660319885002 -0.041828514733909999 0.23861649586021605</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Pulley - Parametric_GT2 Pulley - Parametric-1" uid="GT2 Pulley - Parametric_GT2 Pulley - Parametric-1" grounded="true" entityUid="GT2 Pulley - Parametric_GT2 Pulley - Parametric*:*Default">
+<Transform>
+<Rotation>-0.90713258800369123 -3.8534174915573798e-16 -0.4208449450590151 0.4208449450590151 1.8178771140401062e-14 -0.90713258800369123 8.0000000000000069e-15 -1 -1.6328386584066438e-14</Rotation>
+<Translation>0.032922520834450006 -0.0028760898514250052 0.2638164958602161</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Belt 300mm_GT2 Belt 400mm-1" uid="GT2 Belt 300mm_GT2 Belt 400mm-1" grounded="true" entityUid="GT2 Belt 300mm_GT2 Belt 400mm*:*Default">
+<Transform>
+<Rotation>0.95774791655510705 -5.6918872567323898e-15 0.28760898514189698 0.28760898514189698 -1.9074746163695952e-15 -0.95774791655510705 6.0000000000000028e-15 1.0000000000000002 -1.8984192225883259e-16</Rotation>
+<Translation>0.26086652497456303 0.065574848612347011 0.24781649586021809</Translation>
+</Transform>
+</Instance>
+<Instance name="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm-1" uid="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm-1" grounded="true" entityUid="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm*:*Default">
+<Transform>
+<Rotation>0.78751224184467783 0 0.61629900936539694 0.61629900936539694 -1.7942448662013509e-14 -0.78751224184467783 1.0999999999999999e-14 1 -1.4175220353204197e-14</Rotation>
+<Translation>0.00067148526609500311 0.022508339680111004 0.2386164958602171</Translation>
+</Transform>
+</Instance>
+<Instance name="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm-4" uid="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm-4" grounded="true" entityUid="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm*:*Default">
+<Transform>
+<Rotation>0.83716910433122405 7.0740328443659615e-16 0.54694413860398594 0.54694413860398594 -1.7537835213877264e-14 -0.83716910433122405 8.9999999999999995e-15 1.0000000000000004 -1.5069043877962036e-14</Rotation>
+<Translation>0.084328514733906013 -0.022508339680120004 0.23861649586021605</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Belt 400mm_GT2 Belt 400mm-1" uid="GT2 Belt 400mm_GT2 Belt 400mm-1" grounded="true" entityUid="GT2 Belt 400mm_GT2 Belt 400mm*:*Default">
+<Transform>
+<Rotation>0.95774791655507396 -1.421895926828438e-15 0.28760898514200706 0.28760898514200706 -1.6126694151199122e-14 -0.95774791655507396 6.0000000000000013e-15 1.0000000000000002 -1.5036357679739178e-14</Rotation>
+<Translation>0.17466921248459999 0.039690039949591999 0.2578164958602171</Translation>
+</Transform>
+</Instance>
+</Instance>
+<Instance name="column^SCARA Robot 3D Model-1" uid="column^SCARA Robot 3D Model-1" entityUid="column^SCARA Robot 3D Model" rigid="true">
+<Transform>
+<Rotation>0.31598183420231651 -0.94876523990613171 -1.652249042298152e-14 0.94876523990613171 0.31598183420231651 -1.2729017024586245e-14 1.7297655720544713e-14 -1.1653826442985552e-14 0.99999999999999989</Rotation>
+<Translation>0.029070772046401922 -0.040322522696010742 -7.3571047555811149e-16</Translation>
+</Transform>
+<Instance name="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm-2" uid="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm-2" grounded="true" entityUid="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm*:*Default">
+<Transform>
+<Rotation>0.83716910433122393 0 0.54694413860398605 0.54694413860398605 -1.7999999999999996e-14 -0.83716910433122393 9.9999999999999953e-15 0.99999999999999978 -1.4999999999999996e-14</Rotation>
+<Translation>0.084328514733904986 -0.022508339680115994 0.024999999999999994</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm-1" uid="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm-1" grounded="true" entityUid="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm*:*Default">
+<Transform>
+<Rotation>-0.9818831626544593 -2.0644392797704622e-16 -0.18948734758731703 -0.18948734758731703 -2.0039840292435735e-14 0.9818831626544593 -3.9999999999999987e-15 0.99999999999999978 1.9637663253089184e-14</Rotation>
+<Translation>0.065008339680116004 0.041828514733904996 0.025000000000000997</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod Clamp_Smooth Rod Clamp-4" uid="Smooth Rod Clamp_Smooth Rod Clamp-4" grounded="true" entityUid="Smooth Rod Clamp_Smooth Rod Clamp*:*Default">
+<Transform>
+<Rotation>-0.88060031018748286 8.316245733725666e-16 0.47385978273927093 0.47385978273927093 -1.7447505451792387e-14 0.88060031018748286 8.9999999999999995e-15 1 1.497020527318721e-14</Rotation>
+<Translation>0.06500833968011599 0.04182851473390399 0.040999999999999988</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm-4" uid="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm-4" grounded="true" entityUid="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm*:*Default">
+<Transform>
+<Rotation>0.83716910433122393 0 0.54694413860398605 0.54694413860398605 -1.7999999999999996e-14 -0.83716910433122393 9.9999999999999953e-15 0.99999999999999978 -1.4999999999999996e-14</Rotation>
+<Translation>0.00067148526609500311 0.022508339680115997 0.024999999999999998</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm-3" uid="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm-3" grounded="true" entityUid="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm*:*Default">
+<Transform>
+<Rotation>0.83716910433122393 0 0.54694413860398605 0.54694413860398605 -1.7999999999999996e-14 -0.83716910433122393 9.9999999999999953e-15 0.99999999999999978 -1.4999999999999996e-14</Rotation>
+<Translation>0.019991660319883996 -0.041828514733905003 0.024999999999998992</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod Clamp_Smooth Rod Clamp-1" uid="Smooth Rod Clamp_Smooth Rod Clamp-1" grounded="true" entityUid="Smooth Rod Clamp_Smooth Rod Clamp*:*Default">
+<Transform>
+<Rotation>0.47385978273921697 0 0.88060031018751184 0.88060031018751184 -1.8131380649558026e-14 -0.47385978273921697 1.5999999999999995e-14 1 -8.5294760893059024e-15</Rotation>
+<Translation>0.084328514733905985 -0.022508339680112982 0.040999999999998989</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod Clamp_Smooth Rod Clamp-2" uid="Smooth Rod Clamp_Smooth Rod Clamp-2" grounded="true" entityUid="Smooth Rod Clamp_Smooth Rod Clamp*:*Default">
+<Transform>
+<Rotation>0.88060031018745977 1.0561676670696464e-15 -0.47385978273931395 -0.47385978273931395 -1.7030224380126475e-14 -0.88060031018745977 -8.9999999999999948e-15 1 -1.4496345490447503e-14</Rotation>
+<Translation>0.019991660319882996 -0.041828514733906988 0.040999999999998989</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod Clamp_Smooth Rod Clamp-3" uid="Smooth Rod Clamp_Smooth Rod Clamp-3" grounded="true" entityUid="Smooth Rod Clamp_Smooth Rod Clamp*:*Default">
+<Transform>
+<Rotation>-0.47385978273922691 0 -0.88060031018750662 -0.88060031018750662 -1.8131380649558105e-14 0.47385978273922691 -1.5999999999999992e-14 1 8.5294760893060839e-15</Rotation>
+<Translation>0.00067148526609399697 0.022508339680114994 0.040999999999999988</Translation>
+</Transform>
+</Instance>
+<Instance name="Z-axis Top Plate_Z-axis Top Plate-1" uid="Z-axis Top Plate_Z-axis Top Plate-1" grounded="true" entityUid="Z-axis Top Plate_Z-axis Top Plate*:*Default">
+<Transform>
+<Rotation>-0.28760898514201788 -9.7400055885269169e-16 0.95774791655507063 0.95774791655507063 -1.9086579042647557e-14 0.28760898514201788 1.7999999999999993e-14 1 6.4223186342534118e-15</Rotation>
+<Translation>0.042499999999999996 -7.0082828429463007e-15 0.42499999999999988</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod Clamp_Smooth Rod Clamp-5" uid="Smooth Rod Clamp_Smooth Rod Clamp-5" grounded="true" entityUid="Smooth Rod Clamp_Smooth Rod Clamp*:*Default">
+<Transform>
+<Rotation>0.88060031018747853 0 -0.47385978273927865 -0.47385978273927865 -1.6973645669053049e-14 -0.88060031018747853 -7.9999999999999975e-15 0.99999999999999978 -1.4970205273187131e-14</Rotation>
+<Translation>0.019991660319883992 -0.041828514733911998 0.41099999999999892</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod Clamp_Smooth Rod Clamp-6" uid="Smooth Rod Clamp_Smooth Rod Clamp-6" grounded="true" entityUid="Smooth Rod Clamp_Smooth Rod Clamp*:*Default">
+<Transform>
+<Rotation>0.47385978273928914 4.0316254889122307e-16 0.88060031018747309 0.88060031018747309 -1.7250780339371162e-14 -0.47385978273928914 1.4999999999999996e-14 1 -8.5294760893072025e-15</Rotation>
+<Translation>0.084328514733904986 -0.022508339680123987 0.41099999999999992</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod Clamp_Smooth Rod Clamp-7" uid="Smooth Rod Clamp_Smooth Rod Clamp-7" grounded="true" entityUid="Smooth Rod Clamp_Smooth Rod Clamp*:*Default">
+<Transform>
+<Rotation>-0.88060031018747409 -6.4476173532216402e-16 0.47385978273928714 0.47385978273928714 -2.0191157242364683e-14 0.88060031018747409 9.0000000000000011e-15 0.99999999999999978 1.8085865986488764e-14</Rotation>
+<Translation>0.065008339680116004 0.041828514733897995 0.41100000000000086</Translation>
+</Transform>
+</Instance>
+<Instance name="Lead Screw D8mm L380mm_Lead Screw D8mm L380mm-1" uid="Lead Screw D8mm L380mm_Lead Screw D8mm L380mm-1" grounded="true" entityUid="Lead Screw D8mm L380mm_Lead Screw D8mm L380mm*:*Default">
+<Transform>
+<Rotation>0.85129451066606976 -4.729905324927778e-16 0.52468815129543089 0.52468815129543089 -1.82915237029776e-14 -0.85129451066606976 9.9999999999999937e-15 1 -1.5323301191989253e-14</Rotation>
+<Translation>0.074105681246317986 0.0094910965096859992 0.032999999999999988</Translation>
+</Transform>
+</Instance>
+<Instance name="Micro switch_Micro switch-1" uid="Micro switch_Micro switch-1" grounded="true" entityUid="Micro switch_Micro switch*:*Default">
+<Transform>
+<Rotation>0.95774791655507063 3.8743278271204804e-14 -0.28760898514201788 0.28760898514201788 3.0922907192376609e-14 0.95774791655507063 4.5999999999999987e-14 -1 1.8473434992668499e-14</Rotation>
+<Translation>0.017169275268154996 -0.013871441329604002 0.41199999999999987</Translation>
+</Transform>
+</Instance>
+<Instance name="Top cover_Top cover-1" uid="Top cover_Top cover-1" grounded="true" entityUid="Top cover_Top cover*:*Default">
+<Transform>
+<Rotation>0.95774791655507474 1.6948473066555451e-16 0.28760898514200395 0.28760898514200395 -1.7949104215690575e-14 -0.95774791655507474 4.9999999999999976e-15 1 -1.7239462497991342e-14</Rotation>
+<Translation>0.042500000000000003 -6.9944050551384862e-15 0.40199999999999991</Translation>
+</Transform>
+</Instance>
+<Instance name="GT2 Pulley - 110 teeth - J1_GT2 Pulley - Parametric-1" uid="GT2 Pulley - 110 teeth - J1_GT2 Pulley - Parametric-1" grounded="true" entityUid="GT2 Pulley - 110 teeth - J1_GT2 Pulley - Parametric*:*Default">
+<Transform>
+<Rotation>-0.95774791655507219 -1.6948473066570757e-16 0.28760898514201305 -0.28760898514201305 1.7949104215690524e-14 -0.95774791655507219 -4.9999999999999945e-15 -0.99999999999999978 -1.7239462497991295e-14</Rotation>
+<Translation>0.042500000000000003 0 -0.011199999999999996</Translation>
+</Transform>
+</Instance>
+<Instance name="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft-1" uid="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft-1" grounded="true" entityUid="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft*:*Default">
+<Transform>
+<Rotation>-0.28760898514199007 0.95774791655507896 5.6952576677465027e-16 0.95774791655507896 0.28760898514199007 1.896511640884336e-14 1.7999999999999996e-14 5.9999999999999965e-15 -0.99999999999999989</Rotation>
+<Translation>0.040883170304165994 -0.0093201877476880024 0.49402614773667497</Translation>
+</Transform>
+</Instance>
+<Instance name="Z-axis Bottom Plate_Z-axis Bottom Plate-1" uid="Z-axis Bottom Plate_Z-axis Bottom Plate-1" grounded="true" entityUid="Z-axis Bottom Plate_Z-axis Bottom Plate*:*Default">
+<Transform>
+<Rotation>-0.28760898514202304 0 0.95774791655506897 0.95774791655506908 -1.7770655291455814e-14 0.28760898514202304 1.7e-14 0.99999999999999978 5.1769617325564135e-15</Rotation>
+<Translation>0.042499999999999996 -1.0061396160665481e-15 0.030999999999998997</Translation>
+</Transform>
+</Instance>
+<Instance name="J1 coupler_J1 coupler-1" uid="J1 coupler_J1 coupler-1" grounded="true" entityUid="J1 coupler_J1 coupler*:*Default">
+<Transform>
+<Rotation>0.28760898514201599 0 -0.95774791655507108 -0.95774791655507108 -1.6730188446566285e-14 -0.28760898514201599 -1.6000000000000001e-14 0.99999999999999978 -4.8893527474142685e-15</Rotation>
+<Translation>0.042500000000000003 0 0.022999999999998997</Translation>
+</Transform>
+</Instance>
+<Instance name="Smooth Rod Clamp_Smooth Rod Clamp-8" uid="Smooth Rod Clamp_Smooth Rod Clamp-8" grounded="true" entityUid="Smooth Rod Clamp_Smooth Rod Clamp*:*Default">
+<Transform>
+<Rotation>-0.47385978273927531 6.4818096138058077e-16 -0.88060031018748042 -0.88060031018748042 -1.9653805125109304e-14 0.47385978273927531 -1.700000000000001e-14 0.99999999999999978 9.8839361822337126e-15</Rotation>
+<Translation>0.00067148526609499964 0.022508339680108992 0.41099999999999987</Translation>
+</Transform>
+</Instance>
+<Instance name="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm-1" uid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm-1" grounded="true" entityUid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm*:*Default">
+<Transform>
+<Rotation>0.61970397260835886 0 0.7848356428790797 0.7848356428790797 -1.7900293246305576e-14 -0.61970397260835886 1.3999999999999994e-14 0.99999999999999978 -1.1154671506950459e-14</Rotation>
+<Translation>0.074105681246317001 0.0094910965096859992 0.033999999999999989</Translation>
+</Transform>
+</Instance>
+<Instance name="Base cover_Base cover-1" uid="Base cover_Base cover-1" entityUid="Base cover_Base cover*:*Default">
+<Transform>
+<Rotation>0.95774791655507485 1.9865664524054871e-16 -0.28760898514200389 0.28760898514200389 1.6723180638936879e-14 0.95774791655507485 5.0000000000000008e-15 -0.99999999999999978 1.5959455978986616e-14</Rotation>
+<Translation>0.042499999999999954 -9.5062846483529029e-16 0.062499999999999001</Translation>
+</Transform>
+</Instance>
+</Instance>
+</InstanceTree>
+<Constraints>
+<Concentric name="J1_conc">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>base^SCARA Robot 3D Model-1</Uid>
+<Uid>Ball Bearing 35x47x7mm_Ball Bearing 30x42x7mm-1</Uid>
+</InstancePath>
+<Position>0 0.0070000000000000001 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>column^SCARA Robot 3D Model-1</Uid>
+<Uid>J1 coupler_J1 coupler-1</Uid>
+</InstancePath>
+<Position>0 0.0079999999999999967 0</Position>
+<Axis>0 -0.99999999999999989 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Concentric name="J2_conc">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>z_carriage^SCARA Robot 3D Model-1</Uid>
+<Uid>Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm-1</Uid>
+</InstancePath>
+<Position>0 0.0070000000000000062 0</Position>
+<Axis>0 -1.0000000000000002 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>link2^SCARA Robot 3D Model-1</Uid>
+<Uid>J2 Coupler_J2 Coupler-1</Uid>
+</InstancePath>
+<Position>0 0.018499999999999989 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Concentric name="J3_conc">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>tool^SCARA Robot 3D Model-2</Uid>
+<Uid>J3 Coupler_J3 Coupler-1</Uid>
+</InstancePath>
+<Position>0 0.0070000000000000062 0</Position>
+<Axis>0 -0.99999999999999989 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>link2^SCARA Robot 3D Model-1</Uid>
+<Uid>Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm-1</Uid>
+</InstancePath>
+<Position>0 0.0070000000000000201 0</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Concentric name="Z_conc">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>column^SCARA Robot 3D Model-1</Uid>
+<Uid>Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm-1</Uid>
+</InstancePath>
+<Position>0 0.39999999999999991 0</Position>
+<Axis>0 -0.99999999999999989 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>z_carriage^SCARA Robot 3D Model-1</Uid>
+<Uid>Z-axis Mount Platform_Z-axis Mount Platform-1</Uid>
+</InstancePath>
+<Position>-0.033587572106361041 0.044999999999999984 0.033587572106360951</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Coincident name="J1_axial">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>base^SCARA Robot 3D Model-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>column^SCARA Robot 3D Model-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 0 0.99999999999999989</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Parallel name="Z_parallel">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>column^SCARA Robot 3D Model-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>z_carriage^SCARA Robot 3D Model-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 1.0000000000000002 0</Axis>
+</ConstraintGeometry>
+</Parallel>
+<Coincident name="J2_axial">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>z_carriage^SCARA Robot 3D Model-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 0 1.0000000000000002</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>link2^SCARA Robot 3D Model-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+</Coincident>
+<Coincident name="J3_axial">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>tool^SCARA Robot 3D Model-2</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 0 0.99999999999999989</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>link2^SCARA Robot 3D Model-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+</Coincident>
+</Constraints>
+</RootAssembly>
+<Assemblies>
+<Assembly name="tool^SCARA Robot 3D Model" uid="tool^SCARA Robot 3D Model" version="132">
+<ModelUnits mass="kilogram" length="meter"/>
+<AssemblyFile name="SCARA Robot 3D Model.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="Gripper Mechanism_Gripper Mechanism" uid="Gripper Mechanism_Gripper Mechanism" version="263">
+<ModelUnits mass="kilogram" length="meter"/>
+<AssemblyFile name="Gripper Mechanism_Gripper Mechanism.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="link2^SCARA Robot 3D Model" uid="link2^SCARA Robot 3D Model" version="178">
+<ModelUnits mass="kilogram" length="meter"/>
+<AssemblyFile name="SCARA Robot 3D Model.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="base^SCARA Robot 3D Model" uid="base^SCARA Robot 3D Model" version="193">
+<ModelUnits mass="kilogram" length="meter"/>
+<AssemblyFile name="SCARA Robot 3D Model.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="z_carriage^SCARA Robot 3D Model" uid="z_carriage^SCARA Robot 3D Model" version="200">
+<ModelUnits mass="kilogram" length="meter"/>
+<AssemblyFile name="SCARA Robot 3D Model.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+<Assembly name="column^SCARA Robot 3D Model" uid="column^SCARA Robot 3D Model" version="227">
+<ModelUnits mass="kilogram" length="meter"/>
+<AssemblyFile name="SCARA Robot 3D Model.SLDASM" type="SolidWorks Assembly"/>
+</Assembly>
+</Assemblies>
+<Parts>
+<Part name="Arduino Mega case p2_Arduino UNO case p2" uid="Arduino Mega case p2_Arduino UNO case p2*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Arduino Mega case p2_Arduino UNO case p2.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.027140051512057492</Mass>
+<CenterOfMass>0.001122075818981835 -0.0058550982890588511 0.062749521455758447</CenterOfMass>
+<Inertia>5.623840688262949e-05 6.833956628636609e-05 1.7858253864415289e-05 1.0764641782931673e-06 5.5411649214200298e-07 6.5341851448625344e-07</Inertia>
+</MassProperties>
+<GeometryFile name="Arduino Mega case p2_Arduino UNO case p2_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Arduino Mega case_Arduino UNO case p1" uid="Arduino Mega case_Arduino UNO case p1*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Arduino Mega case_Arduino UNO case p1.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.057193326599506412</Mass>
+<CenterOfMass>0.0036523003459115935 0.009764935258185288 0.060091415358100093</CenterOfMass>
+<Inertia>8.1311376416040557e-05 0.00012970975774593231 6.9689558750366467e-05 5.1723884685583948e-09 3.5121691415971491e-07 -2.7220137482938097e-06</Inertia>
+</MassProperties>
+<GeometryFile name="Arduino Mega case_Arduino UNO case p1_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Arm 1 Cover_Arm 1 Cover" uid="Arm 1 Cover_Arm 1 Cover*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Arm 1 Cover_Arm 1 Cover.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.030389948014138191</Mass>
+<CenterOfMass>-0.067012136842966849 0.0017579044985580917 0</CenterOfMass>
+<Inertia>1.5490254734692557e-05 0.0001151933489492015 9.9845733054909231e-05 0 0 -8.0382020908272203e-08</Inertia>
+</MassProperties>
+<GeometryFile name="Arm 1 Cover_Arm 1 Cover_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Arm 1_Arm 1" uid="Arm 1_Arm 1*:*Default" version="198">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Arm 1_Arm 1.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.12816256445399196</Mass>
+<CenterOfMass>-0.072204714788863325 0.012027790537843317 -0.00010294643209330069</CenterOfMass>
+<Inertia>0.00010995414674487967 0.00056347507414341691 0.00048765421450806194 1.2669022134433908e-07 -7.484431402532006e-07 -4.7817387404636269e-07</Inertia>
+</MassProperties>
+<GeometryFile name="Arm 1_Arm 1_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Arm 2 Cover_Arm 2 Cover" uid="Arm 2 Cover_Arm 2 Cover*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Arm 2 Cover_Arm 2 Cover.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.068872504805560578</Mass>
+<CenterOfMass>-0.075035993495602304 0.0040031577998765706 1.1091448726623482e-07</CenterOfMass>
+<Inertia>3.6364857100366083e-05 0.00027279184939113521 0.00023716151061504368 2.4122302515979546e-14 3.4053317279390414e-09 5.7130267321873174e-08</Inertia>
+</MassProperties>
+<GeometryFile name="Arm 2 Cover_Arm 2 Cover_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Arm 2_Arm 2" uid="Arm 2_Arm 2*:*Default" version="198">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Arm 2_Arm 2.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.097319224915386984</Mass>
+<CenterOfMass>-0.068940203042199222 0.0093761424903801363 3.7119880458409588e-06</CenterOfMass>
+<Inertia>7.4937268191566683e-05 0.00047389778519291853 0.00041473079897050638 1.6033165270001411e-09 -4.6746198742499487e-09 1.5401074011822702e-06</Inertia>
+</MassProperties>
+<GeometryFile name="Arm 2_Arm 2_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm" uid="Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.035833307399739882</Mass>
+<CenterOfMass>0 0.0034999999999999983 0</CenterOfMass>
+<Inertia>6.105741739600951e-06 1.1937057332005311e-05 6.1057417396009417e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Ball Bearing 30x42x7mm_Ball Bearing 30x42x7mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Diffuse r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Specular r="0.54352941176470582" g="0.52980392156862743" b="0.51607843137254905" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Ball Bearing 35x47x7mm_Ball Bearing 30x42x7mm" uid="Ball Bearing 35x47x7mm_Ball Bearing 30x42x7mm*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Ball Bearing 35x47x7mm_Ball Bearing 30x42x7mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.040810155649703861</Mass>
+<CenterOfMass>0 0.0035000000000000022 0</CenterOfMass>
+<Inertia>8.9177501662986454e-06 1.7522959442734512e-05 8.917750166298637e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Ball Bearing 35x47x7mm_Ball Bearing 30x42x7mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Diffuse r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Specular r="0.54352941176470582" g="0.52980392156862743" b="0.51607843137254905" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm" uid="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.017728337211435821</Mass>
+<CenterOfMass>0 0.0035000000000000005 0</CenterOfMass>
+<Inertia>6.7881525529610782e-07 1.217087325973157e-06 6.7881525529610761e-07 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Ball Bearing 608 - 8x22x7mm_Ball Bearing 608 - 8x22x7mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Diffuse r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Specular r="0.54352941176470582" g="0.52980392156862743" b="0.51607843137254905" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Base cover_Base cover" uid="Base cover_Base cover*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Base cover_Base cover.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.026092580251196987</Mass>
+<CenterOfMass>-0.00012672210264797821 0.0049063474830989924 0</CenterOfMass>
+<Inertia>3.1873395667283427e-05 6.1731839241286975e-05 3.1763861940923184e-05 0 0 -1.2089737205212487e-08</Inertia>
+</MassProperties>
+<GeometryFile name="Base cover_Base cover_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Base_Base" uid="Base_Base*:*Default" version="237">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Base_Base.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.31611512932658731</Mass>
+<CenterOfMass>-0.0058999762722733431 -0.0050247167120684878 -0.00025023945813252744</CenterOfMass>
+<Inertia>0.00073118774237743308 0.0020896130349174888 0.001457944713940043 -3.6660807907280565e-06 -3.6259291604508669e-06 -8.3615157897256191e-06</Inertia>
+</MassProperties>
+<GeometryFile name="Base_Base_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Belt 200mm_GT2 Belt 400mm" uid="GT2 Belt 200mm_GT2 Belt 400mm*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Belt 200mm_GT2 Belt 400mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.001167361144396127</Mass>
+<CenterOfMass>-0.010185440937912481 0.0029999999999999983 0</CenterOfMass>
+<Inertia>3.6130668071197622e-07 1.1193221413710819e-06 7.6501962752548254e-07 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Belt 200mm_GT2 Belt 400mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="0.34999999999999998"/>
+<Diffuse r="1" g="1" b="1" a="0.34999999999999998"/>
+<Specular r="0.69999999999999996" g="0.69999999999999996" b="0.69999999999999996" a="0.34999999999999998"/>
+<Emissive r="0" g="0" b="0" a="0.34999999999999998"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Belt 300mm 2_GT2 Belt 400mm" uid="GT2 Belt 300mm 2_GT2 Belt 400mm*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Belt 300mm 2_GT2 Belt 400mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0017423553960144256</Mass>
+<CenterOfMass>-0.020259079928090586 0.0029999999999999923 0</CenterOfMass>
+<Inertia>9.7541515774320009e-07 3.6292796399184142e-06 2.6643186145513007e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Belt 300mm 2_GT2 Belt 400mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="0.34999999999999998"/>
+<Diffuse r="1" g="1" b="1" a="0.34999999999999998"/>
+<Specular r="0.69999999999999996" g="0.69999999999999996" b="0.69999999999999996" a="0.34999999999999998"/>
+<Emissive r="0" g="0" b="0" a="0.34999999999999998"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Belt 300mm_GT2 Belt 400mm" uid="GT2 Belt 300mm_GT2 Belt 400mm*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Belt 300mm_GT2 Belt 400mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0017447075396299654</Mass>
+<CenterOfMass>-0.029353817379107406 0.0030000000000000087 0</CenterOfMass>
+<Inertia>6.8695239493792874e-07 3.5619687355283306e-06 2.8854845858281818e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Belt 300mm_GT2 Belt 400mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="0.34999999999999998"/>
+<Diffuse r="1" g="1" b="1" a="0.34999999999999998"/>
+<Specular r="0.69999999999999996" g="0.69999999999999996" b="0.69999999999999996" a="0.34999999999999998"/>
+<Emissive r="0" g="0" b="0" a="0.34999999999999998"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Belt 400mm 2_GT2 Belt 400mm" uid="GT2 Belt 400mm 2_GT2 Belt 400mm*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Belt 400mm 2_GT2 Belt 400mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0023095638498268805</Mass>
+<CenterOfMass>-0.054835297067167048 0.0030000000000000005 0</CenterOfMass>
+<Inertia>8.4745407961993273e-07 8.002856733523904e-06 7.1692600370029332e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Belt 400mm 2_GT2 Belt 400mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="0.34999999999999998"/>
+<Diffuse r="1" g="1" b="1" a="0.34999999999999998"/>
+<Specular r="0.69999999999999996" g="0.69999999999999996" b="0.69999999999999996" a="0.34999999999999998"/>
+<Emissive r="0" g="0" b="0" a="0.34999999999999998"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Belt 400mm_GT2 Belt 400mm" uid="GT2 Belt 400mm_GT2 Belt 400mm*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Belt 400mm_GT2 Belt 400mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.002310072937566029</Mass>
+<CenterOfMass>-0.05979008537525652 0.0029999999999999992 0</CenterOfMass>
+<Inertia>6.8623652611549192e-07 7.967441137624712e-06 7.2950650491346151e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Belt 400mm_GT2 Belt 400mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="0.34999999999999998"/>
+<Diffuse r="1" g="1" b="1" a="0.34999999999999998"/>
+<Specular r="0.69999999999999996" g="0.69999999999999996" b="0.69999999999999996" a="0.34999999999999998"/>
+<Emissive r="0" g="0" b="0" a="0.34999999999999998"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Pulley - 110 teeth - J1_GT2 Pulley - Parametric" uid="GT2 Pulley - 110 teeth - J1_GT2 Pulley - Parametric*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Pulley - 110 teeth - J1_GT2 Pulley - Parametric.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.023625111823537843</Mass>
+<CenterOfMass>0 0.0011179573721085718 0</CenterOfMass>
+<Inertia>6.9846232154841209e-06 1.2296569763038852e-05 6.9846232154841056e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Pulley - 110 teeth - J1_GT2 Pulley - Parametric_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Pulley - 22 - 80 teeth_GT2 Pulley - Parametric" uid="GT2 Pulley - 22 - 80 teeth_GT2 Pulley - Parametric*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Pulley - 22 - 80 teeth_GT2 Pulley - Parametric.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.012113775739612554</Mass>
+<CenterOfMass>0 0.0039339404967300064 0</CenterOfMass>
+<Inertia>2.0429113351454928e-06 3.8039104024775283e-06 2.0429113351454852e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Pulley - 22 - 80 teeth_GT2 Pulley - Parametric_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Pulley - 23 - 80 teeth_GT2 Pulley - Parametric" uid="GT2 Pulley - 23 - 80 teeth_GT2 Pulley - Parametric*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Pulley - 23 - 80 teeth_GT2 Pulley - Parametric.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.012155750102704569</Mass>
+<CenterOfMass>0 0.0040663112558911689 0</CenterOfMass>
+<Inertia>2.0885315198512682e-06 3.8762120244105601e-06 2.088531519851258e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Pulley - 23 - 80 teeth_GT2 Pulley - Parametric_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Pulley - 90 teeth - J3_GT2 Pulley - Parametric" uid="GT2 Pulley - 90 teeth - J3_GT2 Pulley - Parametric*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Pulley - 90 teeth - J3_GT2 Pulley - Parametric.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.015497296524238483</Mass>
+<CenterOfMass>0 0.0012257590187690029 0</CenterOfMass>
+<Inertia>3.1754628125474303e-06 5.3174305918717322e-06 3.1754628125474274e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Pulley - 90 teeth - J3_GT2 Pulley - Parametric_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Pulley - 92 teeth - J2_GT2 Pulley - Parametric" uid="GT2 Pulley - 92 teeth - J2_GT2 Pulley - Parametric*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Pulley - 92 teeth - J2_GT2 Pulley - Parametric.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.013946538538485799</Mass>
+<CenterOfMass>0 0.001488435084055323 0</CenterOfMass>
+<Inertia>2.9329904459706876e-06 4.9592475977886619e-06 2.9329904459706727e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Pulley - 92 teeth - J2_GT2 Pulley - Parametric_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="GT2 Pulley - Parametric_GT2 Pulley - Parametric" uid="GT2 Pulley - Parametric_GT2 Pulley - Parametric*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="GT2 Pulley - Parametric_GT2 Pulley - Parametric.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0048840373798296009</Mass>
+<CenterOfMass>0 -0.00013971594259956429 -1.890648920529653e-05</CenterOfMass>
+<Inertia>1.6408913042756529e-07 1.2862475456023311e-07 1.6390619625277849e-07 6.8305370139707714e-11 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="GT2 Pulley - Parametric_GT2 Pulley - Parametric_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.8666666666666667" g="0.90980392156862744" b="1" a="1"/>
+<Diffuse r="0.8666666666666667" g="0.90980392156862744" b="1" a="1"/>
+<Specular r="0.43333333333333335" g="0.45490196078431372" b="0.5" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Gripper Cover_Gripper Cover" uid="Gripper Cover_Gripper Cover*:*Default" version="239">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Gripper Cover_Gripper Cover.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0082785504329825482</Mass>
+<CenterOfMass>0 0.0043199718807024595 -0.00095404507035652013</CenterOfMass>
+<Inertia>5.0768995241310301e-06 5.6803745974707071e-06 7.5788164108560875e-07 2.0655098010132771e-08 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Gripper Cover_Gripper Cover_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Gripper End_Gripper End" uid="Gripper End_Gripper End*:*Default" version="239">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Gripper End_Gripper End.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0072435740081534623</Mass>
+<CenterOfMass>0 0.016679106156501027 0</CenterOfMass>
+<Inertia>8.2967125083763562e-07 5.1736726069421322e-07 8.8194476392673244e-07 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Gripper End_Gripper End_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Gripper Hand Left_Gripper Hand Left" uid="Gripper Hand Left_Gripper Hand Left*:*Default" version="239">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Gripper Hand Left_Gripper Hand Left.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0057136718298926442</Mass>
+<CenterOfMass>-0.012381708489296941 0.0020000000000000005 0.040814168964683047</CenterOfMass>
+<Inertia>4.5988445391345679e-06 4.8477088408048271e-06 2.641007598833058e-07 0 -4.8056115765242841e-08 0</Inertia>
+</MassProperties>
+<GeometryFile name="Gripper Hand Left_Gripper Hand Left_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Gripper Hand Right_Gripper Hand Left" uid="Gripper Hand Right_Gripper Hand Left*:*Default" version="239">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Gripper Hand Right_Gripper Hand Left.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0057136718298926451</Mass>
+<CenterOfMass>0.012381708489296947 0.0020000000000000005 0.04081416896468304</CenterOfMass>
+<Inertia>4.5988445391345705e-06 4.8477088408048296e-06 2.641007598833058e-07 0 4.8056115765242987e-08 0</Inertia>
+</MassProperties>
+<GeometryFile name="Gripper Hand Right_Gripper Hand Left_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Gripper Mechanism Slider_Gripper Mechanism Slider" uid="Gripper Mechanism Slider_Gripper Mechanism Slider*:*Default" version="239">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Gripper Mechanism Slider_Gripper Mechanism Slider.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0104288299538475</Mass>
+<CenterOfMass>0 0.0083975571531513492 0</CenterOfMass>
+<Inertia>3.1936604830014471e-06 3.2099125222796063e-06 5.6006123395371063e-07 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Gripper Mechanism Slider_Gripper Mechanism Slider_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Gripper link 1_Gripper link 1" uid="Gripper link 1_Gripper link 1*:*Default" version="239">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Gripper link 1_Gripper link 1.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.00048296134052113745</Mass>
+<CenterOfMass>-0.0135 0.0017500000000000003 0</CenterOfMass>
+<Inertia>2.612976981900928e-09 4.2030170843548506e-08 4.0403239931878234e-08 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Gripper link 1_Gripper link 1_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Gripper link 2_Gripper link 2" uid="Gripper link 2_Gripper link 2*:*Default" version="239">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Gripper link 2_Gripper link 2.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.00049282542229549058</Mass>
+<CenterOfMass>-0.013521513992442604 0.0024480606276642727 0</CenterOfMass>
+<Inertia>2.9490540906233915e-09 4.2087529256207599e-08 4.071144978672937e-08 0 0 2.802963718482244e-09</Inertia>
+</MassProperties>
+<GeometryFile name="Gripper link 2_Gripper link 2_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Gripper rail 6mm_Gripper rail 6mm" uid="Gripper rail 6mm_Gripper rail 6mm*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Gripper rail 6mm_Gripper rail 6mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.027744190122014858</Mass>
+<CenterOfMass>0 0.0625 0</CenterOfMass>
+<Inertia>3.6187671982481383e-05 1.2484885554906691e-07 3.6187671982481383e-05 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Gripper rail 6mm_Gripper rail 6mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.65098039215686276" g="0.61960784313725492" b="0.58823529411764708" a="1"/>
+<Diffuse r="0.65098039215686276" g="0.61960784313725492" b="0.58823529411764708" a="1"/>
+<Specular r="0.52078431372549028" g="0.49568627450980396" b="0.4705882352941177" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Gripper to J3 connector_Gripper to J3 connector" uid="Gripper to J3 connector_Gripper to J3 connector*:*Default" version="239">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Gripper to J3 connector_Gripper to J3 connector.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0050879382524482847</Mass>
+<CenterOfMass>-2.5483013377272949e-05 0.0020943657562686327 0</CenterOfMass>
+<Inertia>3.0009951814354515e-06 3.3390798162794472e-06 3.5383389528626906e-07 0 0 1.5617562744098969e-10</Inertia>
+</MassProperties>
+<GeometryFile name="Gripper to J3 connector_Gripper to J3 connector_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="J1 coupler_J1 coupler" uid="J1 coupler_J1 coupler*:*Default" version="237">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="J1 coupler_J1 coupler.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.071871422987328584</Mass>
+<CenterOfMass>-3.7599629838121955e-05 0.0011156345556436623 -0.00014026659038684133</CenterOfMass>
+<Inertia>5.8095067283088543e-05 0.00011086763394647724 5.7757791219273723e-05 -7.4259058326744219e-08 -9.733370850343062e-08 -1.9902330563364003e-08</Inertia>
+</MassProperties>
+<GeometryFile name="J1 coupler_J1 coupler_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="J2 Coupler_J2 Coupler" uid="J2 Coupler_J2 Coupler*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="J2 Coupler_J2 Coupler.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.035375316008436394</Mass>
+<CenterOfMass>-0.00040470211278194015 0.0073735343341575161 0.00070096462126867495</CenterOfMass>
+<Inertia>1.5278783886459177e-05 2.7794108374433246e-05 1.4680645052923843e-05 -4.6530428241455713e-08 5.1800342483158591e-07 2.6864355270705872e-08</Inertia>
+</MassProperties>
+<GeometryFile name="J2 Coupler_J2 Coupler_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="J3 Coupler_J3 Coupler" uid="J3 Coupler_J3 Coupler*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="J3 Coupler_J3 Coupler.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.026396442749506616</Mass>
+<CenterOfMass>-0.00076169882009232694 0.0064469524475671888 -5.1473831526954033e-16</CenterOfMass>
+<Inertia>9.4662587577656895e-06 1.7281955659506146e-05 9.3825104201630509e-06 0 0 2.3552795787198146e-08</Inertia>
+</MassProperties>
+<GeometryFile name="J3 Coupler_J3 Coupler_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Lead Screw D8mm L380mm_Lead Screw D8mm L380mm" uid="Lead Screw D8mm L380mm_Lead Screw D8mm L380mm*:*Default" version="198">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Lead Screw D8mm L380mm_Lead Screw D8mm L380mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.14994193417053367</Mass>
+<CenterOfMass>0 0.19 0</CenterOfMass>
+<Inertia>0.001804901042255437 1.199535473364269e-06 0.001804901042255437 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Lead Screw D8mm L380mm_Lead Screw D8mm L380mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.65098039215686276" g="0.61960784313725492" b="0.58823529411764708" a="1"/>
+<Diffuse r="0.65098039215686276" g="0.61960784313725492" b="0.58823529411764708" a="1"/>
+<Specular r="0.52078431372549028" g="0.49568627450980396" b="0.4705882352941177" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm" uid="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.045359796101046415</Mass>
+<CenterOfMass>0 0.014501158980638218 0</CenterOfMass>
+<Inertia>4.3534761412951839e-06 2.6175775294867588e-06 4.3534761412951839e-06 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Linear Bearing 10x19x29mm_Linear Bearing 10x19x29mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Diffuse r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Specular r="0.54352941176470582" g="0.52980392156862743" b="0.51607843137254905" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Micro switch_Micro switch" uid="Micro switch_Micro switch*:*Default" version="192">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Micro switch_Micro switch.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0019551390398410114</Mass>
+<CenterOfMass>0.00046822127519236044 0.00095640099651415032 0.0030000000000000005</CenterOfMass>
+<Inertia>4.1145698183229101e-08 7.7339061806918921e-08 1.074795344724067e-07 0 0 -1.1601792923394647e-08</Inertia>
+</MassProperties>
+<GeometryFile name="Micro switch_Micro switch_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="NEMA 17 Stepper L24mm - 20mm shaft_NEMA 17 Stepper L24mm - 20mm shaft" uid="NEMA 17 Stepper L24mm - 20mm shaft_NEMA 17 Stepper L24mm - 20mm shaft*:*Default" version="213">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="NEMA 17 Stepper L24mm - 20mm shaft_NEMA 17 Stepper L24mm - 20mm shaft.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.16530034295736248</Mass>
+<CenterOfMass>-2.1991081941715293e-13 0.012441283889859307 9.5355871792777406e-07</CenterOfMass>
+<Inertia>3.1701230466520197e-05 4.5380499667029692e-05 3.1701545864827264e-05 -3.8467250774487087e-09 -2.5783827563071301e-14 1.125794135942289e-15</Inertia>
+</MassProperties>
+<GeometryFile name="NEMA 17 Stepper L24mm - 20mm shaft_NEMA 17 Stepper L24mm - 20mm shaft_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="0.94901960784313721" b="0.89803921568627454" a="1"/>
+<Diffuse r="1" g="0.94901960784313721" b="0.89803921568627454" a="1"/>
+<Specular r="0.01" g="0.0094901960784313719" b="0.0089803921568627453" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Servo Holder_Servo Holder" uid="Servo Holder_Servo Holder*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Servo Holder_Servo Holder.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0092425167728612933</Mass>
+<CenterOfMass>9.2836219136705598e-05 0.006655198425706426 -0.0071653661687130386</CenterOfMass>
+<Inertia>5.7160775030936349e-06 6.4367324787219304e-06 1.0704644851829657e-06 -2.5593590896163607e-08 -1.4635446893767074e-08 2.870339318192529e-09</Inertia>
+</MassProperties>
+<GeometryFile name="Servo Holder_Servo Holder_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Servo MG996R Horn_Servo MG996R Horn" uid="Servo MG996R Horn_Servo MG996R Horn*:*Default" version="239">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Servo MG996R Horn_Servo MG996R Horn.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0003350581132661598</Mass>
+<CenterOfMass>0 0.00125 0</CenterOfMass>
+<Inertia>2.4140548913076415e-09 2.0787980362593792e-08 1.8722944339271732e-08 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Servo MG996R Horn_Servo MG996R Horn_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Servo Motor MG996R 3D Model_Servo Motor MG996R 3D Model" uid="Servo Motor MG996R 3D Model_Servo Motor MG996R 3D Model*:*Default" version="232">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Servo Motor MG996R 3D Model_Servo Motor MG996R 3D Model.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.056374138985155045</Mass>
+<CenterOfMass>-0.00027979648752246707 0.019798454788568055 4.14678200950397e-11</CenterOfMass>
+<Inertia>9.0715625707010782e-06 1.0060522278245324e-05 1.5310472761521524e-05 -1.0111961373429207e-13 5.057605207232383e-13 1.4918341803540595e-07</Inertia>
+</MassProperties>
+<GeometryFile name="Servo Motor MG996R 3D Model_Servo Motor MG996R 3D Model_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="0.94117647058823528" b="0.83921568627450982" a="1"/>
+<Diffuse r="1" g="0.94117647058823528" b="0.83921568627450982" a="1"/>
+<Specular r="0.80000000000000004" g="0.75294117647058822" b="0.67137254901960786" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Smooth Rod Clamp_Smooth Rod Clamp" uid="Smooth Rod Clamp_Smooth Rod Clamp*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Smooth Rod Clamp_Smooth Rod Clamp.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.0051817266265219613</Mass>
+<CenterOfMass>0 0.0070000000000000001 -0.00095136403936201246</CenterOfMass>
+<Inertia>3.3622070186491612e-07 7.7787432763045238e-07 6.1448259589575722e-07 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Smooth Rod Clamp_Smooth Rod Clamp_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm" uid="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm*:*Default" version="250">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.24661502330679885</Mass>
+<CenterOfMass>0 0.19999999999999998 0</CenterOfMass>
+<Inertia>0.0032897416546529843 3.0826877913349863e-06 0.0032897416546529843 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Smooth Rod D10mm L400mm_Smooth Rod D10mm L400mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.65098039215686276" g="0.61960784313725492" b="0.58823529411764708" a="1"/>
+<Diffuse r="0.65098039215686276" g="0.61960784313725492" b="0.58823529411764708" a="1"/>
+<Specular r="0.52078431372549028" g="0.49568627450980396" b="0.4705882352941177" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft" uid="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.28286305880974444</Mass>
+<CenterOfMass>0.0084613756492745128 0.037229085012052097 0.041439290418027123</CenterOfMass>
+<Inertia>7.7269201233501428e-05 7.7269243052071235e-05 7.390413638836725e-05 0 0 -2.6270264628351474e-12</Inertia>
+</MassProperties>
+<GeometryFile name="Stepper NEMA 17 -  20mm shaft_Stepper NEMA 17 -  20mm shaft_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="0.95686274509803915" b="0.92941176470588238" a="1"/>
+<Diffuse r="1" g="0.95686274509803915" b="0.92941176470588238" a="1"/>
+<Specular r="0.5" g="0.47843137254901957" b="0.46470588235294119" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Thrust Bearing - 40x60x13_Thrust Bearing - 40x60x13" uid="Thrust Bearing - 40x60x13_Thrust Bearing - 40x60x13*:*Default" version="384">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Thrust Bearing - 40x60x13_Thrust Bearing - 40x60x13.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.13664251823226656</Mass>
+<CenterOfMass>0 0.0064999999999999988 0</CenterOfMass>
+<Inertia>4.6501317836060369e-05 8.8757934439264577e-05 4.6501317836060369e-05 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Thrust Bearing - 40x60x13_Thrust Bearing - 40x60x13_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Diffuse r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Specular r="0.54352941176470582" g="0.52980392156862743" b="0.51607843137254905" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm" uid="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm*:*Default" version="342">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.088822003043862022</Mass>
+<CenterOfMass>0 0.0060000000000000001 0</CenterOfMass>
+<Inertia>2.3035174543302709e-05 4.3582275751588329e-05 2.3035174543302702e-05 0 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Thrust Bearing 35x52x12mm_Thrust Bearing 35x52x12mm_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Diffuse r="0.77647058823529413" g="0.75686274509803919" b="0.73725490196078436" a="1"/>
+<Specular r="0.54352941176470582" g="0.52980392156862743" b="0.51607843137254905" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Top cover_Top cover" uid="Top cover_Top cover*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Top cover_Top cover.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.028448768559668939</Mass>
+<CenterOfMass>0.00038956968016616968 0.0059092780891130004 -3.1746863126759949e-05</CenterOfMass>
+<Inertia>3.9339890873304635e-05 6.9454852039030113e-05 3.2769097259896715e-05 -4.2053038614775606e-09 -2.3834461420916997e-08 -4.5144119470363158e-08</Inertia>
+</MassProperties>
+<GeometryFile name="Top cover_Top cover_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Z-axis Bottom Plate_Z-axis Bottom Plate" uid="Z-axis Bottom Plate_Z-axis Bottom Plate*:*Default" version="224">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Z-axis Bottom Plate_Z-axis Bottom Plate.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.060222062154022267</Mass>
+<CenterOfMass>0 0.0049776558483013269 -0.001101629533225376</CenterOfMass>
+<Inertia>5.8400446371393634e-05 0.00011805604756711305 6.0662830394264984e-05 4.5887524147692735e-08 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Z-axis Bottom Plate_Z-axis Bottom Plate_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Z-axis Mount Platform_Z-axis Mount Platform" uid="Z-axis Mount Platform_Z-axis Mount Platform*:*Default" version="211">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Z-axis Mount Platform_Z-axis Mount Platform.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.10918668377445888</Mass>
+<CenterOfMass>0 0.016520599438298773 0.0044193356675093489</CenterOfMass>
+<Inertia>0.00016322951630354129 0.00027204404883411973 0.00015036323241665416 -4.068453587857069e-06 0 0</Inertia>
+</MassProperties>
+<GeometryFile name="Z-axis Mount Platform_Z-axis Mount Platform_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+<Part name="Z-axis Top Plate_Z-axis Top Plate" uid="Z-axis Top Plate_Z-axis Top Plate*:*Default" version="185">
+<ModelUnits mass="kilogram" length="meter"/>
+<PartFile name="Z-axis Top Plate_Z-axis Top Plate.SLDPRT" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.054589146172327352</Mass>
+<CenterOfMass>0.00015489942438149464 0.0035520146288123985 -0.0025245752355417144</CenterOfMass>
+<Inertia>4.8889193455737553e-05 9.7913669121198359e-05 5.0248430176100434e-05 -5.9077908486041465e-07 2.1541579270096946e-07 9.4376884193316518e-08</Inertia>
+</MassProperties>
+<GeometryFile name="Z-axis Top Plate_Z-axis Top Plate_Default_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="1" g="1" b="1" a="1"/>
+<Emissive r="0" g="0" b="0" a="1"/>
+<Shininess>0.3125</Shininess>
+</VisualProperties>
+</Part>
+</Parts>
+</SimscapeMultibodyImportXML>
