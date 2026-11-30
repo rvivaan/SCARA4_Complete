@@ -1,7 +1,14 @@
-%% SCARA4_friction_margins.m
+%% SCARA4_friction_margins_v2.m
 % Re-runs the SCARA4 CAD simulation (Simscape Multibody, inverse dynamics)
 % and recalculates motor torque margins WITH friction, detent torque and
 % the corrected 17HS4401 motor model (incl. speed-dependent torque limit).
+%
+% v2 changes:
+%   - Z leadscrew confirmed: T8, 2 mm pitch x 4 starts = 8 mm lead, copper nut
+%   - Leadscrew efficiency from thread geometry: 0.75 / 0.66 / 0.53
+%   - J3 has its own (smaller) viscous friction coefficient
+%   - Settings printed at start so you can confirm which file/values ran
+%   - "Available" lines drawn in orange (visible on light and dark themes)
 %
 % Self-contained: does the XML import, joint auto-mapping, geometry fix,
 % simulation and analysis. Does not need SCARA4_cad_torque.m.
@@ -11,8 +18,8 @@
 %
 % Friction is added AFTER the simulation: the joint motion is prescribed,
 % so friction (a function of speed) adds directly to the computed torque.
-% Three friction cases are evaluated: Low / Typical / High (all ASSUMED
-% until measured on the real robot - replace them as you measure).
+% Three friction cases are evaluated: Low / Typical / High (ASSUMED until
+% measured on the real robot - replace them as you measure).
 
 clear; clc; close all;
 
@@ -23,11 +30,11 @@ JOINT_MAP = {};                    % {} = automatic. Else block names {J1, Z, J2
 GRAVITY  = [0 0 -9.80665];         % XML world +Z is up
 PLACEHOLDER_GEOMETRY = true;       % cubes for missing STEP files (torques unaffected)
 MARGIN_REQ = 2.0;                  % pass/fail threshold on torque margin
+AVAIL_COLOR = [1 0.55 0];          % colour of the "available torque" lines (orange)
 
 % ---- Test path, relative to the exported pose [J1 rad, Z m, J2 rad, J3 rad]
 % Simscape Z: +z_sim points DOWN (s_z = -1), so -0.020 = 20 mm UP.
-% J2 goes to +95.6 deg and -95.6 deg: one of these is the fully straight arm
-% (worst-case J1 inertia, 0.108 kg*m^2). The script reports which one.
+% J2 = -95.6 deg is the fully straight arm (s_2 = -1, worst-case J1 inertia).
 d = pi/180;  Q2S = 95.622*d;
 WAYPOINTS = [ 0       0       0      0
               0       0       Q2S    0
@@ -42,7 +49,7 @@ AMAX  = [8   0.4  10 20];          % rad/s^2, m/s^2
 
 % ---- Drive train
 N_GEAR = [20 NaN 16 4.5];          % belt ratios (Z uses the leadscrew)
-LEAD   = 8e-3;                     % T8 lead [m/rev]                ASSUMED
+LEAD   = 8e-3;                     % T8, 2 mm pitch x 4 starts = 8 mm lead (confirmed)
 
 % ---- Motors (J1, Z, J2 = 17HS4401 datasheet; J3 pancake = ASSUMED)
 T_HOLD   = [0.40  0.40  0.40  0.13];      % holding torque [N*m], 2 phases at I_RATED
@@ -55,15 +62,16 @@ I_RUN    = [1.0   1.0   1.0   0.7];       % TMC2209 IRUN [A rms]
 V_SUPPLY = 24;                            % driver supply [V]          ASSUMED
 ROTOR_TEETH = 50;  USTEP = 16;  FULLSTEPS = 200;  F_STEP_MAX = 25e3;
 
-% ---- Friction cases (columns: Low, Typical, High)            ALL ASSUMED
+% ---- Friction cases (columns: Low, Typical, High)            ASSUMED
 CASES   = {'Low','Typical','High'};
 TC_J1   = [0.05  0.15  0.40];      % joint Coulomb friction [N*m]
 TC_J2   = [0.02  0.06  0.15];
 TC_J3   = [0.005 0.015 0.04];
-B_ROT   = [0     0.005 0.02];      % joint viscous [N*m*s/rad] (J1, J2, J3)
+B_ROT   = [0     0.005 0.02];      % joint viscous [N*m*s/rad] (J1, J2)
+B_J3    = [0     0.0005 0.002];    % J3 viscous [N*m*s/rad] (light gripper joint)
 FC_Z    = [2     5     15];        % Z linear bearing Coulomb [N]
 B_Z     = [0     10    30];        % Z viscous [N*s/m]
-ETA_Z   = [0.60  0.45  0.30];      % leadscrew efficiency
+ETA_Z   = [0.75  0.66  0.53];      % leadscrew efficiency: lubricated / typical / dry copper nut
 ETA_BELT= [0.98  0.95  0.90];      % belt stage efficiency
 TC_MOT  = [0.002 0.005 0.010];     % motor bearing friction [N*m]
 W_S = 0.01;  V_S = 5e-4;  WM_S = 0.5;   % tanh smoothing speeds (rad/s, m/s, rad/s)
@@ -71,6 +79,9 @@ W_S = 0.01;  V_S = 5e-4;  WM_S = 0.5;   % tanh smoothing speeds (rad/s, m/s, rad
 
 TAG = {'J1','Z','J2','J3'};
 MDL = 'SCARA4_friction';
+fprintf('Running %s\n', mfilename('fullpath'));
+fprintf('Settings: LEAD = %.0f mm, ETA_Z = %s, B_J3 = %s, IRUN = %s A\n\n', ...
+    LEAD*1e3, mat2str(ETA_Z), mat2str(B_J3), mat2str(I_RUN));
 here = fileparts(mfilename('fullpath')); if isempty(here), here = pwd; end
 cd(here);
 
@@ -183,8 +194,8 @@ wm  = zeros(nT,4);
 for a = [1 3 4], wm(:,a) = N_GEAR(a)*qdi(:,a); end
 wm(:,2) = kz*qdi(:,2);
 
-% Available torque vs speed (same for all cases): current limited by supply
-% voltage against back-EMF and winding inductance (approximate).
+% Available torque vs speed: current limited by supply voltage against
+% back-EMF and winding inductance (approximate).
 Tav = zeros(nT,4);
 for a = 1:4
     w  = abs(wm(:,a)); E = Kt(a)*w; we = ROTOR_TEETH*w;
@@ -208,7 +219,8 @@ for c = 1:nC
             ti  = J_ROTOR(a)*kz*acc;
         else
             N   = N_GEAR(a);
-            Tf  = TCJ(a,c)*tanh(v/W_S) + B_ROT(c)*v;
+            if a == 4, bv = B_J3(c); else, bv = B_ROT(c); end
+            Tf  = TCJ(a,c)*tanh(v/W_S) + bv*v;
             T   = tauJ(:,a) + Tf;
             drv = T.*v >= 0;
             tl  = T/N .* (drv/ETA_BELT(c) + ~drv*ETA_BELT(c));
@@ -245,26 +257,28 @@ fprintf('  %-3s %8s %8s %9s %7s\n', 'Ax','load','inertia','friction','detent');
 for a = 1:4
     fprintf('  %-3s %8.1f %8.1f %9.1f %7.1f\n', TAG{a}, 1e3*comp(:,a,nC));
 end
-if any(max(wm)/(2*pi)*FULLSTEPS*USTEP > F_STEP_MAX)
+if any(max(abs(wm))/(2*pi)*FULLSTEPS*USTEP > F_STEP_MAX)
     warning('STEP rate above %.0f kHz on some axis.', F_STEP_MAX/1e3);
 end
 fprintf(['Notes: detent added at full datasheet max (worst case). Holding at standstill uses IRUN,\n' ...
-         '       not IHOLD. J3 motor values and all friction values are ASSUMED.\n']);
+         '       not IHOLD. J3 motor values and all friction values are ASSUMED.\n' ...
+         '       Z leadscrew (8 mm lead) is NOT self-locking: keep drivers enabled.\n']);
 
 %% 8) Plots and files -------------------------------------------------------
-figure('Name','SCARA4 margins with friction','Color','w','Position',[80 80 1150 750]);
+fig = figure('Name','SCARA4 margins with friction','Color','w','Position',[80 80 1150 750]);
+try, theme(fig, 'light'); catch, end      % R2025a+ dark theme: force a light plot
 col = [0.2 0.6 0.2; 0.1 0.4 0.8; 0.85 0.2 0.1];
 for a = 1:4
     subplot(4,1,a); hold on; grid on;
     for c = 1:nC, plot(tt, 1e3*need(:,a,c), 'Color', col(c,:), 'LineWidth', 1.1); end
-    plot(tt, 1e3*Tav(:,a), 'k--', 'LineWidth', 1.3);
-    plot(tt, 1e3*Tav(:,a)/MARGIN_REQ, 'k:', 'LineWidth', 1);
+    plot(tt, 1e3*Tav(:,a), '--', 'Color', AVAIL_COLOR, 'LineWidth', 1.6);
+    plot(tt, 1e3*Tav(:,a)/MARGIN_REQ, ':', 'Color', AVAIL_COLOR, 'LineWidth', 1.3);
     ylabel('mN\cdotm'); title([TAG{a} ' motor torque needed vs available']);
     if a == 1, legend([CASES, {'available', sprintf('available / %.0f', MARGIN_REQ)}], ...
             'Location','eastoutside'); end
 end
 xlabel('t [s]');
-saveas(gcf, 'SCARA4_friction_margins.png');
+saveas(fig, 'SCARA4_friction_margins.png');
 writetable(T, 'SCARA4_friction_margins.csv');
 save('SCARA4_friction_margins.mat', 'T', 'tt', 'tauJ', 'need', 'Tav', 'wm', 'qi', 'qdi', 'qddi', 'CASES');
 fprintf('Saved SCARA4_friction_margins.png / .csv / .mat\n');
