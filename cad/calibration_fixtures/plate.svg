@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="738.8961mm" height="628.0958mm" viewBox="0 0 738.8961 628.0958">
+  <!-- World coordinate mapping: x_world = x_svg + (-324.3081), y_world = (372.0880) - y_svg -->
+  <g id="CUT" fill="none" stroke="#FF0000" stroke-width="0.1">
+    <polygon points="0.0000,623.0958 0.0274,623.6185 0.1093,624.1354 0.2447,624.6409 0.4323,625.1295 0.6699,625.5958 0.9549,626.0348 1.2843,626.4415 1.6543,626.8115 2.0611,627.1409 2.5000,627.4260 2.9663,627.6636 3.4549,627.8511 3.9604,627.9866 4.4774,628.0684 5.0000,628.0958 733.8961,628.0958 734.4187,628.0684 734.9357,627.9866 735.4412,627.8511 735.9298,627.6636 736.3961,627.4260 736.8350,627.1409 737.2417,626.8115 737.6118,626.4415 737.9412,626.0348 738.2262,625.5958 738.4638,625.1295 738.6514,624.6409 738.7868,624.1354 738.8687,623.6185 738.8961,623.0958 738.8961,5.0000 738.8687,4.4774 738.7868,3.9604 738.6514,3.4549 738.4638,2.9663 738.2262,2.5000 737.9412,2.0611 737.6118,1.6543 737.2417,1.2843 736.8350,0.9549 736.3961,0.6699 735.9298,0.4323 735.4412,0.2447 734.9357,0.1093 734.4187,0.0274 733.8961,0.0000 5.0000,0.0000 4.4774,0.0274 3.9604,0.1093 3.4549,0.2447 2.9663,0.4323 2.5000,0.6699 2.0611,0.9549 1.6543,1.2843 1.2843,1.6543 0.9549,2.0611 0.6699,2.5000 0.4323,2.9663 0.2447,3.4549 0.1093,3.9604 0.0274,4.4774 0.0000,5.0000" />
+    <polygon points="214.8081,439.0880 214.9334,440.2006 215.3032,441.2575 215.8989,442.2055 216.6906,442.9972 217.6386,443.5929 218.6955,443.9627 219.8081,444.0880 371.8081,444.0880 376.0391,443.9435 380.2504,443.5106 384.4223,442.7913 388.5355,441.7889 392.5706,440.5082 396.5089,438.9551 400.3321,437.1369 404.0223,435.0620 407.5622,432.7402 410.9355,430.1821 414.1264,427.3999 417.1199,424.4063 419.9022,421.2155 422.4602,417.8422 424.7821,414.3022 426.8569,410.6121 428.6752,406.7889 430.2282,402.8506 431.5089,398.8154 432.5113,394.7023 433.2306,390.5304 433.6635,386.3191 433.8081,382.0880 433.8081,362.0880 433.6635,357.8570 433.2306,353.6457 432.5113,349.4738 431.5089,345.3606 430.2282,341.3255 428.6752,337.3872 426.8569,333.5640 424.7821,329.8738 422.4602,326.3339 419.9022,322.9606 417.1199,319.7697 414.1264,316.7762 410.9355,313.9939 407.5622,311.4359 404.0223,309.1140 400.3321,307.0392 396.5089,305.2209 392.5706,303.6679 388.5355,302.3872 384.4223,301.3848 380.2504,300.6655 376.0391,300.2326 371.8081,300.0880 219.8081,300.0880 218.6955,300.2134 217.6386,300.5832 216.6906,301.1789 215.8989,301.9706 215.3032,302.9186 214.9334,303.9754 214.8081,305.0880" />
+    <circle cx="189.3081" cy="442.0880" r="2.0000" />
+    <circle cx="464.3081" cy="442.0880" r="2.0000" />
+  </g>
+  <g id="ETCH_LINE" fill="none" stroke="#0000FF" stroke-width="0.1">
+    <circle cx="442.7496" cy="538.5769" r="1.5000" />
+    <circle cx="478.2077" cy="546.1992" r="1.5000" />
+    <circle cx="501.6685" cy="569.1349" r="1.5000" />
+    <circle cx="463.3028" cy="480.9134" r="1.5000" />
+    <circle cx="478.1285" cy="506.6722" r="1.5000" />
+    <circle cx="531.3679" cy="573.8028" r="1.5000" />
+    <circle cx="552.6409" cy="600.2640" r="1.5000" />
+    <circle cx="570.7068" cy="571.3857" r="1.5000" />
+    <circle cx="599.2985" cy="596.4844" r="1.5000" />
+    <circle cx="526.5587" cy="503.2532" r="1.5000" />
+    <circle cx="554.3768" cy="533.6520" r="1.5000" />
+    <circle cx="608.6849" cy="570.2765" r="1.5000" />
+    <circle cx="626.9957" cy="604.1006" r="1.5000" />
+    <circle cx="483.0619" cy="459.4908" r="1.5000" />
+    <circle cx="589.0118" cy="519.2356" r="1.5000" />
+    <circle cx="638.8998" cy="563.1126" r="1.5000" />
+    <circle cx="529.2439" cy="463.8523" r="1.5000" />
+    <circle cx="565.2896" cy="492.3363" r="1.5000" />
+    <circle cx="621.7907" cy="534.1146" r="1.5000" />
+    <circle cx="657.2289" cy="538.8896" r="1.5000" />
+    <circle cx="507.4769" cy="444.3090" r="1.5000" />
+    <circle cx="562.7690" cy="457.3778" r="1.5000" />
+    <circle cx="612.0605" cy="486.3252" r="1.5000" />
+    <circle cx="692.8277" cy="528.7899" r="1.5000" />
+    <circle cx="543.8464" cy="434.6113" r="1.5000" />
+    <circle cx="600.0558" cy="451.7356" r="1.5000" />
+    <circle cx="655.1097" cy="473.0214" r="1.5000" />
+    <circle cx="686.4488" cy="474.0668" r="1.5000" />
+    <circle cx="705.2446" cy="499.7791" r="1.5000" />
+    <circle cx="573.6986" cy="425.6727" r="1.5000" />
+    <circle cx="601.0012" cy="424.0397" r="1.5000" />
+    <circle cx="637.9992" cy="446.9415" r="1.5000" />
+    <circle cx="544.2693" cy="398.5107" r="1.5000" />
+    <circle cx="650.4363" cy="421.5937" r="1.5000" />
+    <circle cx="689.7736" cy="439.3652" r="1.5000" />
+    <circle cx="723.6161" cy="433.7109" r="1.5000" />
+    <circle cx="511.5986" cy="385.8687" r="1.5000" />
+    <circle cx="574.2164" cy="385.9811" r="1.5000" />
+    <circle cx="616.9189" cy="401.8018" r="1.5000" />
+    <circle cx="675.8386" cy="408.1667" r="1.5000" />
+    <circle cx="716.0118" cy="394.5405" r="1.5000" />
+    <circle cx="539.0172" cy="367.1279" r="1.5000" />
+    <circle cx="616.5196" cy="369.9524" r="1.5000" />
+    <circle cx="645.9972" cy="360.9639" r="1.5000" />
+    <circle cx="687.0247" cy="367.4087" r="1.5000" />
+    <circle cx="592.2250" cy="351.0408" r="1.5000" />
+    <circle cx="509.5500" cy="344.1785" r="1.5000" />
+    <circle cx="586.9372" cy="324.3023" r="1.5000" />
+    <circle cx="617.1422" cy="317.9277" r="1.5000" />
+    <circle cx="694.2879" cy="322.6764" r="1.5000" />
+    <circle cx="725.6099" cy="324.7555" r="1.5000" />
+    <circle cx="653.4683" cy="298.1186" r="1.5000" />
+    <circle cx="682.8449" cy="282.1414" r="1.5000" />
+    <circle cx="535.5984" cy="318.6862" r="1.5000" />
+    <circle cx="551.4719" cy="296.2605" r="1.5000" />
+    <circle cx="579.4727" cy="297.8315" r="1.5000" />
+    <circle cx="615.6375" cy="276.6376" r="1.5000" />
+    <circle cx="681.2816" cy="247.0200" r="1.5000" />
+    <circle cx="708.7548" cy="253.0006" r="1.5000" />
+    <circle cx="562.6863" cy="270.4732" r="1.5000" />
+    <circle cx="632.6720" cy="237.9083" r="1.5000" />
+    <circle cx="697.0744" cy="223.6512" r="1.5000" />
+    <circle cx="492.0461" cy="298.1311" r="1.5000" />
+    <circle cx="530.6279" cy="273.2563" r="1.5000" />
+    <circle cx="653.1152" cy="210.8493" r="1.5000" />
+    <circle cx="605.5133" cy="216.1584" r="1.5000" />
+    <circle cx="627.9391" cy="189.2384" r="1.5000" />
+    <circle cx="659.2445" cy="175.4640" r="1.5000" />
+    <circle cx="537.4103" cy="228.5305" r="1.5000" />
+    <circle cx="572.2691" cy="208.8699" r="1.5000" />
+    <circle cx="623.5985" cy="160.9412" r="1.5000" />
+    <circle cx="495.8524" cy="240.6705" r="1.5000" />
+    <circle cx="548.9073" cy="184.6011" r="1.5000" />
+    <circle cx="606.9122" cy="137.7382" r="1.5000" />
+    <circle cx="456.2264" cy="257.3773" r="1.5000" />
+    <circle cx="507.3188" cy="206.4585" r="1.5000" />
+    <circle cx="549.5488" cy="150.7994" r="1.5000" />
+    <circle cx="573.5500" cy="121.0500" r="1.5000" />
+    <circle cx="601.7782" cy="96.8278" r="1.5000" />
+    <circle cx="468.9219" cy="233.3317" r="1.5000" />
+    <circle cx="488.6732" cy="182.6437" r="1.5000" />
+    <circle cx="517.9431" cy="139.3889" r="1.5000" />
+    <circle cx="537.5883" cy="113.9289" r="1.5000" />
+    <circle cx="506.2235" cy="111.9231" r="1.5000" />
+    <circle cx="436.1548" cy="226.0780" r="1.5000" />
+    <circle cx="463.0809" cy="167.1799" r="1.5000" />
+    <circle cx="485.8709" cy="134.7955" r="1.5000" />
+    <circle cx="514.8635" cy="83.3108" r="1.5000" />
+    <circle cx="527.3178" cy="48.1413" r="1.5000" />
+    <circle cx="464.5786" cy="114.5030" r="1.5000" />
+    <circle cx="490.1811" cy="51.1648" r="1.5000" />
+    <circle cx="421.5667" cy="185.0522" r="1.5000" />
+    <circle cx="440.3273" cy="97.5819" r="1.5000" />
+    <circle cx="450.3560" cy="59.9578" r="1.5000" />
+    <circle cx="393.0015" cy="183.7667" r="1.5000" />
+    <circle cx="405.0970" cy="151.2708" r="1.5000" />
+    <circle cx="412.6194" cy="98.4240" r="1.5000" />
+    <circle cx="418.3530" cy="23.0925" r="1.5000" />
+    <circle cx="392.6560" cy="117.2697" r="1.5000" />
+    <circle cx="391.9974" cy="29.7048" r="1.5000" />
+    <circle cx="373.4015" cy="203.4947" r="1.5000" />
+    <circle cx="377.7813" cy="86.2409" r="1.5000" />
+    <circle cx="376.1008" cy="51.9720" r="1.5000" />
+    <circle cx="349.5523" cy="136.1663" r="1.5000" />
+    <circle cx="353.2804" cy="70.2839" r="1.5000" />
+    <circle cx="336.2452" cy="46.9428" r="1.5000" />
+    <circle cx="337.1305" cy="11.2160" r="1.5000" />
+    <circle cx="334.5388" cy="199.2276" r="1.5000" />
+    <circle cx="332.2948" cy="168.2906" r="1.5000" />
+    <circle cx="312.5708" cy="103.9756" r="1.5000" />
+    <circle cx="324.6395" cy="75.5304" r="1.5000" />
+    <circle cx="304.2667" cy="47.5132" r="1.5000" />
+    <circle cx="308.1060" cy="138.3552" r="1.5000" />
+    <circle cx="271.3595" cy="57.6691" r="1.5000" />
+    <circle cx="295.9182" cy="164.3359" r="1.5000" />
+    <circle cx="285.8284" cy="117.1129" r="1.5000" />
+    <circle cx="269.1820" cy="93.5353" r="1.5000" />
+    <circle cx="247.6841" cy="74.8170" r="1.5000" />
+    <circle cx="255.3138" cy="33.9925" r="1.5000" />
+    <circle cx="305.3312" cy="232.7318" r="1.5000" />
+    <circle cx="274.7057" cy="190.9951" r="1.5000" />
+    <circle cx="266.6731" cy="163.9893" r="1.5000" />
+    <circle cx="235.1806" cy="101.1088" r="1.5000" />
+    <circle cx="277.2703" cy="230.4826" r="1.5000" />
+    <circle cx="247.6309" cy="185.0056" r="1.5000" />
+    <circle cx="245.7444" cy="146.3800" r="1.5000" />
+    <circle cx="220.7467" cy="135.0293" r="1.5000" />
+    <circle cx="207.3337" cy="99.5282" r="1.5000" />
+    <circle cx="193.9707" cy="68.3251" r="1.5000" />
+    <circle cx="255.9146" cy="211.8271" r="1.5000" />
+    <circle cx="194.6013" cy="126.9974" r="1.5000" />
+    <circle cx="176.5762" cy="105.8046" r="1.5000" />
+    <circle cx="228.6117" cy="216.8044" r="1.5000" />
+    <circle cx="191.9066" cy="160.4818" r="1.5000" />
+    <circle cx="144.7837" cy="108.9036" r="1.5000" />
+    <circle cx="204.4983" cy="201.5447" r="1.5000" />
+    <circle cx="173.5321" cy="188.5907" r="1.5000" />
+    <circle cx="156.3928" cy="162.5820" r="1.5000" />
+    <circle cx="134.3454" cy="136.1947" r="1.5000" />
+    <circle cx="254.4773" cy="279.6976" r="1.5000" />
+    <circle cx="237.4795" cy="258.2693" r="1.5000" />
+    <circle cx="176.8045" cy="222.0610" r="1.5000" />
+    <circle cx="144.3283" cy="189.3353" r="1.5000" />
+    <circle cx="127.9151" cy="164.4101" r="1.5000" />
+    <circle cx="97.6342" cy="149.8642" r="1.5000" />
+    <circle cx="101.3668" cy="181.8396" r="1.5000" />
+    <circle cx="85.0906" cy="209.6146" r="1.5000" />
+    <circle cx="45.0445" cy="206.0230" r="1.5000" />
+    <circle cx="28.9017" cy="242.4792" r="1.5000" />
+    <circle cx="20.2886" cy="268.3161" r="1.5000" />
+    <circle cx="474.8741" cy="582.5128" r="1.5000" />
+    <circle cx="438.5680" cy="498.5977" r="1.5000" />
+    <circle cx="521.6119" cy="610.4040" r="1.5000" />
+    <circle cx="513.3212" cy="540.1588" r="1.5000" />
+    <circle cx="581.4658" cy="617.3050" r="1.5000" />
+    <circle cx="501.6605" cy="484.9456" r="1.5000" />
+    <circle cx="589.2310" cy="548.9687" r="1.5000" />
+    <circle cx="667.7042" cy="573.5102" r="1.5000" />
+    <circle cx="586.8805" cy="475.5820" r="1.5000" />
+    <circle cx="653.7757" cy="503.8852" r="1.5000" />
+    <circle cx="519.3384" cy="418.0163" r="1.5000" />
+    <circle cx="716.8876" cy="464.5743" r="1.5000" />
+    <circle cx="647.2994" cy="393.8205" r="1.5000" />
+    <circle cx="727.1881" cy="356.9952" r="1.5000" />
+    <circle cx="560.3517" cy="340.6946" r="1.5000" />
+    <circle cx="661.8720" cy="331.7754" r="1.5000" />
+    <circle cx="716.5977" cy="280.6981" r="1.5000" />
+    <circle cx="652.0622" cy="265.1825" r="1.5000" />
+    <circle cx="583.7702" cy="246.2846" r="1.5000" />
+    <circle cx="684.4101" cy="198.1963" r="1.5000" />
+    <circle cx="484.5266" cy="268.2706" r="1.5000" />
+    <circle cx="648.0058" cy="144.2570" r="1.5000" />
+    <circle cx="581.4652" cy="170.7911" r="1.5000" />
+    <circle cx="517.3675" cy="171.5115" r="1.5000" />
+    <circle cx="562.7700" cy="75.2691" r="1.5000" />
+    <circle cx="468.1093" cy="205.5978" r="1.5000" />
+    <circle cx="477.7416" cy="87.4845" r="1.5000" />
+    <circle cx="399.3697" cy="230.3350" r="1.5000" />
+    <circle cx="438.4104" cy="137.3852" r="1.5000" />
+    <circle cx="465.3899" cy="23.6760" r="1.5000" />
+    <circle cx="411.6004" cy="70.7703" r="1.5000" />
+    <circle cx="371.8153" cy="165.4495" r="1.5000" />
+    <circle cx="373.0297" cy="10.2311" r="1.5000" />
+    <circle cx="345.6498" cy="99.3642" r="1.5000" />
+    <circle cx="345.1514" cy="228.2646" r="1.5000" />
+    <circle cx="292.6598" cy="18.0452" r="1.5000" />
+    <circle cx="292.8814" cy="76.5655" r="1.5000" />
+    <circle cx="303.0848" cy="192.9501" r="1.5000" />
+    <circle cx="255.9992" cy="119.8371" r="1.5000" />
+    <circle cx="215.4948" cy="43.1296" r="1.5000" />
+    <circle cx="221.4266" cy="173.0592" r="1.5000" />
+    <circle cx="160.6705" cy="74.4025" r="1.5000" />
+    <circle cx="275.1521" cy="259.1572" r="1.5000" />
+    <circle cx="169.2928" cy="136.9259" r="1.5000" />
+    <circle cx="108.6090" cy="118.4891" r="1.5000" />
+    <circle cx="207.4691" cy="234.9682" r="1.5000" />
+    <circle cx="131.0038" cy="215.1844" r="1.5000" />
+    <circle cx="68.4947" cy="167.1777" r="1.5000" />
+    <circle cx="56.1538" cy="245.3449" r="1.5000" />
+    <circle cx="10.0000" cy="310.4652" r="1.5000" />
+    <circle cx="241.8081" cy="610.0958" r="1.5000" />
+    <circle cx="491.8081" cy="610.0958" r="1.5000" />
+    <line x1="243.3081" y1="610.0958" x2="490.3081" y2="610.0958" />
+    <line x1="10.5000" y1="616.0958" x2="13.5000" y2="616.0958" />
+    <line x1="12.0000" y1="617.5958" x2="12.0000" y2="614.5958" />
+    <circle cx="12.0000" cy="616.0958" r="1.5000" />
+    <line x1="725.3961" y1="616.0958" x2="728.3961" y2="616.0958" />
+    <line x1="726.8961" y1="617.5958" x2="726.8961" y2="614.5958" />
+    <circle cx="726.8961" cy="616.0958" r="1.5000" />
+    <line x1="10.5000" y1="12.0000" x2="13.5000" y2="12.0000" />
+    <line x1="12.0000" y1="13.5000" x2="12.0000" y2="10.5000" />
+    <circle cx="12.0000" cy="12.0000" r="1.5000" />
+    <line x1="29.3081" y1="597.0880" x2="64.3081" y2="597.0880" />
+    <line x1="29.3081" y1="597.0880" x2="29.3081" y2="562.0880" />
+  </g>
+  <g id="ETCH_FILL" fill="#000000" stroke="none" font-family="monospace">
+    <circle cx="442.7496" cy="538.5769" r="0.7500" />
+    <text x="447.8696" y="538.5769" font-size="2.000" text-anchor="middle" dominant-baseline="central">T001</text>
+    <circle cx="478.2077" cy="546.1992" r="0.7500" />
+    <text x="483.3277" y="546.1992" font-size="2.000" text-anchor="middle" dominant-baseline="central">T002</text>
+    <circle cx="501.6685" cy="569.1349" r="0.7500" />
+    <text x="506.7885" y="569.1349" font-size="2.000" text-anchor="middle" dominant-baseline="central">T003</text>
+    <circle cx="463.3028" cy="480.9134" r="0.7500" />
+    <text x="468.4228" y="480.9134" font-size="2.000" text-anchor="middle" dominant-baseline="central">T004</text>
+    <circle cx="478.1285" cy="506.6722" r="0.7500" />
+    <text x="483.2485" y="506.6722" font-size="2.000" text-anchor="middle" dominant-baseline="central">T005</text>
+    <circle cx="531.3679" cy="573.8028" r="0.7500" />
+    <text x="536.4879" y="573.8028" font-size="2.000" text-anchor="middle" dominant-baseline="central">T006</text>
+    <circle cx="552.6409" cy="600.2640" r="0.7500" />
+    <text x="557.7609" y="600.2640" font-size="2.000" text-anchor="middle" dominant-baseline="central">T007</text>
+    <circle cx="570.7068" cy="571.3857" r="0.7500" />
+    <text x="575.8268" y="571.3857" font-size="2.000" text-anchor="middle" dominant-baseline="central">T008</text>
+    <circle cx="599.2985" cy="596.4844" r="0.7500" />
+    <text x="604.4185" y="596.4844" font-size="2.000" text-anchor="middle" dominant-baseline="central">T009</text>
+    <circle cx="526.5587" cy="503.2532" r="0.7500" />
+    <text x="531.6787" y="503.2532" font-size="2.000" text-anchor="middle" dominant-baseline="central">T010</text>
+    <circle cx="554.3768" cy="533.6520" r="0.7500" />
+    <text x="559.4968" y="533.6520" font-size="2.000" text-anchor="middle" dominant-baseline="central">T011</text>
+    <circle cx="608.6849" cy="570.2765" r="0.7500" />
+    <text x="613.8049" y="570.2765" font-size="2.000" text-anchor="middle" dominant-baseline="central">T012</text>
+    <circle cx="626.9957" cy="604.1006" r="0.7500" />
+    <text x="632.1157" y="604.1006" font-size="2.000" text-anchor="middle" dominant-baseline="central">T013</text>
+    <circle cx="483.0619" cy="459.4908" r="0.7500" />
+    <text x="488.1819" y="459.4908" font-size="2.000" text-anchor="middle" dominant-baseline="central">T014</text>
+    <circle cx="589.0118" cy="519.2356" r="0.7500" />
+    <text x="594.1318" y="519.2356" font-size="2.000" text-anchor="middle" dominant-baseline="central">T015</text>
+    <circle cx="638.8998" cy="563.1126" r="0.7500" />
+    <text x="644.0198" y="563.1126" font-size="2.000" text-anchor="middle" dominant-baseline="central">T016</text>
+    <circle cx="529.2439" cy="463.8523" r="0.7500" />
+    <text x="534.3639" y="463.8523" font-size="2.000" text-anchor="middle" dominant-baseline="central">T017</text>
+    <circle cx="565.2896" cy="492.3363" r="0.7500" />
+    <text x="570.4096" y="492.3363" font-size="2.000" text-anchor="middle" dominant-baseline="central">T018</text>
+    <circle cx="621.7907" cy="534.1146" r="0.7500" />
+    <text x="626.9107" y="534.1146" font-size="2.000" text-anchor="middle" dominant-baseline="central">T019</text>
+    <circle cx="657.2289" cy="538.8896" r="0.7500" />
+    <text x="662.3489" y="538.8896" font-size="2.000" text-anchor="middle" dominant-baseline="central">T020</text>
+    <circle cx="507.4769" cy="444.3090" r="0.7500" />
+    <text x="512.5969" y="444.3090" font-size="2.000" text-anchor="middle" dominant-baseline="central">T021</text>
+    <circle cx="562.7690" cy="457.3778" r="0.7500" />
+    <text x="567.8890" y="457.3778" font-size="2.000" text-anchor="middle" dominant-baseline="central">T022</text>
+    <circle cx="612.0605" cy="486.3252" r="0.7500" />
+    <text x="617.1805" y="486.3252" font-size="2.000" text-anchor="middle" dominant-baseline="central">T023</text>
+    <circle cx="692.8277" cy="528.7899" r="0.7500" />
+    <text x="697.9477" y="528.7899" font-size="2.000" text-anchor="middle" dominant-baseline="central">T024</text>
+    <circle cx="543.8464" cy="434.6113" r="0.7500" />
+    <text x="548.9664" y="434.6113" font-size="2.000" text-anchor="middle" dominant-baseline="central">T025</text>
+    <circle cx="600.0558" cy="451.7356" r="0.7500" />
+    <text x="605.1758" y="451.7356" font-size="2.000" text-anchor="middle" dominant-baseline="central">T026</text>
+    <circle cx="655.1097" cy="473.0214" r="0.7500" />
+    <text x="660.2297" y="473.0214" font-size="2.000" text-anchor="middle" dominant-baseline="central">T027</text>
+    <circle cx="686.4488" cy="474.0668" r="0.7500" />
+    <text x="691.5688" y="474.0668" font-size="2.000" text-anchor="middle" dominant-baseline="central">T028</text>
+    <circle cx="705.2446" cy="499.7791" r="0.7500" />
+    <text x="710.3646" y="499.7791" font-size="2.000" text-anchor="middle" dominant-baseline="central">T029</text>
+    <circle cx="573.6986" cy="425.6727" r="0.7500" />
+    <text x="578.8186" y="425.6727" font-size="2.000" text-anchor="middle" dominant-baseline="central">T030</text>
+    <circle cx="601.0012" cy="424.0397" r="0.7500" />
+    <text x="606.1212" y="424.0397" font-size="2.000" text-anchor="middle" dominant-baseline="central">T031</text>
+    <circle cx="637.9992" cy="446.9415" r="0.7500" />
+    <text x="643.1192" y="446.9415" font-size="2.000" text-anchor="middle" dominant-baseline="central">T032</text>
+    <circle cx="544.2693" cy="398.5107" r="0.7500" />
+    <text x="549.3893" y="398.5107" font-size="2.000" text-anchor="middle" dominant-baseline="central">T033</text>
+    <circle cx="650.4363" cy="421.5937" r="0.7500" />
+    <text x="655.5563" y="421.5937" font-size="2.000" text-anchor="middle" dominant-baseline="central">T034</text>
+    <circle cx="689.7736" cy="439.3652" r="0.7500" />
+    <text x="694.8936" y="439.3652" font-size="2.000" text-anchor="middle" dominant-baseline="central">T035</text>
+    <circle cx="723.6161" cy="433.7109" r="0.7500" />
+    <text x="728.7361" y="433.7109" font-size="2.000" text-anchor="middle" dominant-baseline="central">T036</text>
+    <circle cx="511.5986" cy="385.8687" r="0.7500" />
+    <text x="516.7186" y="385.8687" font-size="2.000" text-anchor="middle" dominant-baseline="central">T037</text>
+    <circle cx="574.2164" cy="385.9811" r="0.7500" />
+    <text x="579.3364" y="385.9811" font-size="2.000" text-anchor="middle" dominant-baseline="central">T038</text>
+    <circle cx="616.9189" cy="401.8018" r="0.7500" />
+    <text x="622.0389" y="401.8018" font-size="2.000" text-anchor="middle" dominant-baseline="central">T039</text>
+    <circle cx="675.8386" cy="408.1667" r="0.7500" />
+    <text x="680.9586" y="408.1667" font-size="2.000" text-anchor="middle" dominant-baseline="central">T040</text>
+    <circle cx="716.0118" cy="394.5405" r="0.7500" />
+    <text x="721.1318" y="394.5405" font-size="2.000" text-anchor="middle" dominant-baseline="central">T041</text>
+    <circle cx="539.0172" cy="367.1279" r="0.7500" />
+    <text x="544.1372" y="367.1279" font-size="2.000" text-anchor="middle" dominant-baseline="central">T042</text>
+    <circle cx="616.5196" cy="369.9524" r="0.7500" />
+    <text x="621.6396" y="369.9524" font-size="2.000" text-anchor="middle" dominant-baseline="central">T043</text>
+    <circle cx="645.9972" cy="360.9639" r="0.7500" />
+    <text x="651.1172" y="360.9639" font-size="2.000" text-anchor="middle" dominant-baseline="central">T044</text>
+    <circle cx="687.0247" cy="367.4087" r="0.7500" />
+    <text x="692.1447" y="367.4087" font-size="2.000" text-anchor="middle" dominant-baseline="central">T045</text>
+    <circle cx="592.2250" cy="351.0408" r="0.7500" />
+    <text x="597.3450" y="351.0408" font-size="2.000" text-anchor="middle" dominant-baseline="central">T046</text>
+    <circle cx="509.5500" cy="344.1785" r="0.7500" />
+    <text x="514.6700" y="344.1785" font-size="2.000" text-anchor="middle" dominant-baseline="central">T047</text>
+    <circle cx="586.9372" cy="324.3023" r="0.7500" />
+    <text x="592.0572" y="324.3023" font-size="2.000" text-anchor="middle" dominant-baseline="central">T048</text>
+    <circle cx="617.1422" cy="317.9277" r="0.7500" />
+    <text x="622.2622" y="317.9277" font-size="2.000" text-anchor="middle" dominant-baseline="central">T049</text>
+    <circle cx="694.2879" cy="322.6764" r="0.7500" />
+    <text x="699.4079" y="322.6764" font-size="2.000" text-anchor="middle" dominant-baseline="central">T050</text>
+    <circle cx="725.6099" cy="324.7555" r="0.7500" />
+    <text x="730.7299" y="324.7555" font-size="2.000" text-anchor="middle" dominant-baseline="central">T051</text>
+    <circle cx="653.4683" cy="298.1186" r="0.7500" />
+    <text x="658.5883" y="298.1186" font-size="2.000" text-anchor="middle" dominant-baseline="central">T052</text>
+    <circle cx="682.8449" cy="282.1414" r="0.7500" />
+    <text x="687.9649" y="282.1414" font-size="2.000" text-anchor="middle" dominant-baseline="central">T053</text>
+    <circle cx="535.5984" cy="318.6862" r="0.7500" />
+    <text x="540.7184" y="318.6862" font-size="2.000" text-anchor="middle" dominant-baseline="central">T054</text>
+    <circle cx="551.4719" cy="296.2605" r="0.7500" />
+    <text x="556.5919" y="296.2605" font-size="2.000" text-anchor="middle" dominant-baseline="central">T055</text>
+    <circle cx="579.4727" cy="297.8315" r="0.7500" />
+    <text x="584.5927" y="297.8315" font-size="2.000" text-anchor="middle" dominant-baseline="central">T056</text>
+    <circle cx="615.6375" cy="276.6376" r="0.7500" />
+    <text x="620.7575" y="276.6376" font-size="2.000" text-anchor="middle" dominant-baseline="central">T057</text>
+    <circle cx="681.2816" cy="247.0200" r="0.7500" />
+    <text x="686.4016" y="247.0200" font-size="2.000" text-anchor="middle" dominant-baseline="central">T058</text>
+    <circle cx="708.7548" cy="253.0006" r="0.7500" />
+    <text x="713.8748" y="253.0006" font-size="2.000" text-anchor="middle" dominant-baseline="central">T059</text>
+    <circle cx="562.6863" cy="270.4732" r="0.7500" />
+    <text x="567.8063" y="270.4732" font-size="2.000" text-anchor="middle" dominant-baseline="central">T060</text>
+    <circle cx="632.6720" cy="237.9083" r="0.7500" />
+    <text x="637.7920" y="237.9083" font-size="2.000" text-anchor="middle" dominant-baseline="central">T061</text>
+    <circle cx="697.0744" cy="223.6512" r="0.7500" />
+    <text x="702.1944" y="223.6512" font-size="2.000" text-anchor="middle" dominant-baseline="central">T062</text>
+    <circle cx="492.0461" cy="298.1311" r="0.7500" />
+    <text x="497.1661" y="298.1311" font-size="2.000" text-anchor="middle" dominant-baseline="central">T063</text>
+    <circle cx="530.6279" cy="273.2563" r="0.7500" />
+    <text x="535.7479" y="273.2563" font-size="2.000" text-anchor="middle" dominant-baseline="central">T064</text>
+    <circle cx="653.1152" cy="210.8493" r="0.7500" />
+    <text x="658.2352" y="210.8493" font-size="2.000" text-anchor="middle" dominant-baseline="central">T065</text>
+    <circle cx="605.5133" cy="216.1584" r="0.7500" />
+    <text x="610.6333" y="216.1584" font-size="2.000" text-anchor="middle" dominant-baseline="central">T066</text>
+    <circle cx="627.9391" cy="189.2384" r="0.7500" />
+    <text x="633.0591" y="189.2384" font-size="2.000" text-anchor="middle" dominant-baseline="central">T067</text>
+    <circle cx="659.2445" cy="175.4640" r="0.7500" />
+    <text x="664.3645" y="175.4640" font-size="2.000" text-anchor="middle" dominant-baseline="central">T068</text>
+    <circle cx="537.4103" cy="228.5305" r="0.7500" />
+    <text x="542.5303" y="228.5305" font-size="2.000" text-anchor="middle" dominant-baseline="central">T069</text>
+    <circle cx="572.2691" cy="208.8699" r="0.7500" />
+    <text x="577.3891" y="208.8699" font-size="2.000" text-anchor="middle" dominant-baseline="central">T070</text>
+    <circle cx="623.5985" cy="160.9412" r="0.7500" />
+    <text x="628.7185" y="160.9412" font-size="2.000" text-anchor="middle" dominant-baseline="central">T071</text>
+    <circle cx="495.8524" cy="240.6705" r="0.7500" />
+    <text x="500.9724" y="240.6705" font-size="2.000" text-anchor="middle" dominant-baseline="central">T072</text>
+    <circle cx="548.9073" cy="184.6011" r="0.7500" />
+    <text x="554.0273" y="184.6011" font-size="2.000" text-anchor="middle" dominant-baseline="central">T073</text>
+    <circle cx="606.9122" cy="137.7382" r="0.7500" />
+    <text x="612.0322" y="137.7382" font-size="2.000" text-anchor="middle" dominant-baseline="central">T074</text>
+    <circle cx="456.2264" cy="257.3773" r="0.7500" />
+    <text x="461.3464" y="257.3773" font-size="2.000" text-anchor="middle" dominant-baseline="central">T075</text>
+    <circle cx="507.3188" cy="206.4585" r="0.7500" />
+    <text x="512.4388" y="206.4585" font-size="2.000" text-anchor="middle" dominant-baseline="central">T076</text>
+    <circle cx="549.5488" cy="150.7994" r="0.7500" />
+    <text x="554.6688" y="150.7994" font-size="2.000" text-anchor="middle" dominant-baseline="central">T077</text>
+    <circle cx="573.5500" cy="121.0500" r="0.7500" />
+    <text x="578.6700" y="121.0500" font-size="2.000" text-anchor="middle" dominant-baseline="central">T078</text>
+    <circle cx="601.7782" cy="96.8278" r="0.7500" />
+    <text x="606.8982" y="96.8278" font-size="2.000" text-anchor="middle" dominant-baseline="central">T079</text>
+    <circle cx="468.9219" cy="233.3317" r="0.7500" />
+    <text x="474.0419" y="233.3317" font-size="2.000" text-anchor="middle" dominant-baseline="central">T080</text>
+    <circle cx="488.6732" cy="182.6437" r="0.7500" />
+    <text x="493.7932" y="182.6437" font-size="2.000" text-anchor="middle" dominant-baseline="central">T081</text>
+    <circle cx="517.9431" cy="139.3889" r="0.7500" />
+    <text x="523.0631" y="139.3889" font-size="2.000" text-anchor="middle" dominant-baseline="central">T082</text>
+    <circle cx="537.5883" cy="113.9289" r="0.7500" />
+    <text x="542.7083" y="113.9289" font-size="2.000" text-anchor="middle" dominant-baseline="central">T083</text>
+    <circle cx="506.2235" cy="111.9231" r="0.7500" />
+    <text x="511.3435" y="111.9231" font-size="2.000" text-anchor="middle" dominant-baseline="central">T084</text>
+    <circle cx="436.1548" cy="226.0780" r="0.7500" />
+    <text x="441.2748" y="226.0780" font-size="2.000" text-anchor="middle" dominant-baseline="central">T085</text>
+    <circle cx="463.0809" cy="167.1799" r="0.7500" />
+    <text x="468.2009" y="167.1799" font-size="2.000" text-anchor="middle" dominant-baseline="central">T086</text>
+    <circle cx="485.8709" cy="134.7955" r="0.7500" />
+    <text x="490.9909" y="134.7955" font-size="2.000" text-anchor="middle" dominant-baseline="central">T087</text>
+    <circle cx="514.8635" cy="83.3108" r="0.7500" />
+    <text x="519.9835" y="83.3108" font-size="2.000" text-anchor="middle" dominant-baseline="central">T088</text>
+    <circle cx="527.3178" cy="48.1413" r="0.7500" />
+    <text x="532.4378" y="48.1413" font-size="2.000" text-anchor="middle" dominant-baseline="central">T089</text>
+    <circle cx="464.5786" cy="114.5030" r="0.7500" />
+    <text x="469.6986" y="114.5030" font-size="2.000" text-anchor="middle" dominant-baseline="central">T090</text>
+    <circle cx="490.1811" cy="51.1648" r="0.7500" />
+    <text x="495.3011" y="51.1648" font-size="2.000" text-anchor="middle" dominant-baseline="central">T091</text>
+    <circle cx="421.5667" cy="185.0522" r="0.7500" />
+    <text x="426.6867" y="185.0522" font-size="2.000" text-anchor="middle" dominant-baseline="central">T092</text>
+    <circle cx="440.3273" cy="97.5819" r="0.7500" />
+    <text x="445.4473" y="97.5819" font-size="2.000" text-anchor="middle" dominant-baseline="central">T093</text>
+    <circle cx="450.3560" cy="59.9578" r="0.7500" />
+    <text x="455.4760" y="59.9578" font-size="2.000" text-anchor="middle" dominant-baseline="central">T094</text>
+    <circle cx="393.0015" cy="183.7667" r="0.7500" />
+    <text x="398.1215" y="183.7667" font-size="2.000" text-anchor="middle" dominant-baseline="central">T095</text>
+    <circle cx="405.0970" cy="151.2708" r="0.7500" />
+    <text x="410.2170" y="151.2708" font-size="2.000" text-anchor="middle" dominant-baseline="central">T096</text>
+    <circle cx="412.6194" cy="98.4240" r="0.7500" />
+    <text x="417.7394" y="98.4240" font-size="2.000" text-anchor="middle" dominant-baseline="central">T097</text>
+    <circle cx="418.3530" cy="23.0925" r="0.7500" />
+    <text x="423.4730" y="23.0925" font-size="2.000" text-anchor="middle" dominant-baseline="central">T098</text>
+    <circle cx="392.6560" cy="117.2697" r="0.7500" />
+    <text x="397.7760" y="117.2697" font-size="2.000" text-anchor="middle" dominant-baseline="central">T099</text>
+    <circle cx="391.9974" cy="29.7048" r="0.7500" />
+    <text x="397.1174" y="29.7048" font-size="2.000" text-anchor="middle" dominant-baseline="central">T100</text>
+    <circle cx="373.4015" cy="203.4947" r="0.7500" />
+    <text x="378.5215" y="203.4947" font-size="2.000" text-anchor="middle" dominant-baseline="central">T101</text>
+    <circle cx="377.7813" cy="86.2409" r="0.7500" />
+    <text x="382.9013" y="86.2409" font-size="2.000" text-anchor="middle" dominant-baseline="central">T102</text>
+    <circle cx="376.1008" cy="51.9720" r="0.7500" />
+    <text x="381.2208" y="51.9720" font-size="2.000" text-anchor="middle" dominant-baseline="central">T103</text>
+    <circle cx="349.5523" cy="136.1663" r="0.7500" />
+    <text x="354.6723" y="136.1663" font-size="2.000" text-anchor="middle" dominant-baseline="central">T104</text>
+    <circle cx="353.2804" cy="70.2839" r="0.7500" />
+    <text x="358.4004" y="70.2839" font-size="2.000" text-anchor="middle" dominant-baseline="central">T105</text>
+    <circle cx="336.2452" cy="46.9428" r="0.7500" />
+    <text x="341.3652" y="46.9428" font-size="2.000" text-anchor="middle" dominant-baseline="central">T106</text>
+    <circle cx="337.1305" cy="11.2160" r="0.7500" />
+    <text x="342.2505" y="11.2160" font-size="2.000" text-anchor="middle" dominant-baseline="central">T107</text>
+    <circle cx="334.5388" cy="199.2276" r="0.7500" />
+    <text x="339.6588" y="199.2276" font-size="2.000" text-anchor="middle" dominant-baseline="central">T108</text>
+    <circle cx="332.2948" cy="168.2906" r="0.7500" />
+    <text x="337.4148" y="168.2906" font-size="2.000" text-anchor="middle" dominant-baseline="central">T109</text>
+    <circle cx="312.5708" cy="103.9756" r="0.7500" />
+    <text x="317.6908" y="103.9756" font-size="2.000" text-anchor="middle" dominant-baseline="central">T110</text>
+    <circle cx="324.6395" cy="75.5304" r="0.7500" />
+    <text x="329.7595" y="75.5304" font-size="2.000" text-anchor="middle" dominant-baseline="central">T111</text>
+    <circle cx="304.2667" cy="47.5132" r="0.7500" />
+    <text x="309.3867" y="47.5132" font-size="2.000" text-anchor="middle" dominant-baseline="central">T112</text>
+    <circle cx="308.1060" cy="138.3552" r="0.7500" />
+    <text x="313.2260" y="138.3552" font-size="2.000" text-anchor="middle" dominant-baseline="central">T113</text>
+    <circle cx="271.3595" cy="57.6691" r="0.7500" />
+    <text x="276.4795" y="57.6691" font-size="2.000" text-anchor="middle" dominant-baseline="central">T114</text>
+    <circle cx="295.9182" cy="164.3359" r="0.7500" />
+    <text x="301.0382" y="164.3359" font-size="2.000" text-anchor="middle" dominant-baseline="central">T115</text>
+    <circle cx="285.8284" cy="117.1129" r="0.7500" />
+    <text x="290.9484" y="117.1129" font-size="2.000" text-anchor="middle" dominant-baseline="central">T116</text>
+    <circle cx="269.1820" cy="93.5353" r="0.7500" />
+    <text x="274.3020" y="93.5353" font-size="2.000" text-anchor="middle" dominant-baseline="central">T117</text>
+    <circle cx="247.6841" cy="74.8170" r="0.7500" />
+    <text x="252.8041" y="74.8170" font-size="2.000" text-anchor="middle" dominant-baseline="central">T118</text>
+    <circle cx="255.3138" cy="33.9925" r="0.7500" />
+    <text x="260.4338" y="33.9925" font-size="2.000" text-anchor="middle" dominant-baseline="central">T119</text>
+    <circle cx="305.3312" cy="232.7318" r="0.7500" />
+    <text x="310.4512" y="232.7318" font-size="2.000" text-anchor="middle" dominant-baseline="central">T120</text>
+    <circle cx="274.7057" cy="190.9951" r="0.7500" />
+    <text x="279.8257" y="190.9951" font-size="2.000" text-anchor="middle" dominant-baseline="central">T121</text>
+    <circle cx="266.6731" cy="163.9893" r="0.7500" />
+    <text x="271.7931" y="163.9893" font-size="2.000" text-anchor="middle" dominant-baseline="central">T122</text>
+    <circle cx="235.1806" cy="101.1088" r="0.7500" />
+    <text x="240.3006" y="101.1088" font-size="2.000" text-anchor="middle" dominant-baseline="central">T123</text>
+    <circle cx="277.2703" cy="230.4826" r="0.7500" />
+    <text x="282.3903" y="230.4826" font-size="2.000" text-anchor="middle" dominant-baseline="central">T124</text>
+    <circle cx="247.6309" cy="185.0056" r="0.7500" />
+    <text x="252.7509" y="185.0056" font-size="2.000" text-anchor="middle" dominant-baseline="central">T125</text>
+    <circle cx="245.7444" cy="146.3800" r="0.7500" />
+    <text x="250.8644" y="146.3800" font-size="2.000" text-anchor="middle" dominant-baseline="central">T126</text>
+    <circle cx="220.7467" cy="135.0293" r="0.7500" />
+    <text x="225.8667" y="135.0293" font-size="2.000" text-anchor="middle" dominant-baseline="central">T127</text>
+    <circle cx="207.3337" cy="99.5282" r="0.7500" />
+    <text x="212.4537" y="99.5282" font-size="2.000" text-anchor="middle" dominant-baseline="central">T128</text>
+    <circle cx="193.9707" cy="68.3251" r="0.7500" />
+    <text x="199.0907" y="68.3251" font-size="2.000" text-anchor="middle" dominant-baseline="central">T129</text>
+    <circle cx="255.9146" cy="211.8271" r="0.7500" />
+    <text x="261.0346" y="211.8271" font-size="2.000" text-anchor="middle" dominant-baseline="central">T130</text>
+    <circle cx="194.6013" cy="126.9974" r="0.7500" />
+    <text x="199.7213" y="126.9974" font-size="2.000" text-anchor="middle" dominant-baseline="central">T131</text>
+    <circle cx="176.5762" cy="105.8046" r="0.7500" />
+    <text x="181.6962" y="105.8046" font-size="2.000" text-anchor="middle" dominant-baseline="central">T132</text>
+    <circle cx="228.6117" cy="216.8044" r="0.7500" />
+    <text x="233.7317" y="216.8044" font-size="2.000" text-anchor="middle" dominant-baseline="central">T133</text>
+    <circle cx="191.9066" cy="160.4818" r="0.7500" />
+    <text x="197.0266" y="160.4818" font-size="2.000" text-anchor="middle" dominant-baseline="central">T134</text>
+    <circle cx="144.7837" cy="108.9036" r="0.7500" />
+    <text x="149.9037" y="108.9036" font-size="2.000" text-anchor="middle" dominant-baseline="central">T135</text>
+    <circle cx="204.4983" cy="201.5447" r="0.7500" />
+    <text x="209.6183" y="201.5447" font-size="2.000" text-anchor="middle" dominant-baseline="central">T136</text>
+    <circle cx="173.5321" cy="188.5907" r="0.7500" />
+    <text x="178.6521" y="188.5907" font-size="2.000" text-anchor="middle" dominant-baseline="central">T137</text>
+    <circle cx="156.3928" cy="162.5820" r="0.7500" />
+    <text x="161.5128" y="162.5820" font-size="2.000" text-anchor="middle" dominant-baseline="central">T138</text>
+    <circle cx="134.3454" cy="136.1947" r="0.7500" />
+    <text x="139.4654" y="136.1947" font-size="2.000" text-anchor="middle" dominant-baseline="central">T139</text>
+    <circle cx="254.4773" cy="279.6976" r="0.7500" />
+    <text x="259.5973" y="279.6976" font-size="2.000" text-anchor="middle" dominant-baseline="central">T140</text>
+    <circle cx="237.4795" cy="258.2693" r="0.7500" />
+    <text x="242.5995" y="258.2693" font-size="2.000" text-anchor="middle" dominant-baseline="central">T141</text>
+    <circle cx="176.8045" cy="222.0610" r="0.7500" />
+    <text x="181.9245" y="222.0610" font-size="2.000" text-anchor="middle" dominant-baseline="central">T142</text>
+    <circle cx="144.3283" cy="189.3353" r="0.7500" />
+    <text x="149.4483" y="189.3353" font-size="2.000" text-anchor="middle" dominant-baseline="central">T143</text>
+    <circle cx="127.9151" cy="164.4101" r="0.7500" />
+    <text x="133.0351" y="164.4101" font-size="2.000" text-anchor="middle" dominant-baseline="central">T144</text>
+    <circle cx="97.6342" cy="149.8642" r="0.7500" />
+    <text x="102.7542" y="149.8642" font-size="2.000" text-anchor="middle" dominant-baseline="central">T145</text>
+    <circle cx="101.3668" cy="181.8396" r="0.7500" />
+    <text x="106.4868" y="181.8396" font-size="2.000" text-anchor="middle" dominant-baseline="central">T146</text>
+    <circle cx="85.0906" cy="209.6146" r="0.7500" />
+    <text x="90.2106" y="209.6146" font-size="2.000" text-anchor="middle" dominant-baseline="central">T147</text>
+    <circle cx="45.0445" cy="206.0230" r="0.7500" />
+    <text x="50.1645" y="206.0230" font-size="2.000" text-anchor="middle" dominant-baseline="central">T148</text>
+    <circle cx="28.9017" cy="242.4792" r="0.7500" />
+    <text x="34.0217" y="242.4792" font-size="2.000" text-anchor="middle" dominant-baseline="central">T149</text>
+    <circle cx="20.2886" cy="268.3161" r="0.7500" />
+    <text x="25.4086" y="268.3161" font-size="2.000" text-anchor="middle" dominant-baseline="central">T150</text>
+    <circle cx="474.8741" cy="582.5128" r="0.7500" />
+    <text x="479.9941" y="582.5128" font-size="2.000" text-anchor="middle" dominant-baseline="central">V001</text>
+    <circle cx="438.5680" cy="498.5977" r="0.7500" />
+    <text x="443.6880" y="498.5977" font-size="2.000" text-anchor="middle" dominant-baseline="central">V002</text>
+    <circle cx="521.6119" cy="610.4040" r="0.7500" />
+    <text x="526.7319" y="610.4040" font-size="2.000" text-anchor="middle" dominant-baseline="central">V003</text>
+    <circle cx="513.3212" cy="540.1588" r="0.7500" />
+    <text x="518.4412" y="540.1588" font-size="2.000" text-anchor="middle" dominant-baseline="central">V004</text>
+    <circle cx="581.4658" cy="617.3050" r="0.7500" />
+    <text x="586.5858" y="617.3050" font-size="2.000" text-anchor="middle" dominant-baseline="central">V005</text>
+    <circle cx="501.6605" cy="484.9456" r="0.7500" />
+    <text x="506.7805" y="484.9456" font-size="2.000" text-anchor="middle" dominant-baseline="central">V006</text>
+    <circle cx="589.2310" cy="548.9687" r="0.7500" />
+    <text x="594.3510" y="548.9687" font-size="2.000" text-anchor="middle" dominant-baseline="central">V007</text>
+    <circle cx="667.7042" cy="573.5102" r="0.7500" />
+    <text x="672.8242" y="573.5102" font-size="2.000" text-anchor="middle" dominant-baseline="central">V008</text>
+    <circle cx="586.8805" cy="475.5820" r="0.7500" />
+    <text x="592.0005" y="475.5820" font-size="2.000" text-anchor="middle" dominant-baseline="central">V009</text>
+    <circle cx="653.7757" cy="503.8852" r="0.7500" />
+    <text x="658.8957" y="503.8852" font-size="2.000" text-anchor="middle" dominant-baseline="central">V010</text>
+    <circle cx="519.3384" cy="418.0163" r="0.7500" />
+    <text x="524.4584" y="418.0163" font-size="2.000" text-anchor="middle" dominant-baseline="central">V011</text>
+    <circle cx="716.8876" cy="464.5743" r="0.7500" />
+    <text x="722.0076" y="464.5743" font-size="2.000" text-anchor="middle" dominant-baseline="central">V012</text>
+    <circle cx="647.2994" cy="393.8205" r="0.7500" />
+    <text x="652.4194" y="393.8205" font-size="2.000" text-anchor="middle" dominant-baseline="central">V013</text>
+    <circle cx="727.1881" cy="356.9952" r="0.7500" />
+    <text x="732.3081" y="356.9952" font-size="2.000" text-anchor="middle" dominant-baseline="central">V014</text>
+    <circle cx="560.3517" cy="340.6946" r="0.7500" />
+    <text x="565.4717" y="340.6946" font-size="2.000" text-anchor="middle" dominant-baseline="central">V015</text>
+    <circle cx="661.8720" cy="331.7754" r="0.7500" />
+    <text x="666.9920" y="331.7754" font-size="2.000" text-anchor="middle" dominant-baseline="central">V016</text>
+    <circle cx="716.5977" cy="280.6981" r="0.7500" />
+    <text x="721.7177" y="280.6981" font-size="2.000" text-anchor="middle" dominant-baseline="central">V017</text>
+    <circle cx="652.0622" cy="265.1825" r="0.7500" />
+    <text x="657.1822" y="265.1825" font-size="2.000" text-anchor="middle" dominant-baseline="central">V018</text>
+    <circle cx="583.7702" cy="246.2846" r="0.7500" />
+    <text x="588.8902" y="246.2846" font-size="2.000" text-anchor="middle" dominant-baseline="central">V019</text>
+    <circle cx="684.4101" cy="198.1963" r="0.7500" />
+    <text x="689.5301" y="198.1963" font-size="2.000" text-anchor="middle" dominant-baseline="central">V020</text>
+    <circle cx="484.5266" cy="268.2706" r="0.7500" />
+    <text x="489.6466" y="268.2706" font-size="2.000" text-anchor="middle" dominant-baseline="central">V021</text>
+    <circle cx="648.0058" cy="144.2570" r="0.7500" />
+    <text x="653.1258" y="144.2570" font-size="2.000" text-anchor="middle" dominant-baseline="central">V022</text>
+    <circle cx="581.4652" cy="170.7911" r="0.7500" />
+    <text x="586.5852" y="170.7911" font-size="2.000" text-anchor="middle" dominant-baseline="central">V023</text>
+    <circle cx="517.3675" cy="171.5115" r="0.7500" />
+    <text x="522.4875" y="171.5115" font-size="2.000" text-anchor="middle" dominant-baseline="central">V024</text>
+    <circle cx="562.7700" cy="75.2691" r="0.7500" />
+    <text x="567.8900" y="75.2691" font-size="2.000" text-anchor="middle" dominant-baseline="central">V025</text>
+    <circle cx="468.1093" cy="205.5978" r="0.7500" />
+    <text x="473.2293" y="205.5978" font-size="2.000" text-anchor="middle" dominant-baseline="central">V026</text>
+    <circle cx="477.7416" cy="87.4845" r="0.7500" />
+    <text x="482.8616" y="87.4845" font-size="2.000" text-anchor="middle" dominant-baseline="central">V027</text>
+    <circle cx="399.3697" cy="230.3350" r="0.7500" />
+    <text x="404.4897" y="230.3350" font-size="2.000" text-anchor="middle" dominant-baseline="central">V028</text>
+    <circle cx="438.4104" cy="137.3852" r="0.7500" />
+    <text x="443.5304" y="137.3852" font-size="2.000" text-anchor="middle" dominant-baseline="central">V029</text>
+    <circle cx="465.3899" cy="23.6760" r="0.7500" />
+    <text x="470.5099" y="23.6760" font-size="2.000" text-anchor="middle" dominant-baseline="central">V030</text>
+    <circle cx="411.6004" cy="70.7703" r="0.7500" />
+    <text x="416.7204" y="70.7703" font-size="2.000" text-anchor="middle" dominant-baseline="central">V031</text>
+    <circle cx="371.8153" cy="165.4495" r="0.7500" />
+    <text x="376.9353" y="165.4495" font-size="2.000" text-anchor="middle" dominant-baseline="central">V032</text>
+    <circle cx="373.0297" cy="10.2311" r="0.7500" />
+    <text x="378.1497" y="10.2311" font-size="2.000" text-anchor="middle" dominant-baseline="central">V033</text>
+    <circle cx="345.6498" cy="99.3642" r="0.7500" />
+    <text x="350.7698" y="99.3642" font-size="2.000" text-anchor="middle" dominant-baseline="central">V034</text>
+    <circle cx="345.1514" cy="228.2646" r="0.7500" />
+    <text x="350.2714" y="228.2646" font-size="2.000" text-anchor="middle" dominant-baseline="central">V035</text>
+    <circle cx="292.6598" cy="18.0452" r="0.7500" />
+    <text x="297.7798" y="18.0452" font-size="2.000" text-anchor="middle" dominant-baseline="central">V036</text>
+    <circle cx="292.8814" cy="76.5655" r="0.7500" />
+    <text x="298.0014" y="76.5655" font-size="2.000" text-anchor="middle" dominant-baseline="central">V037</text>
+    <circle cx="303.0848" cy="192.9501" r="0.7500" />
+    <text x="308.2048" y="192.9501" font-size="2.000" text-anchor="middle" dominant-baseline="central">V038</text>
+    <circle cx="255.9992" cy="119.8371" r="0.7500" />
+    <text x="261.1192" y="119.8371" font-size="2.000" text-anchor="middle" dominant-baseline="central">V039</text>
+    <circle cx="215.4948" cy="43.1296" r="0.7500" />
+    <text x="220.6148" y="43.1296" font-size="2.000" text-anchor="middle" dominant-baseline="central">V040</text>
+    <circle cx="221.4266" cy="173.0592" r="0.7500" />
+    <text x="226.5466" y="173.0592" font-size="2.000" text-anchor="middle" dominant-baseline="central">V041</text>
+    <circle cx="160.6705" cy="74.4025" r="0.7500" />
+    <text x="165.7905" y="74.4025" font-size="2.000" text-anchor="middle" dominant-baseline="central">V042</text>
+    <circle cx="275.1521" cy="259.1572" r="0.7500" />
+    <text x="280.2721" y="259.1572" font-size="2.000" text-anchor="middle" dominant-baseline="central">V043</text>
+    <circle cx="169.2928" cy="136.9259" r="0.7500" />
+    <text x="174.4128" y="136.9259" font-size="2.000" text-anchor="middle" dominant-baseline="central">V044</text>
+    <circle cx="108.6090" cy="118.4891" r="0.7500" />
+    <text x="113.7290" y="118.4891" font-size="2.000" text-anchor="middle" dominant-baseline="central">V045</text>
+    <circle cx="207.4691" cy="234.9682" r="0.7500" />
+    <text x="212.5891" y="234.9682" font-size="2.000" text-anchor="middle" dominant-baseline="central">V046</text>
+    <circle cx="131.0038" cy="215.1844" r="0.7500" />
+    <text x="136.1238" y="215.1844" font-size="2.000" text-anchor="middle" dominant-baseline="central">V047</text>
+    <circle cx="68.4947" cy="167.1777" r="0.7500" />
+    <text x="73.6147" y="167.1777" font-size="2.000" text-anchor="middle" dominant-baseline="central">V048</text>
+    <circle cx="56.1538" cy="245.3449" r="0.7500" />
+    <text x="61.2738" y="245.3449" font-size="2.000" text-anchor="middle" dominant-baseline="central">V049</text>
+    <circle cx="10.0000" cy="310.4652" r="0.7500" />
+    <text x="15.1200" y="310.4652" font-size="2.000" text-anchor="middle" dominant-baseline="central">V050</text>
+    <circle cx="241.8081" cy="610.0958" r="0.7500" />
+    <circle cx="491.8081" cy="610.0958" r="0.7500" />
+    <text x="366.8081" y="605.5958" font-size="3.500" text-anchor="middle">SCALE 250.000</text>
+    <text x="66.8081" y="597.0880" font-size="3.500" dominant-baseline="central">X+</text>
+    <text x="29.3081" y="559.5880" font-size="3.500" text-anchor="middle">Y+</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+parameter,value_mm,description
+j3_coupler_bottom_z_home_mm,100.967,J3 coupler bottom face World Z at Z_joint = 0
+protrusion_below_j3_mm,60.000,Configured pointer tip protrusion P_tip below J3 coupler bottom
+tip_z_home_mm,40.967,Pointer tip World Z at Z_joint = 0 (use for R.tipZ)
+tabletop_z_mm,-35.000,Tabletop World Z (Base_Base bottom)
+plate_thickness_mm,5.000,Cast acrylic calibration plate thickness
+plate_top_z_mm,-30.000,Calibration plate top surface World Z
+z_joint_contact_mm,-70.967,Z-joint travel required for pointer tip to touch plate top surface
+z_lower_limit_mm,-100.000,Assumed lower Z-joint limit relative to home
+z_contact_margin_mm,29.033,Margin above lower Z-joint limit at plate contact
+tip_offset_from_j3_axis_mm,0.000000,Modelled XY concentricity offset of pointer bore vs J3 axis

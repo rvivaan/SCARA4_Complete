@@ -1,28 +1,176 @@
-# Calibration plate parameters (TODO: fill in when building the generator from the separate prompt)
+# ==============================================================================
+# SCARA4 Calibration CAD Generator — Master Configuration (Single Source of Truth)
+# Units: mm, deg (unless explicitly suffixed otherwise). Frame: SolidWorks World (+Z up).
+# NOTE: Never invent a missing dimension; leave unknown items as "TODO".
+# ==============================================================================
+
+robot:
+  j1_xy_mm: [42.5, 0.0]
+  L1_mm: 228.0
+  L2_mm: 136.5
+  # Home pose (all joints = 0) = exported SolidWorks pose
+  q1_home_deg: 88.295           # Arm 1 geometric angle from World +X
+  q2_home_deg: -95.622          # Arm 2 geometric angle relative to Arm 1
+  elbow_sign: -1                # Same elbow side as home (q2_home_deg < 0)
+  j2_home_xy_mm: [49.285, 227.899]
+  j3_home_xy_mm: [184.670, 210.490]
+  # Joint limits relative to home (ASSUMED, confirm on hardware)
+  limits_rel_home:
+    j1_deg: [-120.0, 90.0]
+    j2_deg: [-50.0, 85.0]
+    j3_deg: [-180.0, 180.0]
+    z_mm: [-100.0, 100.0]
+  # Heights in World frame (+Z up), verified from SolidWorks STEP/XML
+  tabletop_z_mm: -35.0                  # Bottom of Base_Base on tabletop
+  j3_coupler_bottom_z_home_mm: 100.967  # Bottom mounting face of J3 Coupler at Z=0
+  # Column & Base footprint (verified from STEP files)
+  column_radius_mm: 60.0                # J1 coupler / Base cover / Z-axis Bottom Plate OD = 120 mm
+  base_footprint:
+    x_min_mm: -107.5
+    x_max_mm: 107.5
+    y_min_mm: -70.0
+    y_max_mm: 70.0
+    right_fillet_centers_xy_mm: [[47.5, -10.0], [47.5, 10.0]]
+    right_fillet_r_mm: 60.0
+    left_fillet_r_mm: 3.0
+    include_arduino_case: false         # Ignored per user instruction
+
+laser:
+  material: "Cast Acrylic"
+  thickness_mm: 5.0                     # Confirmed 5 mm cast acrylic
+  bed_w_mm: TODO                        # Laser bed width (mm)
+  bed_h_mm: TODO                        # Laser bed height (mm)
+  software: TODO                        # e.g., LightBurn / RDWorks / Epilog
+  kerf_mm: TODO                         # Total laser cut kerf width (mm); 0.0 used until filled in
+  layers:
+    CUT:
+      aci: 1
+      rgb: "#FF0000"
+      stroke_mm: 0.1
+    ETCH_FILL:
+      aci: 7
+      rgb: "#000000"
+      stroke_mm: 0.05
+    ETCH_LINE:
+      aci: 5
+      rgb: "#0000FF"
+      stroke_mm: 0.1
+
 plate:
-  width_mm: TODO
-  depth_mm: TODO
-  thickness_mm: TODO
-  material: TODO
-  origin_in_base_mm:
-    x: TODO
-    y: TODO
-    z: TODO
+  single_piece: true                    # Single sheet with base cutout (robot stays on table)
+  outer_margin_mm: 10.0                 # Min margin outside outer dots
+  corner_radius_mm: 5.0                 # R5 rounded outer corners
+  base_cutout_clearance_mm: 2.0         # Drop-over clearance around Base_Base on CUT layer
+  joint_margin_deg: 3.0                 # Required margin from J1/J2 limits
+  sample_step_deg: 0.5                  # Joint sampling grid resolution
+  base_clearance_mm: 15.0               # Dot clearance from Base_Base footprint
+  column_clearance_mm: 15.0             # Dot clearance from rotating column R60
+  edge_clearance_mm: 8.0                # Dot clearance from plate outer edge and cutout edge
+  dots:
+    n_train: 150
+    n_test: 50
+    min_spacing_mm: 12.0
+    seed: 42
+    dot_diameter_mm: 1.5
+    ring_diameter_mm: 3.0
+    ring_linewidth_mm: 0.1
+    text_height_mm: 2.0
+    text_char_width_ratio: 0.68
+    text_padding_mm: 0.4
+    text_offset_mm: 2.4
+    boundary_seed_stride: 3             # Stride along outer workspace boundary for coverage seeds
+  fiducials:
+    size_mm: 3.0
+    inset_from_edge_mm: 12.0
+    corners: ["BL", "BR", "TL"]
+    clearance_mm: 6.0
+  scale_check:
+    distance_mm: 250.000
+    label: "SCALE 250.000"
+    text_height_mm: 3.5
+    x_center_mm: 42.5
+    y_offset_from_bottom_mm: 18.0
+    exclusion_pad_x_mm: 12.0
+    exclusion_pad_y_mm: 10.0
+  dowel_pins:
+    diameter_mm: 4.0                    # TODO: confirm 4.0 mm dowel pins with hardware
+    positions_world_mm: [[-135.0, -70.0], [140.0, -70.0]]
+    clearance_mm: 8.0
+  world_frame_arrow:
+    origin_mm: [42.5, 0.0]
+    legend_xy_mm: [-295.0, -225.0]      # World frame arrow legend in clear bottom-left region
+    length_mm: 35.0
+    head_length_mm: 6.0
+    head_width_mm: 4.0
+    text_height_mm: 3.5
+    exclusion_pad_mm: 12.0
+  vial_rack:
+    enabled: false
+    center_xy_mm: [42.5, 270.0]
+    rows: 3
+    cols: 3
+    pitch_mm: 25.0
+    vial_diameter_mm: 18.0
+    outline_margin_mm: 6.0
+  cad_viz:
+    etch_height_mm: 0.20
+    ring_wall_mm: 0.30
+    vial_wall_mm: 0.50
+    fiducial_line_width_mm: 0.40
+    scale_bar_width_mm: 0.50
 
-targets:
-  pattern: TODO
-  grid_spacing_mm: TODO
-  dot_diameter_mm: TODO
-  etch_depth_mm: TODO
-  train_count: TODO
-  test_count: TODO
-  min_radius_mm: TODO
-  max_radius_mm: TODO
+pointer:
+  material: "PETG"
+  infill_interface_pct: 100
+  # J3 mounting interface measured from J3_Coupler & Gripper_to_J3_connector STEP files
+  j3_interface:
+    flange_od_mm: 78.0
+    flange_thickness_mm: 6.0
+    bolt_circle_d_mm: 67.50
+    bolt_hole_d_mm: 4.3                 # M4 clearance holes
+    bolt_angles_deg: [18.0, 162.0, 198.0, 342.0]
+    j3_bore_d_mm: 12.50                 # Coaxial center bore in J3 Coupler
+    pilot_clearance_mm: 0.10            # Pilot OD = 12.40 mm for concentric registration
+    pilot_height_mm: 6.0
+    pilot_chamfer_mm: 0.5
+  vbit:
+    type: "Carbide engraving V-bit"
+    shank_d_mm: 3.175                   # h6 shank diameter (user to confirm with calipers)
+    included_angle_deg: 30.0
+    tip_flat_mm: 0.1
+    overall_length_mm: 38.0             # User to confirm with calipers
+  clamp:
+    protrusion_below_j3_mm: 60.0        # P_tip below J3 coupler bottom face
+    z_limit_warn_margin_mm: 10.0
+    bore_undersize_mm: 0.20             # Printed bore = 2.975 mm, ream to 3.175 mm
+    boss_od_mm: 24.0
+    cone_top_od_mm: 46.0
+    cone_bottom_z_mm: -20.0
+    boss_bottom_z_mm: -42.0             # Gives 20 mm shank grip below stop at Z=-22 mm
+    knockout_hole_d_mm: 2.0             # Top knockout hole through pilot/flange to stop
+    ejection_slot_width_mm: 3.5         # Short side slot above stop for pushing out bit
+    ejection_slot_z_range_mm: [-21.0, -14.0]
+    set_screws:
+      count: 2
+      angles_deg: [0.0, 90.0]           # Orthogonal 90 deg clamping
+      z_mm: -32.0
+      thread_size: "M3 (brass-tipped or printed pad)"
+      clearance_hole_d_mm: 3.3
+      nut_trap_af_mm: 5.6               # M3 hex nut across-flats + print clearance
+      nut_trap_thickness_mm: 2.6
+      nut_trap_radius_mm: 6.5           # Radial center of M3 nut trap from J3 axis
+  pogo_pin:
+    enabled: false                      # Disabled per user request (barrel play error)
+    body_d_mm: TODO
+    flange_d_mm: TODO
+    total_length_mm: TODO
+    travel_mm: TODO
+    tip_d_mm: TODO
 
-mounting_holes:
-  diameter_mm: TODO
-  positions_mm: TODO
-
-output:
-  cad_dir: ../../cad/calibration_fixtures
-  points_csv: points.csv
+camera_mount:
+  enabled: false                        # Skipped per user request; leave TODO
+  model: TODO
+  body_diameter_mm: TODO
+  working_distance_mm: TODO
+  ring_light_od_mm: TODO
+  ring_light_id_mm: TODO

@@ -47,3 +47,9 @@ data/results/
 # Firmware host test binary
 firmware/host_test/s4_host_test
 firmware/host_test/s4_host_test.exe
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.pyc
