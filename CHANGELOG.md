@@ -41,3 +41,22 @@
 - `data/measurements/README.md`, `template_3marker.csv`, `template_single_point.csv`
 - `tests/run_all_tests.m`
 - `.github/workflows/firmware.yml`
+
+## 2026-12-06 — Calibration CAD (`calib_cad`) Integration & Simulations
+
+### Moved
+- `calib_cad/` Python generator (`checks.py`, `config.yaml`, `export_sw_parts.py`, `kinematics.py`, `make_calib_cad.py`, `plate_gen.py`, `pointer_gen.py`, `README.md`, plus git-ignored `.venv/`) -> `tools/calib_cad/`.
+- `calib_cad/outputs/` (26 generated CAD/laser/drawing/CSV/PNG files, including `sw_views/` iterations v1–v4) -> `cad/calibration_fixtures/`.
+
+### Added
+- `tools/calib_cad/requirements.txt` (pinned Python 3.12 packages from `.venv`).
+- `tools/capture/s4_read_plate_points.m` (supports both `calib_cad` `points.csv` + `tip_params.csv` and legacy CSV schemas).
+- `calibration/sim/s4_sim_calib_plate.m` (cross-checks 200-row `points.csv` vs MATLAB `s4_fk`, simulates flat-plate single-point POE-P-GMM for same vs random approach, and evaluates Z-extrapolation with/without a 40 mm spacer).
+- `sim/control/SCARA4_calib_capture_sim.m` (firmware-equivalent closed-loop stepper simulation of the 2 mm same-direction capture sequence across plate dots).
+
+### Edited
+- `.gitignore`: ignore `.venv/`, `venv/`, `__pycache__/`, `*.pyc`.
+- `tools/calib_cad/make_calib_cad.py`, `export_sw_parts.py`, `README.md`: write outputs to `cad/calibration_fixtures/`.
+- `scara4_paths.m`, `tools/capture/s4_capture_config.m`, `s4_jog_record.m`, `s4_camera_capture.m`: wired to `cad/calibration_fixtures/points.csv` and `tip_params.csv`.
+- `tests/run_all_tests.m`: added Check 5 (`calib plate FK & CSV` cross-check across all 200 points).
+- `README.md`, `docs/calibration_procedure.md`, `cad/calibration_fixtures/README.md`: updated layout, quick start, measured `tip_params.csv` heights, simulation results, and open TODOs.
