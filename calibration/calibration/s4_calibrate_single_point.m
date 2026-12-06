@@ -72,7 +72,7 @@ mu6(4:10, :) = G3.mu;
 Sig6 = zeros(10, 10, K);
 for k = 1:K
     Sig6(1:3, 1:3, k) = 1e-9 * eye(3);
-    Sig6(4:10, 4:10, k) = G3.Sigma;
+    Sig6(4:10, 4:10, k) = G3.Sigma(:, :, k);
 end
 G6 = struct('K', K, 'alpha', G3.alpha, 'mu', mu6, 'Sigma', Sig6, 'll', G3.ll, 'iter', G3.iter);
 gm6 = struct('G', G6, 'muX', [0 0 0 gm3.muX], 'sdX', [1 1 1 gm3.sdX], ...
