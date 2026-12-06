@@ -30,11 +30,16 @@ fprintf('\n================ 4) MATLAB PARSE SMOKE TEST ======================\n'
 ok4 = check_syntax_all(root);
 ok = ok && ok4;
 
+fprintf('\n================ 5) CALIBRATION PLATE FK & CSV CHECK =============\n');
+ok5 = check_calib_plate_csv();
+ok = ok && ok5;
+
 fprintf('\n================ SUMMARY =========================================\n');
 fprintf('  s4_test_all            : %s\n', pf(ok1));
 fprintf('  s4_test_single_point   : %s\n', pf(ok2));
 fprintf('  parameter consistency  : %s\n', pf(ok3));
 fprintf('  syntax smoke test      : %s\n', pf(ok4));
+fprintf('  calib plate FK & CSV   : %s\n', pf(ok5));
 fprintf('  OVERALL                : %s\n', pf(ok));
 end
 
@@ -195,4 +200,26 @@ for k = 1:numel(files)
     end
 end
 fprintf('  Checked %d .m files: %d syntax error(s).\n', numel(files), badCount);
+end
+
+function ok = check_calib_plate_csv()
+paths = scara4_paths();
+[pts, tipParams] = s4_read_plate_points(paths.calibPointsCsv, paths.calibTipParamsCsv);
+nTrain = sum(arrayfun(@(p) strcmpi(p.set, 'train'), pts));
+nTest  = sum(arrayfun(@(p) strcmpi(p.set, 'test'), pts));
+
+S = s4_params();
+S.R.tipZ = tipParams.tip_z_home_mm * 1e-3;
+nom = s4_nominal_model(S.R);
+d = pi/180;
+maxXY = 0; maxZ = 0;
+for k = 1:numel(pts)
+    qn = pts(k).q_nom_deg_mm;
+    g = s4_fk(nom.XI, nom.M, [qn(1)*d, qn(2)*1e-3, qn(3)*d, qn(4)*d]);
+    maxXY = max(maxXY, hypot(g(1,4)*1e3 - pts(k).x, g(2,4)*1e3 - pts(k).y));
+    maxZ  = max(maxZ, abs(g(3,4)*1e3 - pts(k).z));
+end
+ok = (nTrain == 150) && (nTest == 50) && (maxXY < 1e-3) && (maxZ < 1e-3);
+fprintf('  Points loaded: %d train, %d test | max FK diff: XY=%.2e mm, Z=%.2e mm -> %s\n', ...
+    nTrain, nTest, maxXY, maxZ, pf(ok));
 end
