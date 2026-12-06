@@ -1,0 +1,28 @@
+# Calibration plate parameters (TODO: fill in when building the generator from the separate prompt)
+plate:
+  width_mm: TODO
+  depth_mm: TODO
+  thickness_mm: TODO
+  material: TODO
+  origin_in_base_mm:
+    x: TODO
+    y: TODO
+    z: TODO
+
+targets:
+  pattern: TODO
+  grid_spacing_mm: TODO
+  dot_diameter_mm: TODO
+  etch_depth_mm: TODO
+  train_count: TODO
+  test_count: TODO
+  min_radius_mm: TODO
+  max_radius_mm: TODO
+
+mounting_holes:
+  diameter_mm: TODO
+  positions_mm: TODO
+
+output:
+  cad_dir: ../../cad/calibration_fixtures
+  points_csv: points.csv

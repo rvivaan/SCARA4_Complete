@@ -1,0 +1,22 @@
+name: Firmware Host Tests
+
+on:
+  push:
+
+jobs:
+  host-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: firmware/host_test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build host test
+        run: make -f Makefile.host
+
+      - name: Run host test and verify output
+        run: |
+          ./s4_host_test | tee host_test.log
+          tail -n 1 host_test.log | grep -q "ALL HOST TESTS PASSED"
