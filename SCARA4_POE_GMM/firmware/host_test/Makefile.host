@@ -1,0 +1,9 @@
+# Host (PC) build of the firmware with a simulated robot: make -f Makefile.host
+CC ?= gcc
+CFLAGS = -O2 -Wall -Wextra -Wno-unused-function -std=c99 -I test_calib -I ../include
+SRC = ../src/controller.c ../src/trajectory.c ../src/kinematics.c ../src/gmm_comp.c \
+      ../src/mt6701.c ../src/tmc2209.c ../src/app.c hal_host.c test_host.c
+s4_host_test: $(SRC)
+	$(CC) $(CFLAGS) -o $@ $(SRC) -lm
+clean:
+	rm -f s4_host_test

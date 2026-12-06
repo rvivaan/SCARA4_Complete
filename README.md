@@ -72,6 +72,7 @@ SCARA4_Complete/
 │   ├── SCARA4_DataFile.m             Data file written by smimport for the .xml
 │   ├── SCARA4_cad_torque.m           Basic gravity + inertia torque run on the CAD model
 │   ├── SCARA4_friction_margins.m     Current friction / detent / margin script (header: v2)
+│   ├── SCARA4_static_torque.m        Static motor torque and margin on an x-y grid of workspace points
 │   ├── SCARA4_friction.avi           Recording of the friction run (TODO: confirm source)
 │   └── SCARA4_torque.avi             Recording of the torque run (TODO: confirm source)
 └── docs/
@@ -85,7 +86,8 @@ SCARA4_Complete/
 
 The scripts rebuild these files on every run (they are git-ignored): `SCARA4_torque.slx`,
 `SCARA4_friction.slx`, `scara4_placeholder.stl`, `SCARA4_cad_torque.png`,
-`SCARA4_cad_torque_results.mat`, `SCARA4_friction_margins.csv/.mat`, plus `slprj/` and `*.slxc`.
+`SCARA4_cad_torque_results.mat`, `SCARA4_friction_margins.csv/.mat`, `SCARA4_static_cad_torque.slx`,
+`SCARA4_static_torque.png/_margin.png/.csv/.mat`, plus `slprj/` and `*.slxc`.
 The run also writes `SCARA4_friction_margins.png` into `CAD_sim/`; copy it to `docs/` if you want
 to update the README image.
 
@@ -110,7 +112,15 @@ Settings at the top of the script:
 - `JOINT_MAP = {}`: map the Simscape joint blocks to J1, Z, J2, J3 automatically. Otherwise give
   the block names in the order `{J1, Z, J2, J3}`.
 
-The basic gravity-and-inertia run is `SCARA4_cad_torque.m` in the same folder. The other
+The basic gravity-and-inertia run is `SCARA4_cad_torque.m` in the same folder.
+
+**Static torque over the workspace:** `SCARA4_static_torque.m` (same folder, same `MODE` /
+`JOINT_MAP` settings). It solves the IK for an x-y grid (`GRID_MM`) of reachable J3-axis positions
+at a few Z heights (`Z_UP_MM`). In one simulation it holds the robot still at each point and reads
+the CAD gravity load. It then adds the tip forces (`F_TIP_H`, `F_TIP_V`), breakaway friction
+(Low / Typical / High) and detent, and reports the static motor torque and margin at every point
+(`SCARA4_static_torque.csv`, plus `.png` maps). The joint limits, tip forces and `S_1` (J1 sign)
+are ASSUMED and marked TODO in the script. The other
 packages run from the repo root with `run_all` (or `run_all(2)` for one step).
 
 ## 5. Model conventions

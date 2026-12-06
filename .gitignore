@@ -21,3 +21,8 @@ SCARA4_cad_torque.png
 SCARA4_cad_torque_results.mat
 SCARA4_friction_margins.csv
 SCARA4_friction_margins.mat
+SCARA4_static_torque.png
+SCARA4_static_torque_margin.png
+SCARA4_static_torque.csv
+SCARA4_static_torque.mat
+SCARA4_DataFile[0-9]*.m
