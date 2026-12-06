@@ -30,6 +30,13 @@ if ~exist('USE_WORKSPACE_P', 'var') || ~USE_WORKSPACE_P
 end
 clear USE_WORKSPACE_P
 close all; clc;
+here = fileparts(mfilename('fullpath')); if isempty(here), here = pwd; end
+repoRoot = fileparts(fileparts(here));
+if exist('scara4_paths', 'file') ~= 2 && isfile(fullfile(repoRoot, 'setup_paths.m'))
+    addpath(repoRoot); setup_paths();
+end
+paths = scara4_paths();
+if ~isfolder(paths.resultsDir), mkdir(paths.resultsDir); end
 
 TAG = {'J1','Z','J2','J3'};
 SC  = [180/pi 1e3 180/pi 180/pi];     % report units: deg, mm, deg, deg
@@ -99,7 +106,7 @@ for a = 1:4
     ylabel('full steps'); title([TAG{a} ' field lead over rotor (closed loop)']);
 end
 xlabel(subplot(4,2,7), 't [s]'); xlabel(subplot(4,2,8), 't [s]');
-saveas(f1, 'SCARA4_control_tracking.png');
+saveas(f1, fullfile(paths.resultsDir, 'SCARA4_control_tracking.png'));
 
 f2 = figure('Name','SCARA4 control: drive signals','Color','w','Position',[90 90 1200 700]);
 try, theme(f2,'light'); catch, end
@@ -113,10 +120,10 @@ for a = 1:4
     ylabel('A rms'); title([TAG{a} ' TMC2209 current setting']); ylim([0 1.2*max(P.I_RUN)]);
 end
 xlabel(subplot(4,2,7), 't [s]'); xlabel(subplot(4,2,8), 't [s]');
-saveas(f2, 'SCARA4_control_drive.png');
+saveas(f2, fullfile(paths.resultsDir, 'SCARA4_control_drive.png'));
 
-save('SCARA4_control_results.mat', 'P', 'R', 't', 'qr', 'qdr');
-fprintf('Saved SCARA4_control_tracking.png, SCARA4_control_drive.png, SCARA4_control_results.mat\n');
+save(fullfile(paths.resultsDir, 'SCARA4_control_results.mat'), 'P', 'R', 't', 'qr', 'qdr');
+fprintf('Saved SCARA4_control_tracking.png, SCARA4_control_drive.png, SCARA4_control_results.mat in %s\n', paths.resultsDir);
 
 %% ======================= LOCAL FUNCTIONS =======================
 function L = simulate(P, qr, qdr, closed)

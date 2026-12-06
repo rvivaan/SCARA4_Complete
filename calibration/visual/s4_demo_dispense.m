@@ -72,7 +72,13 @@ title(axT, 'Tool-tip error along the job (real robot vs. where the model says it
 hNow = xline(axT, 0, 'b-');
 vw = [];
 if V.record
-    vw = VideoWriter(fullfile(root, 'data', 'dispense_demo.mp4'), 'MPEG-4'); vw.FrameRate = 30; open(vw);
+    if exist('scara4_paths', 'file') == 2
+        resDir = scara4_paths().resultsDir;
+    else
+        resDir = fullfile(fileparts(root), 'data', 'results');
+    end
+    if ~isfolder(resDir), mkdir(resDir); end
+    vw = VideoWriter(fullfile(resDir, 'dispense_demo.mp4'), 'MPEG-4'); vw.FrameRate = 30; open(vw);
 end
 
 %% ---------------- animation of the calibrated run ----------------

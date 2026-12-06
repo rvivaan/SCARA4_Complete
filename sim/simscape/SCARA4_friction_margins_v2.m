@@ -83,19 +83,22 @@ fprintf('Running %s\n', mfilename('fullpath'));
 fprintf('Settings: LEAD = %.0f mm, ETA_Z = %s, B_J3 = %s, IRUN = %s A\n\n', ...
     LEAD*1e3, mat2str(ETA_Z), mat2str(B_J3), mat2str(I_RUN));
 here = fileparts(mfilename('fullpath')); if isempty(here), here = pwd; end
-cd(here);
+repoRoot = fileparts(fileparts(here));
+if exist('scara4_paths', 'file') ~= 2 && isfile(fullfile(repoRoot, 'setup_paths.m'))
+    addpath(repoRoot); setup_paths();
+end
+paths = scara4_paths();
+if ~isfolder(paths.resultsDir), mkdir(paths.resultsDir); end
+oldDir = cd(paths.resultsDir); cleanupObj = onCleanup(@() cd(oldDir)); %#ok<NASGU>
 
 %% 1) Find and import the XML ---------------------------------------------
 if isempty(XML_FILE) || ~isfile(XML_FILE)
-    x = [dir(fullfile(here,'*.xml')); dir(fullfile(here,'*','*.xml'))];
-    if isempty(x), error('No .xml found in %s or its subfolders.', here); end
-    if numel(x) > 1
-        fprintf('Several .xml files found:\n'); fprintf('  %s\n', x.name);
-        error('Set XML_FILE at the top of the script.');
+    XML_FILE = paths.cadXml;
+    if isempty(XML_FILE) || ~isfile(XML_FILE)
+        error('No CAD .xml found (check scara4_paths or set XML_FILE).');
     end
-    cd(x(1).folder); XML_FILE = x(1).name;
 end
-fprintf('Importing %s ...\n', fullfile(pwd, XML_FILE));
+fprintf('Importing %s ...\n', XML_FILE);
 if bdIsLoaded(MDL), close_system(MDL, 0); end
 if isfile([MDL '.slx']), delete([MDL '.slx']); end
 try
@@ -145,7 +148,7 @@ for a = 1:4, assignin('base', ['traj_' TAG{a}], [t q(:,a)]); end
 
 %% 4) Rig joints, fix geometry, simulate ----------------------------------
 for a = 1:4, rig_joint(J{a}, a == 2, TAG{a}); end
-fix_geometry(MDL, {pwd, here, fileparts(here)}, PLACEHOLDER_GEOMETRY);
+fix_geometry(MDL, paths.stepDirs, PLACEHOLDER_GEOMETRY);
 set_param(MDL, 'StopTime', num2str(t(end)), 'MaxStep', '1e-3', 'ReturnWorkspaceOutputs', 'on');
 save_system(MDL);
 fprintf('\nSimulating %.1f s ...\n', t(end));
@@ -278,246 +281,8 @@ for a = 1:4
             'Location','eastoutside'); end
 end
 xlabel('t [s]');
-saveas(fig, 'SCARA4_friction_margins.png');
-writetable(T, 'SCARA4_friction_margins.csv');
-save('SCARA4_friction_margins.mat', 'T', 'tt', 'tauJ', 'need', 'Tav', 'wm', 'qi', 'qdi', 'qddi', 'CASES');
-fprintf('Saved SCARA4_friction_margins.png / .csv / .mat\n');
-
-%% ======================= LOCAL FUNCTIONS =======================
-function n = getn(b), n = get_param(b, 'Name'); end
-
-function [t, q, qd, qdd] = make_traj(WP, VMAX, AMAX, DWELL, dt)
-nd = round(DWELL/dt);
-q = repmat(WP(1,:), nd, 1); qd = zeros(nd,4); qdd = zeros(nd,4);
-for k = 1:size(WP,1)-1
-    D = WP(k+1,:) - WP(k,:);
-    T = max([abs(D)*1.875./VMAX, sqrt(abs(D)*5.7735./AMAX), 0.2]);
-    T = ceil(T/dt)*dt; s = (dt:dt:T)'/T;
-    p = 10*s.^3 - 15*s.^4 + 6*s.^5;
-    pd = (30*s.^2 - 60*s.^3 + 30*s.^4)/T;
-    pdd = (60*s - 180*s.^2 + 120*s.^3)/T^2;
-    q   = [q;   WP(k,:) + p*D; repmat(WP(k+1,:), nd, 1)];   %#ok<AGROW>
-    qd  = [qd;  pd*D;          zeros(nd,4)];                %#ok<AGROW>
-    qdd = [qdd; pdd*D;         zeros(nd,4)];                %#ok<AGROW>
-end
-t = (0:size(q,1)-1)'*dt;
-end
-
-function J = auto_map(jb, isRev, isPri)
-J = {};
-try
-    dd = joint_depth(jb);
-    rv = find(isRev); [dr, o] = sort(dd(rv)); rv = rv(o); pz = find(isPri, 1);
-    if all(isfinite(dd)) && numel(unique(dr)) == 3
-        J = {jb{rv(1)}, jb{pz}, jb{rv(2)}, jb{rv(3)}};
-        fprintf('\nJoint order from the kinematic chain (depths %s, Z %d).\n', mat2str(dr(:)'), dd(pz));
-    end
-catch err
-    fprintf('\nChain search failed (%s).\n', err.message);
-end
-if isempty(J), J = map_by_names(jb, isRev, isPri); end
-tg = {'J1','Z','J2','J3'};
-for a = 1:4
-    fprintf('  %-2s = %-12s connects: %s\n', tg{a}, getn(J{a}), strjoin(nb_names(J{a}), ' <-> '));
-end
-end
-
-function dd = joint_depth(jb)
-par = get_param(jb{1}, 'Parent');
-if ~all(strcmp(cellfun(@(b) get_param(b,'Parent'), jb, 'UniformOutput', false), par))
-    error('joints are in different subsystems');
-end
-blk = find_system(par, 'SearchDepth', 1, 'LookUnderMasks', 'all', 'Type', 'Block');
-blk = blk(~strcmp(blk, par));
-h = cell2mat(get_param(blk, 'Handle')); n = numel(h); A = false(n);
-for i = 1:n
-    for j = nbh(h(i))'
-        k = find(h == j, 1);
-        if ~isempty(k), A(i,k) = true; A(k,i) = true; end
-    end
-end
-jh = cell2mat(get_param(jb, 'Handle')); isJ = ismember(h, jh);
-ref = cell(n,1);
-for i = 1:n, try, ref{i} = get_param(h(i), 'ReferenceBlock'); catch, ref{i} = ''; end, end
-s0 = find(~cellfun(@isempty, regexp(ref, 'World Frame$', 'once')));
-if isempty(s0), s0 = find(~cellfun(@isempty, regexpi(blk, '/base[^/]*$', 'once'))); end
-if isempty(s0), error('no World Frame or base body found'); end
-dist = inf(n,1); dist(s0) = isJ(s0); done = false(n,1);
-for it = 1:n
-    cc = dist; cc(done) = inf; [m, u] = min(cc);
-    if isinf(m), break; end
-    done(u) = true;
-    for v = find(A(u,:))
-        nd = dist(u) + isJ(v);
-        if nd < dist(v), dist(v) = nd; end
-    end
-end
-dd = arrayfun(@(x) dist(h == x), jh);
-end
-
-function nb = nbh(hb)
-pc = get_param(hb, 'PortConnectivity'); nb = [];
-for p = 1:numel(pc), nb = [nb; pc(p).SrcBlock(:); pc(p).DstBlock(:)]; end %#ok<AGROW>
-nb = unique(nb(nb > 0));
-end
-
-function nm = nb_names(b)
-nm = {};
-for x = nbh(get_param(b, 'Handle'))'
-    nm{end+1} = regexprep(get_param(x, 'Name'), 'SCARA_Robot.*$', ''); %#ok<AGROW>
-end
-end
-
-function J = map_by_names(jb, isRev, isPri)
-fprintf('\nMapping joints by the names of the bodies they connect.\n');
-rv = find(isRev); sc = zeros(numel(rv),1);
-for k = 1:numel(rv)
-    tx = lower(strjoin(nb_names(jb{rv(k)}), ' '));
-    if contains(tx,'tool') || contains(tx,'gripper'), sc(k) = 3;
-    elseif contains(tx,'link2') || contains(tx,'arm_2'), sc(k) = 2;
-    elseif contains(tx,'base') || contains(tx,'column'), sc(k) = 1; end
-end
-if ~isequal(sort(sc(:))', [1 2 3])
-    error('Could not identify joints automatically - run MODE=''identify'' and set JOINT_MAP.');
-end
-J = {jb{rv(sc==1)}, jb{find(isPri,1)}, jb{rv(sc==2)}, jb{rv(sc==3)}};
-end
-
-function rig_joint(blk, isPrism, tag)
-par = get_param(blk, 'Parent'); p0 = conn(blk);
-set_dyn(blk, {'^MotionActuationMode$', 'MotionActuationMode$'}, 'InputMotion');
-if isPrism, set_computed(blk, 'Force'); else, set_computed(blk, 'Torque'); end
-p1 = conn(blk); qPort = setdiff(p1, p0);
-if numel(qPort) ~= 1, ph = get_param(blk,'PortHandles'); qPort = ph.LConn(end); end
-if isPrism, set_sense(blk, 'Force'); else, set_sense(blk, 'Torque'); end
-p2 = conn(blk); fPort = setdiff(p2, p1);
-if numel(fPort) ~= 1, ph = get_param(blk,'PortHandles'); fPort = ph.RConn(end); end
-if isPrism, uIn = 'm'; uOut = 'N'; else, uIn = 'rad'; uOut = 'N*m'; end
-pos = get_param(blk, 'Position'); x = pos(1); y = pos(2);
-fw = add_block('simulink/Sources/From Workspace', [par '/traj_' tag], 'MakeNameUnique','on', ...
-    'VariableName', ['traj_' tag], 'Interpolate','on', ...
-    'OutputAfterFinalValue', 'Holding final value', 'Position', [x-330 y-60 x-250 y-40]);
-sp = add_block('nesl_utility/Simulink-PS Converter', [par '/S2PS_' tag], 'MakeNameUnique','on', ...
-    'Position', [x-200 y-60 x-170 y-40]);
-set_param(sp, 'Unit', uIn);
-try
-    set_param(sp, 'FilteringAndDerivatives', 'filter', 'SimscapeFilterOrder', '2', ...
-        'InputFilterTimeConstant', '0.004');
-catch
-    warning('Set 2nd-order input filtering on %s manually.', getfullname(sp));
-end
-ps = add_block('nesl_utility/PS-Simulink Converter', [par '/PS2S_' tag], 'MakeNameUnique','on', ...
-    'Position', [x+180 y+60 x+210 y+80]);
-set_param(ps, 'Unit', uOut);
-tw = add_block('simulink/Sinks/To Workspace', [par '/tau_' tag], 'MakeNameUnique','on', ...
-    'VariableName', ['tau_' tag], 'SaveFormat', 'Timeseries', 'Position', [x+250 y+60 x+330 y+80]);
-hf = get_param(fw,'PortHandles'); hs = get_param(sp,'PortHandles');
-hp = get_param(ps,'PortHandles'); ht = get_param(tw,'PortHandles');
-add_line(par, hf.Outport(1), hs.Inport(1));
-add_line(par, hs.RConn(1), qPort, 'autorouting','on');
-add_line(par, fPort, hp.LConn(1), 'autorouting','on');
-add_line(par, hp.Outport(1), ht.Inport(1));
-end
-
-function set_dyn(blk, patterns, value)
-dp = get_param(blk, 'DialogParameters'); names = fieldnames(dp);
-for k = 1:numel(patterns)
-    hit = names(~cellfun(@isempty, regexpi(names, patterns{k}, 'once')));
-    hit = hit(~contains(hit, {'Total','Constraint'}, 'IgnoreCase', true));
-    if isempty(hit), continue; end
-    set_param(blk, hit{1}, value); return
-end
-fprintf('\nParameters on %s:\n', getfullname(blk)); fprintf('  %s\n', names{:});
-error('No parameter matching "%s" - paste the list printed above.', patterns{1});
-end
-
-function set_computed(blk, kind)
-dp = get_param(blk, 'DialogParameters'); names = fieldnames(dp);
-for k = 1:numel(names)
-    nm = names{k};
-    if ~isfield(dp.(nm), 'Enum') || isempty(regexpi(nm, 'Actuat', 'once')) ...
-            || ~isempty(regexpi(nm, 'Motion', 'once')), continue; end
-    en = dp.(nm).Enum;
-    i = find(~cellfun(@isempty, regexpi(en, 'Comput', 'once')), 1);
-    if isempty(i), continue; end
-    set_param(blk, nm, en{i}); return
-end
-error('No "computed %s" option found on %s.', lower(kind), getfullname(blk));
-end
-
-function set_sense(blk, kind)
-dp = get_param(blk, 'DialogParameters'); names = fieldnames(dp);
-isB = false(size(names));
-for k = 1:numel(names)
-    v = get_param(blk, names{k}); isB(k) = ischar(v) && any(strcmpi(v, {'on','off'}));
-end
-c = names(isB & ~cellfun(@isempty, regexpi(names, kind, 'once')));
-c = c(cellfun(@isempty, regexpi(c, 'Mode|Total|Constraint|Limit|Spring|Damp|Internal|Friction|Bound', 'once')));
-if isempty(c), error('No %s-sensing parameter found on %s.', kind, getfullname(blk)); end
-sc = ~cellfun(@isempty, regexpi(c, 'Actuat', 'once'))*2 + ~cellfun(@isempty, regexpi(c, 'Sens', 'once'));
-[~, i] = max(sc); set_param(blk, c{i}, 'on');
-end
-
-function h = conn(blk)
-ph = get_param(blk, 'PortHandles'); h = [ph.LConn(:); ph.RConn(:)];
-end
-
-function fix_geometry(mdl, roots, usePlaceholder)
-blks = find_system(mdl, 'LookUnderMasks','all', 'FollowLinks','on', 'Type','Block');
-ref = struct('blk',{},'prm',{},'file',{},'quoted',{});
-for k = 1:numel(blks)
-    try, dp = get_param(blks{k}, 'DialogParameters'); catch, continue; end
-    if isempty(dp), continue; end
-    n = fieldnames(dp); n = n(~cellfun(@isempty, regexpi(n, 'File(Name)?$', 'once')));
-    for j = 1:numel(n)
-        v = get_param(blks{k}, n{j}); if ~ischar(v), continue; end
-        f = strtrim(v); qq = numel(f) > 1 && f(1) == '''' && f(end) == '''';
-        if qq, f = f(2:end-1); end
-        if isempty(regexpi(f, '\.(step|stp|stl)$', 'once')), continue; end
-        ref(end+1) = struct('blk',blks{k},'prm',n{j},'file',f,'quoted',qq); %#ok<AGROW>
-    end
-end
-if isempty(ref), return; end
-miss = arrayfun(@(r) ~isfile(r.file) && isempty(which(r.file)), ref);
-fprintf('\nGeometry files: %d referenced, %d not found on the path.\n', numel(ref), nnz(miss));
-if ~any(miss), return; end
-idx = containers.Map();
-for r = 1:numel(roots)
-    if ~isfolder(roots{r}), continue; end
-    for e = {'*.step','*.stp','*.STEP','*.STP','*.stl','*.STL'}
-        dd = dir(fullfile(roots{r}, '**', e{1}));
-        for i = 1:numel(dd)
-            key = lower(dd(i).name);
-            if ~isKey(idx, key), idx(key) = fullfile(dd(i).folder, dd(i).name); end
-        end
-    end
-end
-left = 0;
-for i = find(miss)
-    [~, nm, ex] = fileparts(ref(i).file); key = lower([nm ex]);
-    if isKey(idx, key), setfile(ref(i), idx(key)); miss(i) = false; else, left = left + 1; end
-end
-fprintf('  %d still missing after search.\n', left);
-if left == 0, return; end
-if ~usePlaceholder, error('Copy the STEP files next to the .xml.'); end
-ph = fullfile(pwd, 'scara4_placeholder.stl'); write_cube_stl(ph, 0.01);
-for i = find(miss), setfile(ref(i), ph); end
-fprintf('  Placeholder cubes used (torques still use the XML masses).\n');
-end
-
-function setfile(r, full)
-if r.quoted, set_param(r.blk, r.prm, ['''' full '''']); else, set_param(r.blk, r.prm, full); end
-end
-
-function write_cube_stl(fn, a)
-V = a*[0 0 0;1 0 0;1 1 0;0 1 0;0 0 1;1 0 1;1 1 1;0 1 1] - a/2;
-F = [1 3 2;1 4 3;5 6 7;5 7 8;1 2 6;1 6 5;2 3 7;2 7 6;3 4 8;3 8 7;4 1 5;4 5 8];
-fid = fopen(fn, 'w'); fprintf(fid, 'solid cube\n');
-for i = 1:size(F,1)
-    p = V(F(i,:),:); nv = cross(p(2,:)-p(1,:), p(3,:)-p(1,:)); nv = nv/norm(nv);
-    fprintf(fid, ' facet normal %g %g %g\n  outer loop\n', nv);
-    fprintf(fid, '   vertex %g %g %g\n', p');
-    fprintf(fid, '  endloop\n endfacet\n');
-end
-fprintf(fid, 'endsolid cube\n'); fclose(fid);
-end
+saveas(fig, fullfile(paths.resultsDir, 'SCARA4_friction_margins.png'));
+writetable(T, fullfile(paths.resultsDir, 'SCARA4_friction_margins.csv'));
+save(fullfile(paths.resultsDir, 'SCARA4_friction_margins.mat'), 'T', 'tt', 'tauJ', 'need', 'Tav', 'wm', 'qi', 'qdi', 'qddi', 'CASES');
+fprintf('Saved SCARA4_friction_margins.png / .csv / .mat in %s\n', paths.resultsDir);
+% Shared Simscape helpers live in sim/simscape/lib/ (added by setup_paths).

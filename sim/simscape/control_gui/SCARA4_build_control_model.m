@@ -11,11 +11,18 @@ function MDL = SCARA4_build_control_model(xmlFile)
 MDL = 'SCARA4_ctrl';
 TAG = {'J1','Z','J2','J3'};
 here = fileparts(mfilename('fullpath'));  addpath(here);
+repoRoot = fileparts(fileparts(fileparts(here)));
+if exist('scara4_paths', 'file') ~= 2 && isfile(fullfile(repoRoot, 'setup_paths.m'))
+    addpath(repoRoot); setup_paths();
+end
+paths = scara4_paths();
 if nargin < 1 || isempty(xmlFile), xmlFile = find_xml(here); end
 [xmlDir, nm, ex] = fileparts(xmlFile);
 if isempty(xmlDir), xmlDir = pwd; end
 xmlFile = fullfile(xmlDir, [nm ex]);
-addpath(xmlDir);
+if ~isfolder(paths.resultsDir), mkdir(paths.resultsDir); end
+modelDir = paths.resultsDir;
+addpath(modelDir);
 fprintf('Building %s from %s\n', MDL, xmlFile);
 
 % Default configuration (the block evaluates SCARA4_CFG from the base workspace)
@@ -25,9 +32,9 @@ cfg = struct('P', P, 'traj', scara4_make_traj(P, zeros(2,4), 1), 'closed', true,
 assignin('base', 'SCARA4_CFG', cfg);
 
 if bdIsLoaded(MDL), close_system(MDL, 0); end
-slx = fullfile(xmlDir, [MDL '.slx']);
+slx = fullfile(modelDir, [MDL '.slx']);
 if isfile(slx), delete(slx); end
-old = cd(xmlDir);  cleanupObj = onCleanup(@() cd(old));
+old = cd(modelDir);  cleanupObj = onCleanup(@() cd(old));
 
 %% Import
 try
@@ -105,28 +112,22 @@ for a = 1:4
 end
 
 %% Geometry, solver, save
-fix_geometry(MDL, {xmlDir, here, fileparts(xmlDir)}, true);
+fix_geometry(MDL, unique([paths.stepDirs, {xmlDir, here, fileparts(xmlDir)}], 'stable'), true);
 set_param(MDL, 'StopTime', '2', 'MaxStep', '5e-4', 'ReturnWorkspaceOutputs', 'on');
 try, set_param(MDL, 'SimMechanicsOpenEditorOnUpdate', 'on'); catch, end
 save_system(MDL, slx);
-save(fullfile(here, 'SCARA4_ctrl_location.mat'), 'xmlDir');
+save(fullfile(paths.resultsDir, 'SCARA4_ctrl_location.mat'), 'modelDir', 'xmlDir');
 fprintf('Saved %s\n', slx);
 end
 
 %% ======================= LOCAL FUNCTIONS =======================
 function f = find_xml(here)
-up = fileparts(here);
-x = [dir(fullfile(here,'*.xml')); dir(fullfile(here,'*','*.xml')); ...
-     dir(fullfile(up,'*.xml'));   dir(fullfile(up,'*','*.xml'))];
-if isempty(x)
-    error('SCARA4:noXml', 'No .xml found near %s. Call SCARA4_build_control_model(''path\\to\\file.xml'').', here);
+paths = scara4_paths();
+if ~isempty(paths.cadXml) && isfile(paths.cadXml)
+    f = paths.cadXml;
+    return
 end
-full = unique(arrayfun(@(s) fullfile(s.folder, s.name), x, 'UniformOutput', false), 'stable');
-if numel(full) > 1
-    fprintf('Several .xml files found:\n'); fprintf('  %s\n', full{:});
-    error('SCARA4:manyXml', 'Several .xml files found. Call SCARA4_build_control_model(''path\\to\\file.xml'').');
-end
-f = full{1};
+error('SCARA4:noXml', 'No .xml found near %s. Call SCARA4_build_control_model(''path\\to\\file.xml'').', here);
 end
 
 function [tp, qp, wp] = rig_fd(blk, isPrism)
@@ -188,147 +189,4 @@ for k = 1:numel(names)
     fprintf('  %-40s = %s%s\n', names{k}, num2str(get_param(blk, names{k})), ex);
 end
 end
-
-function h = conn(blk)
-ph = get_param(blk, 'PortHandles');  h = [ph.LConn(:); ph.RConn(:)];
-end
-
-function n = getn(b), n = get_param(b, 'Name'); end
-
-function J = auto_map(jb, isRev, isPri)
-J = {};
-try
-    dd = joint_depth(jb);
-    rv = find(isRev); [dr, o] = sort(dd(rv)); rv = rv(o); pz = find(isPri, 1);
-    if all(isfinite(dd)) && numel(unique(dr)) == 3
-        J = {jb{rv(1)}, jb{pz}, jb{rv(2)}, jb{rv(3)}};
-    end
-catch err
-    fprintf('Chain search failed (%s).\n', err.message);
-end
-if isempty(J), J = map_by_names(jb, isRev, isPri); end
-tg = {'J1','Z','J2','J3'};
-for a = 1:4
-    fprintf('  %-2s = %-12s connects: %s\n', tg{a}, getn(J{a}), strjoin(nb_names(J{a}), ' <-> '));
-end
-end
-
-function dd = joint_depth(jb)
-par = get_param(jb{1}, 'Parent');
-if ~all(strcmp(cellfun(@(b) get_param(b,'Parent'), jb, 'UniformOutput', false), par))
-    error('joints are in different subsystems');
-end
-blk = find_system(par, 'SearchDepth', 1, 'LookUnderMasks', 'all', 'Type', 'Block');
-blk = blk(~strcmp(blk, par));
-h = cell2mat(get_param(blk, 'Handle')); n = numel(h); A = false(n);
-for i = 1:n
-    for j = nbh(h(i))'
-        k = find(h == j, 1);
-        if ~isempty(k), A(i,k) = true; A(k,i) = true; end
-    end
-end
-jh = cell2mat(get_param(jb, 'Handle')); isJ = ismember(h, jh);
-ref = cell(n,1);
-for i = 1:n, try, ref{i} = get_param(h(i), 'ReferenceBlock'); catch, ref{i} = ''; end, end
-s0 = find(~cellfun(@isempty, regexp(ref, 'World Frame$', 'once')));
-if isempty(s0), s0 = find(~cellfun(@isempty, regexpi(blk, '/base[^/]*$', 'once'))); end
-if isempty(s0), error('no World Frame or base body found'); end
-dist = inf(n,1); dist(s0) = isJ(s0); done = false(n,1);
-for it = 1:n
-    cc = dist; cc(done) = inf; [m, u] = min(cc);
-    if isinf(m), break; end
-    done(u) = true;
-    for v = find(A(u,:))
-        nd = dist(u) + isJ(v);
-        if nd < dist(v), dist(v) = nd; end
-    end
-end
-dd = arrayfun(@(x) dist(h == x), jh);
-end
-
-function nb = nbh(hb)
-pc = get_param(hb, 'PortConnectivity'); nb = [];
-for p = 1:numel(pc), nb = [nb; pc(p).SrcBlock(:); pc(p).DstBlock(:)]; end %#ok<AGROW>
-nb = unique(nb(nb > 0));
-end
-
-function nm = nb_names(b)
-nm = {};
-for x = nbh(get_param(b, 'Handle'))'
-    nm{end+1} = regexprep(get_param(x, 'Name'), 'SCARA_Robot.*$', ''); %#ok<AGROW>
-end
-end
-
-function J = map_by_names(jb, isRev, isPri)
-rv = find(isRev); sc = zeros(numel(rv),1);
-for k = 1:numel(rv)
-    tx = lower(strjoin(nb_names(jb{rv(k)}), ' '));
-    if contains(tx,'tool') || contains(tx,'gripper'), sc(k) = 3;
-    elseif contains(tx,'link2') || contains(tx,'arm_2'), sc(k) = 2;
-    elseif contains(tx,'base') || contains(tx,'column'), sc(k) = 1; end
-end
-if ~isequal(sort(sc(:))', [1 2 3])
-    error('Could not identify the joints automatically.');
-end
-J = {jb{rv(sc==1)}, jb{find(isPri,1)}, jb{rv(sc==2)}, jb{rv(sc==3)}};
-end
-
-function fix_geometry(mdl, roots, usePlaceholder)
-blks = find_system(mdl, 'LookUnderMasks','all', 'FollowLinks','on', 'Type','Block');
-ref = struct('blk',{},'prm',{},'file',{},'quoted',{});
-for k = 1:numel(blks)
-    try, dp = get_param(blks{k}, 'DialogParameters'); catch, continue; end
-    if isempty(dp), continue; end
-    n = fieldnames(dp); n = n(~cellfun(@isempty, regexpi(n, 'File(Name)?$', 'once')));
-    for j = 1:numel(n)
-        v = get_param(blks{k}, n{j}); if ~ischar(v), continue; end
-        f = strtrim(v); qq = numel(f) > 1 && f(1) == '''' && f(end) == '''';
-        if qq, f = f(2:end-1); end
-        if isempty(regexpi(f, '\.(step|stp|stl)$', 'once')), continue; end
-        ref(end+1) = struct('blk',blks{k},'prm',n{j},'file',f,'quoted',qq); %#ok<AGROW>
-    end
-end
-if isempty(ref), return; end
-idx = containers.Map();
-for r = 1:numel(roots)
-    if ~isfolder(roots{r}), continue; end
-    for e = {'*.step','*.stp','*.STEP','*.STP','*.stl','*.STL'}
-        dd = dir(fullfile(roots{r}, '**', e{1}));
-        for i = 1:numel(dd)
-            key = lower(dd(i).name);
-            if ~isKey(idx, key), idx(key) = fullfile(dd(i).folder, dd(i).name); end
-        end
-    end
-end
-left = 0;  ph = '';
-for i = 1:numel(ref)                  % store full paths so the saved model works anywhere
-    [~, nm, ex] = fileparts(ref(i).file);  key = lower([nm ex]);
-    if isKey(idx, key)
-        setfile(ref(i), idx(key));
-    elseif ~isfile(ref(i).file)
-        left = left + 1;
-        if usePlaceholder
-            if isempty(ph), ph = fullfile(pwd, 'scara4_placeholder.stl'); write_cube_stl(ph, 0.01); end
-            setfile(ref(i), ph);
-        end
-    end
-end
-fprintf('Geometry: %d parts, %d missing (placeholder cubes; dynamics unaffected).\n', numel(ref), left);
-end
-
-function setfile(r, full)
-if r.quoted, set_param(r.blk, r.prm, ['''' full '''']); else, set_param(r.blk, r.prm, full); end
-end
-
-function write_cube_stl(fn, a)
-V = a*[0 0 0;1 0 0;1 1 0;0 1 0;0 0 1;1 0 1;1 1 1;0 1 1] - a/2;
-F = [1 3 2;1 4 3;5 6 7;5 7 8;1 2 6;1 6 5;2 3 7;2 7 6;3 4 8;3 8 7;4 1 5;4 5 8];
-fid = fopen(fn, 'w'); fprintf(fid, 'solid cube\n');
-for i = 1:size(F,1)
-    p = V(F(i,:),:); nv = cross(p(2,:)-p(1,:), p(3,:)-p(1,:)); nv = nv/norm(nv);
-    fprintf(fid, ' facet normal %g %g %g\n  outer loop\n', nv);
-    fprintf(fid, '   vertex %g %g %g\n', p');
-    fprintf(fid, '  endloop\n endfacet\n');
-end
-fprintf(fid, 'endsolid cube\n'); fclose(fid);
-end
+% Shared Simscape helpers (auto_map, fix_geometry, conn, ...) live in sim/simscape/lib/.

@@ -22,6 +22,16 @@ s4_plot_results(res);                        % paper Fig. 2 / Table I
 job = s4_demo_dispense(S, A, res.models);    % control + task with nominal vs calibrated model
 
 rackQ = job.run{2}.WP(2:end-1, :);           % calibrated joint targets of the job
-s4_export_firmware(res.models{5}, S, fullfile(root, 'firmware', 'include', 'scara4_calib_params.h'), rackQ);
-save(fullfile(root, 'data', 'scara4_results.mat'), 'res', 'job', 'S', 'A');
-fprintf('Saved data/scara4_results.mat\n');
+if exist('scara4_paths', 'file') == 2
+    paths = scara4_paths();
+    fwInc = paths.firmwareInclude;
+    resDir = paths.resultsDir;
+else
+    repoRoot = fileparts(root);
+    fwInc = fullfile(repoRoot, 'firmware', 'include');
+    resDir = fullfile(repoRoot, 'data', 'results');
+end
+if ~isfolder(resDir), mkdir(resDir); end
+s4_export_firmware(res.models{5}, S, fullfile(fwInc, 'scara4_calib_params.h'), rackQ);
+save(fullfile(resDir, 'scara4_results.mat'), 'res', 'job', 'S', 'A');
+fprintf('Saved %s\n', fullfile(resDir, 'scara4_results.mat'));

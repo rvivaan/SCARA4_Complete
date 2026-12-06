@@ -4,7 +4,7 @@ function root = s4_setup()
 %   toolbox functions. No toolboxes are needed (base MATLAB R2019b or newer).
 root = fileparts(mfilename('fullpath'));
 addpath(root);
-sub = {'config','kinematics','calibration','sim','control','visual','export','tests'};
+sub = {'config','kinematics','calibration','sim','control','visual','export','tests','cad'};
 for k = 1:numel(sub)
     addpath(fullfile(root, sub{k}));
 end

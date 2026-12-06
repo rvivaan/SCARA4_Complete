@@ -28,7 +28,7 @@ P.COMPARE_OPEN_LOOP = true;   % also run plain open-loop stepping for comparison
 % KP in 1/s, KI in 1/s^2. KI = KP^2/4 gives a critically damped loop
 % (bandwidth about KP/(2*pi) Hz). Keep KP/(2*pi) well below the stepper
 % resonance (about 34 Hz on J1) and below F_CTRL/20.
-P.KP = [30  60  40  80];
+P.KP = [20  60  40  80];
 P.KI = P.KP.^2/4;
 P.LEAD_MAX_FS = 0.8;     % max field lead over rotor [full steps] (stall prevention, < 1.0)
 P.VEL_FILT    = 0.3;     % encoder velocity filter coefficient (0-1, 1 = no filtering)

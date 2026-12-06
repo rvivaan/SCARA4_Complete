@@ -18,7 +18,7 @@ P.DT_ROTOR = 25e-6;    % internal rotor / step-generator step (40 kHz ISR) [s]
 P.SEED     = 1;
 
 %% Controller (tune)
-P.KP = [30 60 40 80];          % [1/s]
+P.KP = [20 60 40 80];          % [1/s]
 P.KI = P.KP.^2/4;              % [1/s^2]  (KP^2/4 = critically damped)
 P.LEAD_MAX_FS = 0.8;           % field lead limit [full steps]
 P.VEL_FILT    = 0.3;           % encoder velocity filter (0..1)

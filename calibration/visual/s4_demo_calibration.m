@@ -31,7 +31,13 @@ axG  = axes('Parent', fig, 'Position', [0.62 0.39 0.33 0.24]);
 axE  = axes('Parent', fig, 'Position', [0.62 0.07 0.35 0.24]);
 vw = [];
 if V.record
-    vw = VideoWriter(fullfile(root, 'data', 'calibration_demo.mp4'), 'MPEG-4');
+    if exist('scara4_paths', 'file') == 2
+        resDir = scara4_paths().resultsDir;
+    else
+        resDir = fullfile(fileparts(root), 'data', 'results');
+    end
+    if ~isfolder(resDir), mkdir(resDir); end
+    vw = VideoWriter(fullfile(resDir, 'calibration_demo.mp4'), 'MPEG-4');
     vw.FrameRate = 30; open(vw);
 end
 

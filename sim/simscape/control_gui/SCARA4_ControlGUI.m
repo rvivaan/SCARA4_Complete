@@ -11,6 +11,11 @@ function SCARA4_ControlGUI()
 %   First launch builds SCARA4_ctrl.slx automatically (about 30-60 s).
 
 here = fileparts(mfilename('fullpath'));  addpath(here);
+repoRoot = fileparts(fileparts(fileparts(here)));
+if exist('scara4_paths', 'file') ~= 2 && isfile(fullfile(repoRoot, 'setup_paths.m'))
+    addpath(repoRoot); setup_paths();
+end
+paths = scara4_paths();
 MDL = 'SCARA4_ctrl';
 P = scara4_mb_params();
 d = pi/180;
@@ -175,11 +180,13 @@ say('If not, set P.S_SIGN(1) = -1 in scara4_mb_params.m (affects Cartesian mode 
 %% ---------------- Model handling ----------------
     function ensureModel()
         if bdIsLoaded(MDL), return; end
-        loc = fullfile(here, 'SCARA4_ctrl_location.mat');
+        loc = fullfile(paths.resultsDir, 'SCARA4_ctrl_location.mat');
         if isfile(loc)
-            s = load(loc);  slx = fullfile(s.xmlDir, [MDL '.slx']);
+            s = load(loc);
+            if isfield(s, 'modelDir'), mdir = s.modelDir; else, mdir = s.xmlDir; end
+            slx = fullfile(mdir, [MDL '.slx']);
             if isfile(slx)
-                addpath(s.xmlDir);  defaultCfg();  load_system(slx);  return
+                addpath(mdir);  defaultCfg();  load_system(slx);  return
             end
         end
         buildModel();
