@@ -1,0 +1,43 @@
+# Changelog
+
+## 2026-12-06 — Repository Audit, Restructure, Single-Point Calibration & Tooling
+
+### Audit & Documentation
+- Added [`AUDIT.md`](AUDIT.md) (file inventory, classification, XML/path audit, duplicated helper comparison, parameter consistency table).
+- Rewrote [`README.md`](README.md) with final layout, conventions, key parameters, results, real-robot calibration workflow, and verification status.
+- Added [`docs/calibration_procedure.md`](docs/calibration_procedure.md), [`docs/wiring.md`](docs/wiring.md), and `CHANGELOG.md`.
+- Note: the legacy project context file (`SCARA4_Project_Context.md`), CAD XML guide, and control-stack PDF were not present in the repository and could not be moved into `docs/`.
+
+### Moved (`git mv`)
+- `CAD_sim/` (52 protected CAD export files: `SCARA4.xml`, 50 `*.STEP`, `SCARA4_DataFile.m`) -> `cad/simscape_export/` (atomic folder move).
+- `CAD_sim/SCARA4_cad_torque.m` -> `sim/simscape/SCARA4_cad_torque.m`.
+- `CAD_sim/SCARA4_friction_margins.m` (already v2) -> `sim/simscape/SCARA4_friction_margins_v2.m`.
+- `CAD_sim/SCARA4_static_torque.m` -> `sim/simscape/SCARA4_static_torque.m`.
+- `CAD_sim/SCARA4_ctrl_sim/` -> `sim/simscape/control_gui/`.
+- `CAD_sim/SCARA4_control_sim.m`, `CAD_sim/scara4_ctrl_params.m` -> `sim/control/`.
+- `CAD_sim/SCARA4_friction.avi`, `CAD_sim/SCARA4_torque.avi` -> `archive/recordings/`.
+- `SCARA4_POE_GMM/firmware/` -> `firmware/`.
+- `SCARA4_POE_GMM/` -> `calibration/`.
+- Superseded 28 Nov scripts (`01_control_stack/`, `02_static_torque_current/`, `03_kinematic_calibration/`, `04_dynamic_torque_workspace/`, `common/`, `run_all.m`) -> `archive/` (with `archive/README.md`).
+
+### Deleted (`git rm`)
+- Generated files: `CAD_sim/SCARA4_ctrl.slx`, `CAD_sim/SCARA4_ctrl_location.mat`, `CAD_sim/SCARA4_control_drive.png`, `CAD_sim/SCARA4_control_tracking.png`, `CAD_sim/SCARA4_control_results.mat`, `01_control_stack/control_stack_results.mat`, `02_static_torque_current/static_results.mat`, `03_kinematic_calibration/calibrated_model4.mat`, `04_dynamic_torque_workspace/dynamic_results.mat`, `SCARA4_POE_GMM/data/scara4_results.mat`.
+- Exact SHA-256 duplicates of `SCARA4_ctrl_sim/*` in `CAD_sim/`: `README.md`, `SCARA4StepperPlant.m`, `SCARA4_ControlGUI.m`, `SCARA4_build_control_model.m`, `scara4_make_traj.m`, `scara4_mb_params.m`.
+
+### Edited
+- `.gitignore`: expanded to ignore `data/results/`, `scara4_paths_local.m`, generated `.slx`/`.png`/`.csv`/`.mat`/`SCARA4_DataFile[0-9]*.m`, and `firmware/host_test/s4_host_test*` while keeping `!docs/SCARA4_friction_margins.png`.
+- `.gitattributes`: added Git LFS tracking rules for new `*.SLDPRT`, `*.SLDASM`, `*.SLDDRW`, `*.STEP`, `*.stp`, `*.STL` files (existing CAD files remain standard git objects).
+- `sim/simscape/*.m`, `sim/simscape/control_gui/*.m`, `sim/control/SCARA4_control_sim.m`, `calibration/run_all.m`, `calibration/visual/s4_demo_*.m`: wired to `scara4_paths()`, `data/results/`, `firmware/include/`, and `sim/simscape/lib/`.
+- `sim/control/scara4_ctrl_params.m` & `sim/simscape/control_gui/scara4_mb_params.m`: updated `P.KP(1)` from `30` to `20` (`P.KI(1) = 100`) to match `s4_params.m` and `s4_config.h`.
+
+### Added
+- `scara4_paths.m`, `setup_paths.m`
+- `sim/simscape/lib/` (15 shared Simscape helper functions)
+- `cad/solidworks/README.md`, `cad/stl/README.md`, `cad/calibration_fixtures/README.md`, `data/results/.gitkeep`
+- `calibration/cad/s4_find_cad_xml.m`
+- `calibration/calibration/s4_calibrate_single_point.m`, `s4_gmm_train_single_point.m`, `s4_load_single_point_csv.m`, `s4_predict_single_point.m`, `calibration/tests/s4_test_single_point.m`
+- `tools/capture/s4_capture_config.m`, `s4_serial.m`, `s4_jog_record.m`, `s4_camera_capture.m`
+- `tools/calib_cad/README.md`, `tools/calib_cad/config.yaml`
+- `data/measurements/README.md`, `template_3marker.csv`, `template_single_point.csv`
+- `tests/run_all_tests.m`
+- `.github/workflows/firmware.yml`
