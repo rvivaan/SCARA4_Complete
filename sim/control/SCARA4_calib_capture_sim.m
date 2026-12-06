@@ -110,7 +110,7 @@ if saveOutputs
     legend({'J1','Z','J2','J3'}, 'Location', 'best');
     title('STEP rate (limit = 25 kHz)');
 
-    saveas(fig, fullfile(paths.resultsDir, 'SCARA4_calib_capture_sim.png'));
+    exportgraphics(fig, fullfile(paths.resultsDir, 'SCARA4_calib_capture_sim.png'), 'Resolution', 150);
 end
 
 res = struct('nVisit', nVisit, 'duration_s', L.t(end), 'est200_min', est200_min, ...

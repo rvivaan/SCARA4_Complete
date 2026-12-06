@@ -152,7 +152,7 @@ if saveOutputs
     legend(lbl, 'Location', 'southeast');
     xlabel('3D error [mm]'); ylabel('Percentile [%]'); title('Plate Test Error CDF (Same Approach)');
 
-    saveas(fig, fullfile(paths.resultsDir, 'calib_plate_sim_results.png'));
+    exportgraphics(fig, fullfile(paths.resultsDir, 'calib_plate_sim_results.png'), 'Resolution', 150);
 end
 
 out = struct( ...
