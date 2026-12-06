@@ -42,6 +42,9 @@ P.cadDir = cadDir;
 P.stepDirs = {cadDir, fullfile(cadRoot, 'solidworks'), fullfile(cadRoot, 'stl'), cadRoot};
 P.resultsDir = fullfile(root, 'data', 'results');
 P.firmwareInclude = fullfile(root, 'firmware', 'include');
+P.calibFixturesDir = fullfile(root, 'cad', 'calibration_fixtures');
+P.calibPointsCsv = fullfile(P.calibFixturesDir, 'points.csv');
+P.calibTipParamsCsv = fullfile(P.calibFixturesDir, 'tip_params.csv');
 
 if exist('scara4_paths_local', 'file') == 2
     P = scara4_paths_local(P);

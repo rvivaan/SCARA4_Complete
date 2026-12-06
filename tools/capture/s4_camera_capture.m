@@ -1,6 +1,6 @@
 function outCsv = s4_camera_capture(pointsCsv, outCsv, cfg)
 %S4_CAMERA_CAPTURE  Automated webcam dot capture for single-point calibration.
-%   Reads target points from tools/calib_cad/points.csv (point_id,x_mm,y_mm,z_mm,set).
+%   Reads target points from cad/calibration_fixtures/points.csv via s4_read_plate_points.
 %   For each point:
 %     1. Computes nominal joint angles with s4_ik_nominal.
 %     2. Performs a same-direction approach (2 mm / pre-offset) via MOVEJ, then
@@ -20,9 +20,11 @@ if ~isfinite(cfg.focus_z_mm) || ~isfinite(cfg.mm_per_px)
     error('s4_camera_capture:todo', 'Set focus_z_mm and mm_per_px in s4_capture_config.m first.');
 end
 
+if isfield(cfg, 'tip_params_csv'), tipCsv = cfg.tip_params_csv; else, tipCsv = ''; end
+[pts, tipParams] = s4_read_plate_points(cfg.points_csv, tipCsv);
 S = s4_params();
+S.R.tipZ = tipParams.tip_z_home_mm * 1e-3;
 nom = s4_nominal_model(S.R);
-pts = read_points(cfg.points_csv);
 
 ser = s4_serial(cfg);
 cleanupSer = onCleanup(@() delete(ser)); %#ok<NASGU>
@@ -133,16 +135,4 @@ else
 end
 dx_px = cx - W/2;
 dy_px = -(cy - H/2);                   % image +y down -> +y up in camera frame
-end
-
-function pts = read_points(fn)
-T = readtable(fn, 'TextType', 'string');
-pts = struct('id', {}, 'x', {}, 'y', {}, 'z', {}, 'set', {});
-for k = 1:height(T)
-    pts(k).id  = char(T.point_id(k));
-    pts(k).x   = double(T.x_mm(k));
-    pts(k).y   = double(T.y_mm(k));
-    pts(k).z   = double(T.z_mm(k));
-    pts(k).set = char(T.set(k));
-end
 end

@@ -26,6 +26,7 @@ cfg.dot_thresh    = 0.35;            % dark-dot intensity threshold in [0, 1]
 cfg.min_dot_px    = 20;              % minimum blob area [pixels]
 
 % File paths
-cfg.points_csv = fullfile(repoRoot, 'tools', 'calib_cad', 'points.csv');
-cfg.out_csv    = fullfile(repoRoot, 'data', 'measurements', 'captured_single_point.csv');
+cfg.points_csv     = fullfile(repoRoot, 'cad', 'calibration_fixtures', 'points.csv');
+cfg.tip_params_csv = fullfile(repoRoot, 'cad', 'calibration_fixtures', 'tip_params.csv');
+cfg.out_csv        = fullfile(repoRoot, 'data', 'measurements', 'captured_single_point.csv');
 end

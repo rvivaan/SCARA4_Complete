@@ -1,6 +1,6 @@
 function s4_jog_record(pointsCsv, outCsv, cfg)
 %S4_JOG_RECORD  Keyboard jog and single-point calibration logger for the V-bit pointer.
-%   Reads target points from tools/calib_cad/points.csv (point_id,x_mm,y_mm,z_mm,set).
+%   Reads target points from cad/calibration_fixtures/points.csv via s4_read_plate_points.
 %
 %   Keys:
 %     Left / Right : jog J1 (- / +)
@@ -19,7 +19,8 @@ if ~isfile(cfg.points_csv)
     error('s4_jog_record:noPoints', 'Points file not found: %s', cfg.points_csv);
 end
 
-pts = read_points(cfg.points_csv);
+if isfield(cfg, 'tip_params_csv'), tipCsv = cfg.tip_params_csv; else, tipCsv = ''; end
+pts = s4_read_plate_points(cfg.points_csv, tipCsv);
 ser = s4_serial(cfg);
 cleanupSer = onCleanup(@() delete(ser)); %#ok<NASGU>
 ser.send(sprintf('SPEED %.2f', cfg.speed_scale));
@@ -115,18 +116,6 @@ uiwait(fig);
             st.q(1), st.q(2), st.q(3), st.q(4), steps(st.stepIdx));
         drawnow;
     end
-end
-
-function pts = read_points(fn)
-T = readtable(fn, 'TextType', 'string');
-pts = struct('id', {}, 'x', {}, 'y', {}, 'z', {}, 'set', {});
-for k = 1:height(T)
-    pts(k).id  = char(T.point_id(k));
-    pts(k).x   = double(T.x_mm(k));
-    pts(k).y   = double(T.y_mm(k));
-    pts(k).z   = double(T.z_mm(k));
-    pts(k).set = char(T.set(k));
-end
 end
 
 function ensure_csv_header(fn)
