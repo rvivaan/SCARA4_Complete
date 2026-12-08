@@ -9,3 +9,6 @@ z_joint_contact_mm,-70.967,Z-joint travel required for pointer tip to touch plat
 z_lower_limit_mm,-100.000,Assumed lower Z-joint limit relative to home
 z_contact_margin_mm,29.033,Margin above lower Z-joint limit at plate contact
 tip_offset_from_j3_axis_mm,0.000000,Modelled XY concentricity offset of pointer bore vs J3 axis
+vbit_shank_d_mm,2.700,CNC-turned V-bit shank outer diameter (+0.000/-0.020 mm tol)
+pointer_bore_d_mm,3.000,FDM PETG pointer bore CAD diameter (no reaming needed)
+cad_diametral_clearance_mm,0.300,CAD diametral clearance between pointer bore and V-bit shank

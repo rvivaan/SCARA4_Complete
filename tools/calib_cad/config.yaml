@@ -134,20 +134,23 @@ pointer:
     pilot_height_mm: 6.0
     pilot_chamfer_mm: 0.5
   vbit:
-    type: "Carbide engraving V-bit"
-    shank_d_mm: 3.175                   # h6 shank diameter (user to confirm with calipers)
+    type: "CNC-turned V-bit pointer"
+    shank_d_mm: 2.700                   # CNC-turned shank OD (tolerance +0.000 / -0.020 mm)
+    cnc_tol_plus_mm: 0.000
+    cnc_tol_minus_mm: 0.020
     included_angle_deg: 30.0
     tip_flat_mm: 0.1
     overall_length_mm: 38.0             # User to confirm with calipers
   clamp:
     protrusion_below_j3_mm: 60.0        # P_tip below J3 coupler bottom face
     z_limit_warn_margin_mm: 10.0
-    bore_undersize_mm: 0.20             # Printed bore = 2.975 mm, ream to 3.175 mm
+    bore_d_mm: 3.000                    # FDM PETG bore CAD ID (prints ~2.75-2.85 mm; +0.30 mm over 2.70 mm shank)
+    fdm_clearance_mm: 0.300             # CAD diametral clearance for as-printed FDM slip fit (no reaming needed)
     boss_od_mm: 24.0
     cone_top_od_mm: 46.0
     cone_bottom_z_mm: -20.0
     boss_bottom_z_mm: -42.0             # Gives 20 mm shank grip below stop at Z=-22 mm
-    knockout_hole_d_mm: 2.0             # Top knockout hole through pilot/flange to stop
+    knockout_hole_d_mm: 1.8             # Top knockout hole (<2.70 mm shank for 0.45 mm radial stop seat)
     ejection_slot_width_mm: 3.5         # Short side slot above stop for pushing out bit
     ejection_slot_z_range_mm: [-21.0, -14.0]
     set_screws:

@@ -61,12 +61,13 @@ From SolidWorks XML/STEP geometry + [`config.yaml`](config.yaml) (`pointer.clamp
 ## 4. 3D Print & Assembly Settings for Pointer (`pointer.stl`)
 
 - **Material:** **PETG** (recommended over PLA for creep resistance under M3 clamping load).
-- **Print Orientation:** Print upright with the **flange/pilot face UP** or **flange DOWN** (pilot down requires support only under the `Ø12.40 mm` flange overhang; printing with **top pilot face UP** needs minimal/zero internal support in the `Ø2.975 mm` bore and `38°` cone!).
+- **Print Orientation:** Print upright with the **flange/pilot face UP** or **flange DOWN** (pilot down requires support only under the `Ø12.40 mm` flange overhang; printing with **top pilot face UP** needs minimal/zero internal support in the `Ø3.000 mm` bore and `38°` cone!).
 - **Infill & Perimeters:** **`100%` infill** (`>= 4` perimeters) across the flange, pilot, and clamp boss; layer height `0.16–0.20 mm`.
+- **Fit & Tolerance:** Pointer CAD bore is **`Ø3.000 mm`** (`+0.300 mm` CAD clearance over the CNC-turned **`Ø2.700 mm (+0.000/-0.020 mm)`** V-bit shank) so FDM PETG shrinkage (`~0.15–0.25 mm`) yields a clean as-printed slip fit without reaming.
 - **Post-Processing & Hardware:**
-  1. Ream the `Ø2.975 mm` (`3.175 - 0.20 mm`) central bore carefully with a **`3.175 mm (1/8")` H7 chucking reamer** for a zero-play slip fit on the carbide V-bit shank.
+  1. Test-fit the CNC-turned V-bit (`Ø2.700 mm`) into the as-printed `Ø3.000 mm` bore (chase gently with a `2.8 mm` drill bit only if elephant's foot/over-extrusion occurs).
   2. Insert two **M3 hex nuts** from the bottom drop-in nut traps (`0°` and `90°`).
-  3. Seat the `38.0 mm` carbide engraving V-bit (`Ø3.175 mm`, `30°`, `0.1 mm` tip) firmly up against the internal **`Z = -22.0 mm` hard stop shoulder**, and tighten **two brass-tipped M3 set screws** (or M3 screws with a printed brass/PETG pad) at `90°` to each other.
+  3. Seat the `38.0 mm` CNC-turned V-bit (`Ø2.700 mm +0/-0.02`, `30°`, `0.1 mm` tip) firmly up against the internal **`Z = -22.0 mm` hard stop shoulder**, and tighten **two brass-tipped M3 set screws** (or M3 screws with a printed brass/PETG pad) at `90°` to each other.
   4. Fasten to `J3 Coupler` using **4× M4 bolts** on `BCD 67.50 mm` (registering the `Ø12.40 mm` pilot into the `Ø12.50 mm` bore).
 
 ---
@@ -79,7 +80,7 @@ Before cutting / final calibration, confirm and replace these `TODO` / provision
 2. `laser.software`: Fill in laser CAM software name (e.g., LightBurn / RDWorks / Epilog) and verify layer colors.
 3. `laser.kerf_mm`: Measure actual 5 mm acrylic cut kerf (`~0.15–0.25 mm`) if not already compensated in your laser software (`0.0 mm` currently applied).
 4. `plate.dowel_pins.diameter_mm`: Confirm `4.0 mm` locating dowel pin diameter (and adjust `positions_world_mm` if your tabletop jig uses specific coordinates).
-5. `pointer.vbit.overall_length_mm` & `shank_d_mm`: Confirm carbide V-bit length (`38.0 mm`) and shank diameter (`3.175 mm`) with calipers.
+5. `pointer.vbit.overall_length_mm` & `shank_d_mm`: Confirm CNC V-bit length (`38.0 mm`) and shank diameter (`2.700 mm +0.000/-0.020 mm`) with calipers after turning.
 6. `robot.limits_rel_home`: Confirm hardware endstop limits (`J1 [-120, +90]°`, `J2 [-50, +85]°`, `Z [-100, +100] mm`).
 7. `pointer.pogo_pin.*`: Disabled by default (`enabled: false`); all dimensions `TODO`.
 8. `camera_mount.*`: Disabled by default (`enabled: false`); `model`, `body_diameter_mm`, `working_distance_mm`, `ring_light_od_mm`, `ring_light_id_mm` all `TODO`.

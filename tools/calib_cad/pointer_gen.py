@@ -113,11 +113,11 @@ def _build_pointer_solid(cfg: dict) -> cq.Workplane:
         .cutBlind(-flange_t - 1.0)
     )
 
-    # 3. Coaxial reamed bore from bottom (Z = boss_bot_z) up to depth stop (Z = z_stop)
+    # 3. Coaxial FDM-clearance bore from bottom (Z = boss_bot_z) up to depth stop (Z = z_stop)
     p_tip = float(cl["protrusion_below_j3_mm"])
     bit_len = float(vb["overall_length_mm"])
     z_stop = -(p_tip - bit_len)
-    bore_d = float(vb["shank_d_mm"]) - float(cl["bore_undersize_mm"])
+    bore_d = _get_bore_d_mm(cfg)
     bore_r = 0.5 * bore_d
     bore_depth = z_stop - boss_bot_z
 
@@ -197,11 +197,18 @@ def _build_pointer_solid(cfg: dict) -> cq.Workplane:
     return body
 
 
-def _measure_bore_axis_offset(solid: cq.Workplane, cfg: dict) -> float:
-    """Find the reamed bore cylindrical face and measure its XY axis offset from J3 (0, 0)."""
+def _get_bore_d_mm(cfg: dict) -> float:
+    """Resolve pointer bore diameter [mm]: explicit clamp.bore_d_mm or shank_d + fdm_clearance."""
     vb = cfg["pointer"]["vbit"]
     cl = cfg["pointer"]["clamp"]
-    target_r = 0.5 * (float(vb["shank_d_mm"]) - float(cl["bore_undersize_mm"]))
+    if "bore_d_mm" in cl:
+        return float(cl["bore_d_mm"])
+    return float(vb["shank_d_mm"]) + float(cl["fdm_clearance_mm"])
+
+
+def _measure_bore_axis_offset(solid: cq.Workplane, cfg: dict) -> float:
+    """Find the pointer bore cylindrical face and measure its XY axis offset from J3 (0, 0)."""
+    target_r = 0.5 * _get_bore_d_mm(cfg)
 
     best_err = float("inf")
     best_offset = float("nan")
@@ -246,10 +253,14 @@ def _draw_engineering_drawing(
     boss_bot_z = float(cl["boss_bottom_z_mm"])
     p_tip = float(cl["protrusion_below_j3_mm"])
     z_stop = tip_kin["z_stop_local_mm"]
-    bore_d = float(vb["shank_d_mm"]) - float(cl["bore_undersize_mm"])
+    bore_d = _get_bore_d_mm(cfg)
     bore_r = 0.5 * bore_d
     ko_r = 0.5 * float(cl["knockout_hole_d_mm"])
-    vb_r = 0.5 * float(vb["shank_d_mm"])
+    vb_d = float(vb["shank_d_mm"])
+    vb_r = 0.5 * vb_d
+    clr_d = bore_d - vb_d
+    tol_p = float(vb.get("cnc_tol_plus_mm", 0.0))
+    tol_m = float(vb.get("cnc_tol_minus_mm", 0.02))
     taper_h = (vb_r - 0.5 * float(vb["tip_flat_mm"])) / math.tan(math.radians(0.5 * float(vb["included_angle_deg"])))
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 6.8), dpi=220)
@@ -293,7 +304,7 @@ def _draw_engineering_drawing(
         (-0.5 * float(vb["tip_flat_mm"]), -p_tip),
         (-vb_r, -p_tip + taper_h),
     ]
-    ax1.add_patch(MplPolygon(vbit_poly, closed=True, facecolor="#ffe5cc", edgecolor="#cc5500", linestyle="-.", linewidth=1.2, alpha=0.7, label=f"3.175mm V-bit (L={vb['overall_length_mm']}mm)"))
+    ax1.add_patch(MplPolygon(vbit_poly, closed=True, facecolor="#ffe5cc", edgecolor="#cc5500", linestyle="-.", linewidth=1.2, alpha=0.7, label=f"CNC V-bit Ø{vb_d:.2f} (+{tol_p:.2f}/-{tol_m:.2f}) L={vb['overall_length_mm']}mm"))
 
     # J3 Axis centerline
     ax1.plot([0, 0], [-p_tip - 8, pilot_h + 8], color="red", linestyle="-.", linewidth=1.0, label="J3 Axis (X=0, Y=0)")
@@ -318,7 +329,7 @@ def _draw_engineering_drawing(
     ax1.text(-flange_r - 9, -0.5 * p_tip, f"P_tip =\n{p_tip:.1f} mm", fontsize=8, ha="right", va="center", color="navy")
 
     ax1.text(boss_r + 2, z_stop, f"Hard stop Z={z_stop:.1f} mm", fontsize=7.5, va="center")
-    ax1.text(boss_r + 2, 0.5 * (boss_bot_z + z_stop), f"Bore Ø{bore_d:.3f} mm\n(ream to Ø{vb['shank_d_mm']})", fontsize=7.5, va="center")
+    ax1.text(boss_r + 2, 0.5 * (boss_bot_z + z_stop), f"FDM PETG Bore Ø{bore_d:.3f} mm\n(+{clr_d:.2f} mm clr over Ø{vb_d:.2f} CNC bit)", fontsize=7.5, va="center")
 
     ax1.set_aspect("equal")
     ax1.set_xlim(-64, 92)
@@ -334,7 +345,7 @@ def _draw_engineering_drawing(
     ax2.add_patch(Circle((0, 0), cone_top_r, fill=False, edgecolor="gray", linestyle="--", linewidth=0.9))
     ax2.add_patch(Circle((0, 0), boss_r, facecolor="#eef3fa", edgecolor="black", linewidth=1.0, label=f"Clamp Boss Ø{cl['boss_od_mm']} mm"))
     ax2.add_patch(Circle((0, 0), pilot_r, fill=False, edgecolor="blue", linestyle=":", linewidth=1.0, label=f"Coaxial Pilot Ø{2*pilot_r:.2f} mm"))
-    ax2.add_patch(Circle((0, 0), bore_r, facecolor="white", edgecolor="red", linewidth=1.2, label=f"Reamed Bore Ø{bore_d:.3f} mm"))
+    ax2.add_patch(Circle((0, 0), bore_r, facecolor="white", edgecolor="red", linewidth=1.2, label=f"FDM Bore Ø{bore_d:.3f} mm (V-bit Ø{vb_d:.2f})"))
 
     bcd_r = 0.5 * float(j3["bolt_circle_d_mm"])
     bolt_r = 0.5 * float(j3["bolt_hole_d_mm"])
@@ -398,6 +409,11 @@ def generate_pointer(cfg: dict, out_dir: Path) -> dict:
         w.writerow(["z_lower_limit_mm", f"{tip_kin['z_lower_limit_mm']:.3f}", "Assumed lower Z-joint limit relative to home"])
         w.writerow(["z_contact_margin_mm", f"{tip_kin['z_contact_margin_mm']:.3f}", "Margin above lower Z-joint limit at plate contact"])
         w.writerow(["tip_offset_from_j3_axis_mm", f"{bore_offset_mm:.6f}", "Modelled XY concentricity offset of pointer bore vs J3 axis"])
+        vb_d = float(cfg["pointer"]["vbit"]["shank_d_mm"])
+        bore_d = _get_bore_d_mm(cfg)
+        w.writerow(["vbit_shank_d_mm", f"{vb_d:.3f}", "CNC-turned V-bit shank outer diameter (+0.000/-0.020 mm tol)"])
+        w.writerow(["pointer_bore_d_mm", f"{bore_d:.3f}", "FDM PETG pointer bore CAD diameter (no reaming needed)"])
+        w.writerow(["cad_diametral_clearance_mm", f"{bore_d - vb_d:.3f}", "CAD diametral clearance between pointer bore and V-bit shank"])
 
     # Note disabled variants cleanly
     pogo_enabled = bool(cfg["pointer"]["pogo_pin"].get("enabled", False))

@@ -158,9 +158,22 @@ def run_all_checks(cfg: dict, plate_res: dict, ptr_res: dict, out_dir: Path) -> 
     else:
         report.append("[INFO] 3x3 Vial rack outline disabled in config.yaml (omitted from DXF/SVG/CAD).")
 
-    # 7. Pointer tip concentricity and Z-limit contact check
+    # 7. Pointer tip concentricity, FDM/CNC fit clearance, and Z-limit contact check
     boff = ptr_res["bore_offset_mm"]
     assert boff < 0.001, f"Pointer bore offset {boff:.6f} mm >= 0.001 mm!"
+    vb_d = float(cfg["pointer"]["vbit"]["shank_d_mm"])
+    cl = cfg["pointer"]["clamp"]
+    bore_d = float(cl["bore_d_mm"]) if "bore_d_mm" in cl else vb_d + float(cl["fdm_clearance_mm"])
+    ko_d = float(cl["knockout_hole_d_mm"])
+    clr_d = bore_d - vb_d
+    seat_d = vb_d - ko_d
+    assert clr_d >= 0.20 - 1e-6, f"Pointer bore ({bore_d:.3f} mm) vs V-bit ({vb_d:.3f} mm) clearance too small for FDM: {clr_d:.3f} mm!"
+    assert seat_d >= 0.50 - 1e-6, f"V-bit ({vb_d:.3f} mm) vs knockout hole ({ko_d:.3f} mm) hard-stop seat too small: {seat_d:.3f} mm!"
+    report.append(
+        f"[PASS] FDM/CNC fit: pointer bore Ø{bore_d:.3f} mm vs CNC V-bit Ø{vb_d:.3f} mm "
+        f"(+{clr_d:.3f} mm CAD clearance, {0.5*seat_d:.2f} mm radial stop seat over Ø{ko_d:.2f} mm knockout)."
+    )
+
     tk = ptr_res["tip_kin"]
     warn_margin = float(cfg["pointer"]["clamp"]["z_limit_warn_margin_mm"])
     if tk["z_contact_margin_mm"] < warn_margin:

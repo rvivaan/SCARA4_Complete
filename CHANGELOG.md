@@ -60,3 +60,4 @@
 - `scara4_paths.m`, `tools/capture/s4_capture_config.m`, `s4_jog_record.m`, `s4_camera_capture.m`: wired to `cad/calibration_fixtures/points.csv` and `tip_params.csv`.
 - `tests/run_all_tests.m`: added Check 5 (`calib plate FK & CSV` cross-check across all 200 points).
 - `README.md`, `docs/calibration_procedure.md`, `cad/calibration_fixtures/README.md`: updated layout, quick start, measured `tip_params.csv` heights, simulation results, and open TODOs.
+- Adjusted CNC V-bit shank OD to `2.700 mm (+0.000/-0.020 mm)` and FDM PETG pointer bore to `3.000 mm` (`+0.300 mm` CAD clearance, `1.8 mm` knockout hole) in `tools/calib_cad/` and regenerated `cad/calibration_fixtures/`.
