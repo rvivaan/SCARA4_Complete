@@ -76,7 +76,7 @@ From SolidWorks XML/STEP geometry + [`config.yaml`](config.yaml) (`pointer.clamp
 
 Before cutting / final calibration, confirm and replace these `TODO` / provisional entries in [`config.yaml`](config.yaml):
 
-1. `laser.bed_w_mm` & `laser.bed_h_mm`: Confirm your laser cutter bed size can take the single-piece plate (`~739 × 628 mm`).
+1. `laser.bed_w_mm` & `laser.bed_h_mm`: Set to `900.0 × 600.0 mm` (plate trimmed to `738.90 × 598.00 mm` to fit).
 2. `laser.software`: Fill in laser CAM software name (e.g., LightBurn / RDWorks / Epilog) and verify layer colors.
 3. `laser.kerf_mm`: Measure actual 5 mm acrylic cut kerf (`~0.15–0.25 mm`) if not already compensated in your laser software (`0.0 mm` currently applied).
 4. `plate.dowel_pins.diameter_mm`: Confirm `4.0 mm` locating dowel pin diameter (and adjust `positions_world_mm` if your tabletop jig uses specific coordinates).

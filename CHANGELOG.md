@@ -61,3 +61,4 @@
 - `tests/run_all_tests.m`: added Check 5 (`calib plate FK & CSV` cross-check across all 200 points).
 - `README.md`, `docs/calibration_procedure.md`, `cad/calibration_fixtures/README.md`: updated layout, quick start, measured `tip_params.csv` heights, simulation results, and open TODOs.
 - Adjusted CNC V-bit shank OD to `2.700 mm (+0.000/-0.020 mm)` and FDM PETG pointer bore to `3.000 mm` (`+0.300 mm` CAD clearance, `1.8 mm` knockout hole) in `tools/calib_cad/` and regenerated `cad/calibration_fixtures/`.
+- Set `laser.bed_w_mm = 900.0`, `laser.bed_h_mm = 600.0`, and `plate.max_height_mm = 598.0` in `tools/calib_cad/config.yaml` + `kinematics.py`; regenerated `plate.dxf`, `plate.svg`, `points.csv`, and 3D STEPs at `738.90 x 598.00 mm` to fit the `900 x 600 mm` bed.

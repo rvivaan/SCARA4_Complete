@@ -31,6 +31,19 @@ from kinematics import (
 )
 
 
+def _use_crosshair(cfg: dict) -> bool:
+    """True when calibration/scale points are etched as crosshairs instead of filled dots + rings."""
+    return str(cfg["plate"]["dots"].get("marker_style", "dot")).strip().lower() == "crosshair"
+
+
+def marker_radius_mm(cfg: dict) -> float:
+    """Outer radius of a point marker (crosshair half-length, or ring radius for dot style)."""
+    dcfg = cfg["plate"]["dots"]
+    if _use_crosshair(cfg):
+        return 0.5 * float(dcfg["crosshair_size_mm"])
+    return 0.5 * float(dcfg["ring_diameter_mm"])
+
+
 def _get_kerf_mm(cfg: dict) -> Tuple[float, bool]:
     raw = cfg["laser"]["kerf_mm"]
     if isinstance(raw, str) and raw.strip().upper() == "TODO":
@@ -151,7 +164,7 @@ def _place_labels(
     cw = float(dcfg["text_char_width_ratio"])
     pad = float(dcfg["text_padding_mm"])
     r_off0 = float(dcfg["text_offset_mm"])
-    ring_r = 0.5 * float(dcfg["ring_diameter_mm"])
+    ring_r = marker_radius_mm(cfg)
     edge_clr = 2.0
 
     # Collect obstacle circles (all dot rings, scale dots, dowels, fiducials)
@@ -279,14 +292,16 @@ def _write_dxf(
     for dx_p, dy_p in feats["dowels"]:
         msp.add_circle((dx_p, dy_p), dowel_r, dxfattribs={"layer": "CUT"})
 
-    # 2. ETCH_FILL layer: 200 filled dots (Ø1.5 mm) + text labels + scale dots + scale label
+    # 2. ETCH_FILL layer: point ID labels (+ filled dots only when marker_style = dot) + scale label
+    crosshair = _use_crosshair(cfg)
     dot_r = 0.5 * float(pl["dots"]["dot_diameter_mm"])
     th = float(pl["dots"]["text_height_mm"])
     for d in dots:
-        msp.add_circle((d["x"], d["y"]), dot_r, dxfattribs={"layer": "ETCH_FILL"})
-        hatch = msp.add_hatch(color=int(layers_cfg["ETCH_FILL"]["aci"]), dxfattribs={"layer": "ETCH_FILL"})
-        ep = hatch.paths.add_edge_path()
-        ep.add_arc(center=(d["x"], d["y"]), radius=dot_r, start_angle=0, end_angle=360)
+        if not crosshair:
+            msp.add_circle((d["x"], d["y"]), dot_r, dxfattribs={"layer": "ETCH_FILL"})
+            hatch = msp.add_hatch(color=int(layers_cfg["ETCH_FILL"]["aci"]), dxfattribs={"layer": "ETCH_FILL"})
+            ep = hatch.paths.add_edge_path()
+            ep.add_arc(center=(d["x"], d["y"]), radius=dot_r, start_angle=0, end_angle=360)
 
         t = msp.add_text(
             d["id"],
@@ -295,15 +310,16 @@ def _write_dxf(
         )
         t.set_placement((d["label_cx"], d["label_cy"]), align=TextEntityAlignment.MIDDLE_CENTER)
 
-    # Scale check filled dots & text
+    # Scale check markers & text
     sc = pl["scale_check"]
-    for sx, sy in feats["scale_pts"]:
-        msp.add_circle((sx, sy), dot_r, dxfattribs={"layer": "ETCH_FILL"})
-        hatch = msp.add_hatch(color=int(layers_cfg["ETCH_FILL"]["aci"]), dxfattribs={"layer": "ETCH_FILL"})
-        ep = hatch.paths.add_edge_path()
-        ep.add_arc(center=(sx, sy), radius=dot_r, start_angle=0, end_angle=360)
+    if not crosshair:
+        for sx, sy in feats["scale_pts"]:
+            msp.add_circle((sx, sy), dot_r, dxfattribs={"layer": "ETCH_FILL"})
+            hatch = msp.add_hatch(color=int(layers_cfg["ETCH_FILL"]["aci"]), dxfattribs={"layer": "ETCH_FILL"})
+            ep = hatch.paths.add_edge_path()
+            ep.add_arc(center=(sx, sy), radius=dot_r, start_angle=0, end_angle=360)
 
-    ring_r = 0.5 * float(pl["dots"]["ring_diameter_mm"])
+    ring_r = marker_radius_mm(cfg)
     sc_t = msp.add_text(
         sc["label"],
         height=float(sc["text_height_mm"]),
@@ -311,12 +327,19 @@ def _write_dxf(
     )
     sc_t.set_placement((float(sc["x_center_mm"]), feats["scale_y"] + ring_r + 3.0), align=TextEntityAlignment.BOTTOM_CENTER)
 
-    # 3. ETCH_LINE layer: 200 rings (Ø3.0 mm), scale rings & line, fiducials, base footprint, world-frame arrows, vial rack
+    # 3. ETCH_LINE layer: point crosshairs (or rings), scale markers & line, fiducials, base footprint, arrows, vial rack
+    def _add_marker(cx: float, cy: float) -> None:
+        if crosshair:
+            msp.add_line((cx - ring_r, cy), (cx + ring_r, cy), dxfattribs={"layer": "ETCH_LINE"})
+            msp.add_line((cx, cy - ring_r), (cx, cy + ring_r), dxfattribs={"layer": "ETCH_LINE"})
+        else:
+            msp.add_circle((cx, cy), ring_r, dxfattribs={"layer": "ETCH_LINE"})
+
     for d in dots:
-        msp.add_circle((d["x"], d["y"]), ring_r, dxfattribs={"layer": "ETCH_LINE"})
+        _add_marker(d["x"], d["y"])
 
     for sx, sy in feats["scale_pts"]:
-        msp.add_circle((sx, sy), ring_r, dxfattribs={"layer": "ETCH_LINE"})
+        _add_marker(sx, sy)
     msp.add_line(
         (feats["scale_pts"][0][0] + ring_r, feats["scale_y"]),
         (feats["scale_pts"][1][0] - ring_r, feats["scale_y"]),
@@ -328,7 +351,8 @@ def _write_dxf(
     for _, (fx, fy) in feats["fiducials"]:
         msp.add_line((fx - fid_half, fy), (fx + fid_half, fy), dxfattribs={"layer": "ETCH_LINE"})
         msp.add_line((fx, fy - fid_half), (fx, fy + fid_half), dxfattribs={"layer": "ETCH_LINE"})
-        msp.add_circle((fx, fy), fid_half, dxfattribs={"layer": "ETCH_LINE"})
+        if not crosshair:
+            msp.add_circle((fx, fy), fid_half, dxfattribs={"layer": "ETCH_LINE"})
 
     # Visual base footprint (exact Base_Base nominal outline)
     base_nom = base_contour_points(cfg, offset_mm=0.0)
@@ -423,8 +447,17 @@ def _write_svg(
     cutout_poly = base_contour_points(cfg, offset_mm=float(pl["base_cutout_clearance_mm"]) - 0.5 * kerf)
     dowel_r = 0.5 * float(pl["dowel_pins"]["diameter_mm"]) - 0.5 * kerf
     dot_r = 0.5 * float(pl["dots"]["dot_diameter_mm"])
-    ring_r = 0.5 * float(pl["dots"]["ring_diameter_mm"])
+    ring_r = marker_radius_mm(cfg)
+    crosshair = _use_crosshair(cfg)
     th = float(pl["dots"]["text_height_mm"])
+
+    def svg_marker(cx: float, cy: float) -> List[str]:
+        if crosshair:
+            return [
+                f'    <line x1="{sx(cx - ring_r):.4f}" y1="{sy(cy):.4f}" x2="{sx(cx + ring_r):.4f}" y2="{sy(cy):.4f}" />',
+                f'    <line x1="{sx(cx):.4f}" y1="{sy(cy - ring_r):.4f}" x2="{sx(cx):.4f}" y2="{sy(cy + ring_r):.4f}" />',
+            ]
+        return [f'    <circle cx="{sx(cx):.4f}" cy="{sy(cy):.4f}" r="{ring_r:.4f}" />']
 
     parts: List[str] = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -440,9 +473,9 @@ def _write_svg(
 
     parts.append(f'  <g id="ETCH_LINE" fill="none" stroke="{el_col}" stroke-width="{el_sw}">')
     for d in dots:
-        parts.append(f'    <circle cx="{sx(d["x"]):.4f}" cy="{sy(d["y"]):.4f}" r="{ring_r:.4f}" />')
+        parts.extend(svg_marker(d["x"], d["y"]))
     for s_x, s_y in feats["scale_pts"]:
-        parts.append(f'    <circle cx="{sx(s_x):.4f}" cy="{sy(s_y):.4f}" r="{ring_r:.4f}" />')
+        parts.extend(svg_marker(s_x, s_y))
     parts.append(
         f'    <line x1="{sx(feats["scale_pts"][0][0] + ring_r):.4f}" y1="{sy(feats["scale_y"]):.4f}" '
         f'x2="{sx(feats["scale_pts"][1][0] - ring_r):.4f}" y2="{sy(feats["scale_y"]):.4f}" />'
@@ -451,7 +484,8 @@ def _write_svg(
     for _, (fx, fy) in feats["fiducials"]:
         parts.append(f'    <line x1="{sx(fx-fid_half):.4f}" y1="{sy(fy):.4f}" x2="{sx(fx+fid_half):.4f}" y2="{sy(fy):.4f}" />')
         parts.append(f'    <line x1="{sx(fx):.4f}" y1="{sy(fy-fid_half):.4f}" x2="{sx(fx):.4f}" y2="{sy(fy+fid_half):.4f}" />')
-        parts.append(f'    <circle cx="{sx(fx):.4f}" cy="{sy(fy):.4f}" r="{fid_half:.4f}" />')
+        if not crosshair:
+            parts.append(f'    <circle cx="{sx(fx):.4f}" cy="{sy(fy):.4f}" r="{fid_half:.4f}" />')
 
     # Legend arrows
     wf = pl["world_frame_arrow"]
@@ -473,13 +507,15 @@ def _write_svg(
 
     parts.append(f'  <g id="ETCH_FILL" fill="{ef_col}" stroke="none" font-family="monospace">')
     for d in dots:
-        parts.append(f'    <circle cx="{sx(d["x"]):.4f}" cy="{sy(d["y"]):.4f}" r="{dot_r:.4f}" />')
+        if not crosshair:
+            parts.append(f'    <circle cx="{sx(d["x"]):.4f}" cy="{sy(d["y"]):.4f}" r="{dot_r:.4f}" />')
         parts.append(
             f'    <text x="{sx(d["label_cx"]):.4f}" y="{sy(d["label_cy"]):.4f}" font-size="{th:.3f}" '
             f'text-anchor="middle" dominant-baseline="central">{d["id"]}</text>'
         )
-    for s_x, s_y in feats["scale_pts"]:
-        parts.append(f'    <circle cx="{sx(s_x):.4f}" cy="{sy(s_y):.4f}" r="{dot_r:.4f}" />')
+    if not crosshair:
+        for s_x, s_y in feats["scale_pts"]:
+            parts.append(f'    <circle cx="{sx(s_x):.4f}" cy="{sy(s_y):.4f}" r="{dot_r:.4f}" />')
     sc = pl["scale_check"]
     parts.append(
         f'    <text x="{sx(float(sc["x_center_mm"])):.4f}" y="{sy(feats["scale_y"] + ring_r + 3.0):.4f}" '
@@ -567,7 +603,16 @@ def _plot_plate_preview(
     cutout = feats["base_cutout_poly"]
     base_nom = base_contour_points(cfg, offset_mm=0.0)
     dot_r = 0.5 * float(pl["dots"]["dot_diameter_mm"])
-    ring_r = 0.5 * float(pl["dots"]["ring_diameter_mm"])
+    ring_r = marker_radius_mm(cfg)
+    crosshair = _use_crosshair(cfg)
+
+    def plot_marker(cx: float, cy: float, color: str, lw: float) -> None:
+        if crosshair:
+            ax.plot([cx - ring_r, cx + ring_r], [cy, cy], color=color, linewidth=lw)
+            ax.plot([cx, cx], [cy - ring_r, cy + ring_r], color=color, linewidth=lw)
+        else:
+            ax.add_patch(Circle((cx, cy), dot_r, facecolor=color, edgecolor="none"))
+            ax.add_patch(Circle((cx, cy), ring_r, fill=False, edgecolor="blue", linewidth=lw))
 
     fig, ax = plt.subplots(figsize=(12, 10), dpi=240)
     ax.add_patch(MplPolygon(outer, closed=True, facecolor="#f7fbff", edgecolor="red", linewidth=1.4, label="CUT (Plate & Cutout & Dowels)"))
@@ -580,13 +625,11 @@ def _plot_plate_preview(
 
     for d in dots:
         c_fill = "black" if d["set"] == "train" else "#8b0000"
-        ax.add_patch(Circle((d["x"], d["y"]), dot_r, facecolor=c_fill, edgecolor="none"))
-        ax.add_patch(Circle((d["x"], d["y"]), ring_r, fill=False, edgecolor="blue", linewidth=0.4))
+        plot_marker(d["x"], d["y"], c_fill, 0.4)
         ax.text(d["label_cx"], d["label_cy"], d["id"], fontsize=4.2, ha="center", va="center", color=c_fill)
 
     for sx, sy in feats["scale_pts"]:
-        ax.add_patch(Circle((sx, sy), dot_r, facecolor="black"))
-        ax.add_patch(Circle((sx, sy), ring_r, fill=False, edgecolor="blue", linewidth=0.5))
+        plot_marker(sx, sy, "black", 0.5)
     ax.plot([feats["scale_pts"][0][0] + ring_r, feats["scale_pts"][1][0] - ring_r], [feats["scale_y"], feats["scale_y"]], color="blue", linewidth=0.8)
     ax.text(float(pl["scale_check"]["x_center_mm"]), feats["scale_y"] + ring_r + 3.0, pl["scale_check"]["label"], fontsize=6, ha="center", va="bottom")
 
@@ -594,7 +637,8 @@ def _plot_plate_preview(
         fh = 0.5 * float(pl["fiducials"]["size_mm"])
         ax.plot([fx - fh, fx + fh], [fy, fy], color="blue", linewidth=0.8)
         ax.plot([fx, fx], [fy - fh, fy + fh], color="blue", linewidth=0.8)
-        ax.add_patch(Circle((fx, fy), fh, fill=False, edgecolor="blue", linewidth=0.6))
+        if not crosshair:
+            ax.add_patch(Circle((fx, fy), fh, fill=False, edgecolor="blue", linewidth=0.6))
 
     vr = pl["vial_rack"]
     if vr.get("enabled", True):

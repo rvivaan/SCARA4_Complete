@@ -200,12 +200,46 @@ def sample_reachable_region(cfg: dict) -> Dict[str, object]:
     col_clr = float(rob["column_radius_mm"]) + float(pl["column_clearance_mm"])
 
     mask = (dist_base >= base_clr) & (dist_col >= col_clr)
+    raw_pts = pts[mask]
+
+    outer_margin = float(pl["outer_margin_mm"])
+    plate_bounds = {
+        "xmin": float(np.min(raw_pts[:, 0]) - outer_margin),
+        "xmax": float(np.max(raw_pts[:, 0]) + outer_margin),
+        "ymin": float(np.min(raw_pts[:, 1]) - outer_margin),
+        "ymax": float(np.max(raw_pts[:, 1]) + outer_margin),
+    }
+    plate_bounds["width"] = plate_bounds["xmax"] - plate_bounds["xmin"]
+    plate_bounds["height"] = plate_bounds["ymax"] - plate_bounds["ymin"]
+
+    # Symmetrically trim plate_bounds if max_width_mm / max_height_mm are configured
+    max_w = pl.get("max_width_mm")
+    if max_w is not None and plate_bounds["width"] > float(max_w):
+        excess = plate_bounds["width"] - float(max_w)
+        plate_bounds["xmin"] += 0.5 * excess
+        plate_bounds["xmax"] -= 0.5 * excess
+        plate_bounds["width"] = float(max_w)
+
+    max_h = pl.get("max_height_mm")
+    if max_h is not None and plate_bounds["height"] > float(max_h):
+        excess = plate_bounds["height"] - float(max_h)
+        plate_bounds["ymin"] += 0.5 * excess
+        plate_bounds["ymax"] -= 0.5 * excess
+        plate_bounds["height"] = float(max_h)
+
+    # Clip candidate mask to edge_clearance_mm inside the (possibly trimmed) plate bounds
+    edge_clr = float(pl["edge_clearance_mm"])
+    mask &= (
+        (pts[:, 0] >= plate_bounds["xmin"] + edge_clr - 1e-6)
+        & (pts[:, 0] <= plate_bounds["xmax"] - edge_clr + 1e-6)
+        & (pts[:, 1] >= plate_bounds["ymin"] + edge_clr - 1e-6)
+        & (pts[:, 1] <= plate_bounds["ymax"] - edge_clr + 1e-6)
+    )
     valid_pts = pts[mask]
     valid_q1 = Q1.ravel()[mask]
     valid_q2 = Q2.ravel()[mask]
 
-    # Outer workspace boundary & J1 end boundary points (among valid points)
-    # Reshape mask back to grid to extract boundary curves cleanly
+    # Outer workspace boundary & J1 end boundary points (among clipped valid points)
     grid_mask = mask.reshape(Q1.shape)
     boundary_indices: List[Tuple[int, int]] = []
     n1, n2 = Q1.shape
@@ -224,18 +258,6 @@ def sample_reachable_region(cfg: dict) -> Dict[str, object]:
     bnd_q1 = np.array([Q1[i, j] for i, j in boundary_indices])
     bnd_q2 = np.array([Q2[i, j] for i, j in boundary_indices])
 
-    outer_margin = float(pl["outer_margin_mm"])
-    plate_bounds = {
-        "xmin": float(np.min(valid_pts[:, 0]) - outer_margin),
-        "xmax": float(np.max(valid_pts[:, 0]) + outer_margin),
-        "ymin": float(np.min(valid_pts[:, 1]) - outer_margin),
-        "ymax": float(np.max(valid_pts[:, 1]) + outer_margin),
-    }
-    plate_bounds["width"] = plate_bounds["xmax"] - plate_bounds["xmin"]
-    plate_bounds["height"] = plate_bounds["ymax"] - plate_bounds["ymin"]
-
-    # Check if edge_clearance (8 mm) >= outer_margin (10 mm) or slightly larger;
-    # Here outer_margin = 10 mm > edge_clearance = 8 mm, so all valid_pts are already >= 10 mm from edge!
     return {
         "valid_pts": valid_pts,
         "valid_q1": valid_q1,

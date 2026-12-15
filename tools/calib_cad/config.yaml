@@ -38,8 +38,8 @@ robot:
 laser:
   material: "Cast Acrylic"
   thickness_mm: 5.0                     # Confirmed 5 mm cast acrylic
-  bed_w_mm: TODO                        # Laser bed width (mm)
-  bed_h_mm: TODO                        # Laser bed height (mm)
+  bed_w_mm: 900.0                       # Laser bed width (mm)
+  bed_h_mm: 600.0                       # Laser bed height (mm)
   software: TODO                        # e.g., LightBurn / RDWorks / Epilog
   kerf_mm: TODO                         # Total laser cut kerf width (mm); 0.0 used until filled in
   layers:
@@ -58,6 +58,8 @@ laser:
 
 plate:
   single_piece: true                    # Single sheet with base cutout (robot stays on table)
+  max_width_mm: 895.0                   # Fit 900 mm laser bed with margin
+  max_height_mm: 598.0                  # Fit 600 mm laser bed with 2 mm margin
   outer_margin_mm: 10.0                 # Min margin outside outer dots
   corner_radius_mm: 5.0                 # R5 rounded outer corners
   base_cutout_clearance_mm: 2.0         # Drop-over clearance around Base_Base on CUT layer
@@ -71,8 +73,10 @@ plate:
     n_test: 50
     min_spacing_mm: 12.0
     seed: 42
-    dot_diameter_mm: 1.5
-    ring_diameter_mm: 3.0
+    marker_style: crosshair             # "crosshair" (two etched lines, ETCH_LINE) or "dot" (filled dot + ring)
+    crosshair_size_mm: 3.0              # Arm-to-arm length of each point / scale crosshair
+    dot_diameter_mm: 1.5                # Used only when marker_style = dot
+    ring_diameter_mm: 3.0               # Used only when marker_style = dot
     ring_linewidth_mm: 0.1
     text_height_mm: 2.0
     text_char_width_ratio: 0.68
@@ -98,7 +102,7 @@ plate:
     clearance_mm: 8.0
   world_frame_arrow:
     origin_mm: [42.5, 0.0]
-    legend_xy_mm: [-295.0, -225.0]      # World frame arrow legend in clear bottom-left region
+    legend_xy_mm: [-295.0, -210.0]      # World frame arrow legend in clear bottom-left region
     length_mm: 35.0
     head_length_mm: 6.0
     head_width_mm: 4.0

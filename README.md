@@ -118,7 +118,7 @@ All axes pass the `2.0x` target across Low / Typical / High assumed friction cas
 
 ## 8. Calibration on the real robot
 
-Real-robot calibration uses a `5 mm` cast acrylic plate (`~739 x 628 mm`, `150` train `T001..T150` + `50` test `V001..V050` dots in `cad/calibration_fixtures/points.csv`) and a 3D-printed PETG coaxial holder (`Ø3.000 mm` bore, `pointer.stl`) + CNC-turned V-bit pointer (`Ø2.700 mm +0/-0.02` shank, `30 deg`, `0.1 mm` tip, `vbit.step`). CAD-measured Z heights (`cad/calibration_fixtures/tip_params.csv`): J3 coupler bottom `+100.967 mm`, pointer protrusion `60.0 mm`, `R.tipZ = +40.967 mm` (replaces the older `0.120 m` ASSUMED value in `s4_params.m` during plate calibration), plate top `-30.000 mm`, contact `Z_joint = -70.967 mm`. Every point is approached from the **same direction** (`2 mm` Z pre-offset) before recording `POSE`, and fitted with `s4_calibrate_single_point.m` (camera variant planned later). See [`docs/calibration_procedure.md`](docs/calibration_procedure.md).
+Real-robot calibration uses a `5 mm` cast acrylic plate (`738.90 x 598.00 mm` to fit the `900 x 600 mm` laser bed, `150` train `T001..T150` + `50` test `V001..V050` dots in `cad/calibration_fixtures/points.csv`) and a 3D-printed PETG coaxial holder (`Ø3.000 mm` bore, `pointer.stl`) + CNC-turned V-bit pointer (`Ø2.700 mm +0/-0.02` shank, `30 deg`, `0.1 mm` tip, `vbit.step`). CAD-measured Z heights (`cad/calibration_fixtures/tip_params.csv`): J3 coupler bottom `+100.967 mm`, pointer protrusion `60.0 mm`, `R.tipZ = +40.967 mm` (replaces the older `0.120 m` ASSUMED value in `s4_params.m` during plate calibration), plate top `-30.000 mm`, contact `Z_joint = -70.967 mm`. Every point is approached from the **same direction** (`2 mm` Z pre-offset) before recording `POSE`, and fitted with `s4_calibrate_single_point.m` (camera variant planned later). See [`docs/calibration_procedure.md`](docs/calibration_procedure.md).
 
 ## 9. Verification status
 
@@ -130,5 +130,5 @@ Real-robot calibration uses a `5 mm` cast acrylic plate (`~739 x 628 mm`, `150` 
 | MATLAB calibration, plate sims, consistency, syntax smoke tests | Verified | `setup_paths; run_all_tests`, `s4_sim_calib_plate`, and `SCARA4_calib_capture_sim` all pass in R2025b |
 | Simscape Multibody full runs | Partially verified | `SCARA4_static_torque.m` ran on `SCARA4.xml`; `SCARA4_friction_margins_v2` / `SCARA4_ControlGUI` not re-run after restructure |
 | `firmware/src/hal_max32690.c` | Not compiled | Needs Analog Devices MSDK / CodeFusion Studio; pin map marked **ASSUMED** (except J1 `P0.7`/`P0.8`) |
-| Real-robot hardware calibration & open CAD/laser TODOs | Not done | Laser bed (`bed_w_mm`/`bed_h_mm`/`software`/`kerf_mm`), `4.0 mm` dowel pins, V-bit caliper check, `camera_mount`, `QLIM`, and `s4_capture_config.m` TODOs remain open |
+| Real-robot hardware calibration & open CAD/laser TODOs | Not done | Laser `software`/`kerf_mm` (`bed_w_mm`/`bed_h_mm` set to `900x600`), `4.0 mm` dowel pins, V-bit caliper check, `camera_mount`, `QLIM`, and `s4_capture_config.m` TODOs remain open |
 | Legacy context / CAD guide / control-stack PDF | Not present | Were not in repo; see `AUDIT.md` |

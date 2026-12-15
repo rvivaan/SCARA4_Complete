@@ -92,7 +92,8 @@ def run_all_checks(cfg: dict, plate_res: dict, ptr_res: dict, out_dir: Path) -> 
     )
 
     # 2. Text overlap checks
-    ring_r = 0.5 * float(pl["dots"]["ring_diameter_mm"])
+    from plate_gen import marker_radius_mm  # crosshair half-length or ring radius
+    ring_r = marker_radius_mm(cfg)
     pad = float(pl["dots"]["text_padding_mm"])
     boxes = [d["label_box"] for d in dots]
     for i, b_i in enumerate(boxes):
