@@ -16,7 +16,9 @@ from ezdxf.enums import TextEntityAlignment
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.font_manager import FontProperties
 from matplotlib.patches import Circle, Polygon as MplPolygon, Rectangle
+from matplotlib.textpath import TextPath
 import numpy as np
 
 from kinematics import (
@@ -257,6 +259,55 @@ def _place_labels(
             raise RuntimeError(f"Could not place non-overlapping label for {label} at ({d['x']:.2f}, {d['y']:.2f}).")
 
 
+def _layer_attribs(lname: str, layers_cfg: dict, explicit_colors: bool) -> dict:
+    """Build DXF dxfattribs dict with optional explicit ACI color for RDWorks."""
+    attrs = {"layer": lname}
+    if explicit_colors:
+        attrs["color"] = int(layers_cfg[lname]["aci"])
+    return attrs
+
+
+def _add_dxf_text_polylines(
+    msp,
+    text: str,
+    pos: Tuple[float, float],
+    height: float,
+    align: TextEntityAlignment,
+    dxfattribs: dict,
+) -> None:
+    """Render text to closed vector LWPOLYLINE glyph contours for RDWorks compatibility."""
+    if not text:
+        return
+    tp = TextPath((0.0, 0.0), text, size=height, prop=FontProperties(family="DejaVu Sans"))
+    bb = tp.get_extents()
+    if align == TextEntityAlignment.MIDDLE_CENTER:
+        dx = pos[0] - 0.5 * (bb.xmin + bb.xmax)
+        dy = pos[1] - 0.5 * (bb.ymin + bb.ymax)
+    elif align == TextEntityAlignment.BOTTOM_CENTER:
+        dx = pos[0] - 0.5 * (bb.xmin + bb.xmax)
+        dy = pos[1] - bb.ymin
+    elif align == TextEntityAlignment.MIDDLE_LEFT:
+        dx = pos[0] - bb.xmin
+        dy = pos[1] - 0.5 * (bb.ymin + bb.ymax)
+    elif align == TextEntityAlignment.TOP_LEFT:
+        dx = pos[0] - bb.xmin
+        dy = pos[1] - bb.ymax
+    else:
+        dx = pos[0] - bb.xmin
+        dy = pos[1] - bb.ymin
+
+    for poly in tp.to_polygons(closed_only=True):
+        pts: List[Tuple[float, float]] = []
+        for vx, vy in poly:
+            px, py = float(vx + dx), float(vy + dy)
+            if not pts or math.hypot(px - pts[-1][0], py - pts[-1][1]) > 1e-6:
+                pts.append((px, py))
+        if len(pts) > 1 and math.hypot(pts[0][0] - pts[-1][0], pts[0][1] - pts[-1][1]) <= 1e-6:
+            pts.pop()
+        if len(pts) >= 3:
+            msp.add_lwpolyline(pts, close=True, dxfattribs=dxfattribs)
+
+
 def _write_dxf(
     out_path: Path,
     dots: List[dict],
@@ -266,74 +317,95 @@ def _write_dxf(
 ) -> None:
     kerf, _ = _get_kerf_mm(cfg)
     pl = cfg["plate"]
-    layers_cfg = cfg["laser"]["layers"]
+    laser_cfg = cfg["laser"]
+    layers_cfg = laser_cfg["layers"]
+    dxf_ver = str(laser_cfg.get("dxf_version", "R2000"))
+    text_polys = bool(laser_cfg.get("text_as_polylines", True))
+    inc_hatch = bool(laser_cfg.get("include_hatch", False))
+    exp_colors = bool(laser_cfg.get("explicit_entity_colors", True))
 
-    doc = ezdxf.new("R2010")
+    doc = ezdxf.new(dxf_ver)
     doc.units = ezdxf.units.MM
+    doc.header["$INSUNITS"] = 4
     msp = doc.modelspace()
 
     for lname, lprops in layers_cfg.items():
         if lname not in doc.layers:
             doc.layers.add(lname, color=int(lprops["aci"]))
 
+    def attr(lname: str) -> dict:
+        return _layer_attribs(lname, layers_cfg, exp_colors)
+
+    def emit_text(
+        txt: str,
+        pos: Tuple[float, float],
+        h: float,
+        al: TextEntityAlignment,
+        lname: str = "ETCH_FILL",
+    ) -> None:
+        if text_polys:
+            _add_dxf_text_polylines(msp, txt, pos, h, al, attr(lname))
+        else:
+            t = msp.add_text(txt, height=h, dxfattribs={**attr(lname), "style": "Standard"})
+            t.set_placement(pos, align=al)
+
     # 1. CUT layer: Outer rounded rectangle (+kerf/2), base cutout (-kerf/2), dowel holes (-kerf/2)
     xmin, xmax = plate_bounds["xmin"] - 0.5 * kerf, plate_bounds["xmax"] + 0.5 * kerf
     ymin, ymax = plate_bounds["ymin"] - 0.5 * kerf, plate_bounds["ymax"] + 0.5 * kerf
+    msp.dxf.extmin = (xmin, ymin, 0.0)
+    msp.dxf.extmax = (xmax, ymax, 0.0)
     r_corner = float(pl["corner_radius_mm"]) + 0.5 * kerf
     outer_poly = rounded_rect_points(xmin, xmax, ymin, ymax, r_corner, n_arc=16)
-    msp.add_lwpolyline([tuple(p) for p in outer_poly], close=True, dxfattribs={"layer": "CUT"})
+    msp.add_lwpolyline([tuple(p) for p in outer_poly], close=True, dxfattribs=attr("CUT"))
 
     # Base cutout (internal hole -> smaller path by kerf/2 so final hole matches target)
     cutout_poly = base_contour_points(cfg, offset_mm=float(pl["base_cutout_clearance_mm"]) - 0.5 * kerf)
-    msp.add_lwpolyline([tuple(p) for p in cutout_poly], close=True, dxfattribs={"layer": "CUT"})
+    msp.add_lwpolyline([tuple(p) for p in cutout_poly], close=True, dxfattribs=attr("CUT"))
 
     # Dowel pin through-holes
     dowel_r = 0.5 * float(pl["dowel_pins"]["diameter_mm"]) - 0.5 * kerf
     for dx_p, dy_p in feats["dowels"]:
-        msp.add_circle((dx_p, dy_p), dowel_r, dxfattribs={"layer": "CUT"})
+        msp.add_circle((dx_p, dy_p), dowel_r, dxfattribs=attr("CUT"))
 
-    # 2. ETCH_FILL layer: point ID labels (+ filled dots only when marker_style = dot) + scale label
+    # 2. ETCH_FILL layer: point ID labels (+ closed circles, optional HATCH when marker_style = dot) + scale label
     crosshair = _use_crosshair(cfg)
     dot_r = 0.5 * float(pl["dots"]["dot_diameter_mm"])
     th = float(pl["dots"]["text_height_mm"])
     for d in dots:
         if not crosshair:
-            msp.add_circle((d["x"], d["y"]), dot_r, dxfattribs={"layer": "ETCH_FILL"})
-            hatch = msp.add_hatch(color=int(layers_cfg["ETCH_FILL"]["aci"]), dxfattribs={"layer": "ETCH_FILL"})
-            ep = hatch.paths.add_edge_path()
-            ep.add_arc(center=(d["x"], d["y"]), radius=dot_r, start_angle=0, end_angle=360)
+            msp.add_circle((d["x"], d["y"]), dot_r, dxfattribs=attr("ETCH_FILL"))
+            if inc_hatch:
+                hatch = msp.add_hatch(color=int(layers_cfg["ETCH_FILL"]["aci"]), dxfattribs=attr("ETCH_FILL"))
+                ep = hatch.paths.add_edge_path()
+                ep.add_arc(center=(d["x"], d["y"]), radius=dot_r, start_angle=0, end_angle=360)
 
-        t = msp.add_text(
-            d["id"],
-            height=th,
-            dxfattribs={"layer": "ETCH_FILL", "style": "Standard"},
-        )
-        t.set_placement((d["label_cx"], d["label_cy"]), align=TextEntityAlignment.MIDDLE_CENTER)
+        emit_text(d["id"], (d["label_cx"], d["label_cy"]), th, TextEntityAlignment.MIDDLE_CENTER)
 
     # Scale check markers & text
     sc = pl["scale_check"]
     if not crosshair:
         for sx, sy in feats["scale_pts"]:
-            msp.add_circle((sx, sy), dot_r, dxfattribs={"layer": "ETCH_FILL"})
-            hatch = msp.add_hatch(color=int(layers_cfg["ETCH_FILL"]["aci"]), dxfattribs={"layer": "ETCH_FILL"})
-            ep = hatch.paths.add_edge_path()
-            ep.add_arc(center=(sx, sy), radius=dot_r, start_angle=0, end_angle=360)
+            msp.add_circle((sx, sy), dot_r, dxfattribs=attr("ETCH_FILL"))
+            if inc_hatch:
+                hatch = msp.add_hatch(color=int(layers_cfg["ETCH_FILL"]["aci"]), dxfattribs=attr("ETCH_FILL"))
+                ep = hatch.paths.add_edge_path()
+                ep.add_arc(center=(sx, sy), radius=dot_r, start_angle=0, end_angle=360)
 
     ring_r = marker_radius_mm(cfg)
-    sc_t = msp.add_text(
+    emit_text(
         sc["label"],
-        height=float(sc["text_height_mm"]),
-        dxfattribs={"layer": "ETCH_FILL"},
+        (float(sc["x_center_mm"]), feats["scale_y"] + ring_r + 3.0),
+        float(sc["text_height_mm"]),
+        TextEntityAlignment.BOTTOM_CENTER,
     )
-    sc_t.set_placement((float(sc["x_center_mm"]), feats["scale_y"] + ring_r + 3.0), align=TextEntityAlignment.BOTTOM_CENTER)
 
     # 3. ETCH_LINE layer: point crosshairs (or rings), scale markers & line, fiducials, base footprint, arrows, vial rack
     def _add_marker(cx: float, cy: float) -> None:
         if crosshair:
-            msp.add_line((cx - ring_r, cy), (cx + ring_r, cy), dxfattribs={"layer": "ETCH_LINE"})
-            msp.add_line((cx, cy - ring_r), (cx, cy + ring_r), dxfattribs={"layer": "ETCH_LINE"})
+            msp.add_line((cx - ring_r, cy), (cx + ring_r, cy), dxfattribs=attr("ETCH_LINE"))
+            msp.add_line((cx, cy - ring_r), (cx, cy + ring_r), dxfattribs=attr("ETCH_LINE"))
         else:
-            msp.add_circle((cx, cy), ring_r, dxfattribs={"layer": "ETCH_LINE"})
+            msp.add_circle((cx, cy), ring_r, dxfattribs=attr("ETCH_LINE"))
 
     for d in dots:
         _add_marker(d["x"], d["y"])
@@ -343,20 +415,20 @@ def _write_dxf(
     msp.add_line(
         (feats["scale_pts"][0][0] + ring_r, feats["scale_y"]),
         (feats["scale_pts"][1][0] - ring_r, feats["scale_y"]),
-        dxfattribs={"layer": "ETCH_LINE"},
+        dxfattribs=attr("ETCH_LINE"),
     )
 
     # 3 corner crosshair fiducials
     fid_half = 0.5 * float(pl["fiducials"]["size_mm"])
     for _, (fx, fy) in feats["fiducials"]:
-        msp.add_line((fx - fid_half, fy), (fx + fid_half, fy), dxfattribs={"layer": "ETCH_LINE"})
-        msp.add_line((fx, fy - fid_half), (fx, fy + fid_half), dxfattribs={"layer": "ETCH_LINE"})
+        msp.add_line((fx - fid_half, fy), (fx + fid_half, fy), dxfattribs=attr("ETCH_LINE"))
+        msp.add_line((fx, fy - fid_half), (fx, fy + fid_half), dxfattribs=attr("ETCH_LINE"))
         if not crosshair:
-            msp.add_circle((fx, fy), fid_half, dxfattribs={"layer": "ETCH_LINE"})
+            msp.add_circle((fx, fy), fid_half, dxfattribs=attr("ETCH_LINE"))
 
     # Visual base footprint (exact Base_Base nominal outline)
     base_nom = base_contour_points(cfg, offset_mm=0.0)
-    msp.add_lwpolyline([tuple(p) for p in base_nom], close=True, dxfattribs={"layer": "ETCH_LINE"})
+    msp.add_lwpolyline([tuple(p) for p in base_nom], close=True, dxfattribs=attr("ETCH_LINE"))
 
     # World-frame X/Y arrows at legend_xy_mm + J1 marker pointing to (42.5, 0)
     wf = pl["world_frame_arrow"]
@@ -367,42 +439,39 @@ def _write_dxf(
     wth = float(wf["text_height_mm"])
 
     # +X arrow
-    msp.add_line((lx, ly), (lx + L, ly), dxfattribs={"layer": "ETCH_LINE"})
-    msp.add_lwpolyline([(lx + L - hl, ly + hw), (lx + L, ly), (lx + L - hl, ly - hw)], dxfattribs={"layer": "ETCH_LINE"})
-    tx = msp.add_text("X+", height=wth, dxfattribs={"layer": "ETCH_FILL"})
-    tx.set_placement((lx + L + 2.5, ly), align=TextEntityAlignment.MIDDLE_LEFT)
+    msp.add_line((lx, ly), (lx + L, ly), dxfattribs=attr("ETCH_LINE"))
+    msp.add_lwpolyline([(lx + L - hl, ly + hw), (lx + L, ly), (lx + L - hl, ly - hw)], dxfattribs=attr("ETCH_LINE"))
+    emit_text("X+", (lx + L + 2.5, ly), wth, TextEntityAlignment.MIDDLE_LEFT)
 
     # +Y arrow
-    msp.add_line((lx, ly), (lx, ly + L), dxfattribs={"layer": "ETCH_LINE"})
-    msp.add_lwpolyline([(lx - hw, ly + L - hl), (lx, ly + L), (lx + hw, ly + L - hl)], dxfattribs={"layer": "ETCH_LINE"})
-    ty = msp.add_text("Y+", height=wth, dxfattribs={"layer": "ETCH_FILL"})
-    ty.set_placement((lx, ly + L + 2.5), align=TextEntityAlignment.BOTTOM_CENTER)
+    msp.add_line((lx, ly), (lx, ly + L), dxfattribs=attr("ETCH_LINE"))
+    msp.add_lwpolyline([(lx - hw, ly + L - hl), (lx, ly + L), (lx + hw, ly + L - hl)], dxfattribs=attr("ETCH_LINE"))
+    emit_text("Y+", (lx, ly + L + 2.5), wth, TextEntityAlignment.BOTTOM_CENTER)
 
     j1x, j1y = [float(v) for v in wf["origin_mm"]]
     # J1 callout near right edge of cutout (pointing toward J1 inside cutout)
     j1_note_x = float(cfg["robot"]["base_footprint"]["x_max_mm"]) + float(pl["base_cutout_clearance_mm"]) + 4.0
-    msp.add_line((j1x, j1y), (j1_note_x, j1y), dxfattribs={"layer": "ETCH_LINE"})
-    tj1 = msp.add_text(f"J1 ({j1x:.1f},{j1y:.1f})", height=wth, dxfattribs={"layer": "ETCH_FILL"})
-    tj1.set_placement((j1_note_x + 1.5, j1y), align=TextEntityAlignment.MIDDLE_LEFT)
+    msp.add_line((j1x, j1y), (j1_note_x, j1y), dxfattribs=attr("ETCH_LINE"))
+    emit_text(f"J1 ({j1x:.1f},{j1y:.1f})", (j1_note_x + 1.5, j1y), wth, TextEntityAlignment.MIDDLE_LEFT)
 
     # Origin callout near BL fiducial
-    orig_t = msp.add_text(
+    emit_text(
         f"WORLD FRAME [mm]  PLATE BL=({plate_bounds['xmin']:.2f},{plate_bounds['ymin']:.2f})",
-        height=wth,
-        dxfattribs={"layer": "ETCH_FILL"},
+        (lx, ly - 8.0),
+        wth,
+        TextEntityAlignment.TOP_LEFT,
     )
-    orig_t.set_placement((lx, ly - 8.0), align=TextEntityAlignment.TOP_LEFT)
 
     # Optional 3x3 vial rack outline
     vr = pl["vial_rack"]
     if vr.get("enabled", True):
         vr_r = 0.5 * float(vr["vial_diameter_mm"])
         for vx, vy in feats["vials"]:
-            msp.add_circle((vx, vy), vr_r, dxfattribs={"layer": "ETCH_LINE"})
+            msp.add_circle((vx, vy), vr_r, dxfattribs=attr("ETCH_LINE"))
         rcx, rcy = [float(v) for v in vr["center_xy_mm"]]
         half_span = float(vr["pitch_mm"]) + vr_r + float(vr["outline_margin_mm"])
         rack_rect = rounded_rect_points(rcx - half_span, rcx + half_span, rcy - half_span, rcy + half_span, 3.0)
-        msp.add_lwpolyline([tuple(p) for p in rack_rect], close=True, dxfattribs={"layer": "ETCH_LINE"})
+        msp.add_lwpolyline([tuple(p) for p in rack_rect], close=True, dxfattribs=attr("ETCH_LINE"))
 
     doc.saveas(str(out_path))
 

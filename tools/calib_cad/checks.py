@@ -8,6 +8,7 @@ import csv
 import math
 from pathlib import Path
 from typing import List, Tuple
+import ezdxf
 import numpy as np
 
 from kinematics import (
@@ -187,6 +188,56 @@ def run_all_checks(cfg: dict, plate_res: dict, ptr_res: dict, out_dir: Path) -> 
             f"[PASS] Pointer J3 coaxial offset = {boff:.6f} mm; tipZ(Z=0) = +{tk['tip_z_home_mm']:.3f} mm; "
             f"plate contact at Z_joint = {tk['z_joint_contact_mm']:.3f} mm (margin {tk['z_contact_margin_mm']:.2f} mm above Z_min={tk['z_lower_limit_mm']:.1f})."
         )
+
+    # 8. RDWorks DXF compatibility verification
+    dxf_path = out_dir / "plate.dxf"
+    laser_cfg = cfg["laser"]
+    doc = ezdxf.readfile(str(dxf_path))
+    msp = doc.modelspace()
+    ents = list(msp)
+    types = {}
+    colors = set()
+    for e in ents:
+        t = e.dxftype()
+        types[t] = types.get(t, 0) + 1
+        colors.add(e.dxf.color)
+
+    ver_map = {
+        "R12": "AC1009", "R2000": "AC1015", "R2004": "AC1018",
+        "R2007": "AC1021", "R2010": "AC1024", "R2013": "AC1027", "R2018": "AC1032",
+    }
+    ver_key = str(laser_cfg.get("dxf_version", "R2000"))
+    expected_ver = ver_map.get(ver_key, ver_key)
+    assert doc.dxfversion == expected_ver, f"DXF version {doc.dxfversion} != {expected_ver}"
+    assert doc.header.get("$INSUNITS") == 4, f"DXF $INSUNITS={doc.header.get('$INSUNITS')} != 4 (mm)"
+    extmin = doc.header.get("$EXTMIN")
+    extmax = doc.header.get("$EXTMAX")
+    assert extmin is not None and extmax is not None and abs(extmin[0]) < 1e6 and abs(extmax[0]) < 1e6, (
+        f"Invalid DXF extents: $EXTMIN={extmin}, $EXTMAX={extmax}"
+    )
+    assert types.get("SPLINE", 0) == 0 and types.get("ELLIPSE", 0) == 0, f"Unsupported DXF types for RDWorks: {types}"
+    if bool(laser_cfg.get("text_as_polylines", True)):
+        assert types.get("TEXT", 0) == 0 and types.get("MTEXT", 0) == 0, f"Expected 0 TEXT/MTEXT entities, got {types}"
+    if not bool(laser_cfg.get("include_hatch", False)):
+        assert types.get("HATCH", 0) == 0, f"Expected 0 HATCH entities, got {types}"
+    expected_acis = {int(v["aci"]) for v in laser_cfg["layers"].values()}
+    if bool(laser_cfg.get("explicit_entity_colors", True)):
+        assert colors.issubset(expected_acis) and 256 not in colors, f"Unexpected ACI colors {colors} (expected subset of {expected_acis})"
+
+    cut_xs, cut_ys = [], []
+    for e in ents:
+        if e.dxf.layer == "CUT" and e.dxftype() == "LWPOLYLINE":
+            for px, py in e.get_points("xy"):
+                cut_xs.append(px)
+                cut_ys.append(py)
+    dxf_w = max(cut_xs) - min(cut_xs)
+    dxf_h = max(cut_ys) - min(cut_ys)
+    bed_w, bed_h = float(laser_cfg["bed_w_mm"]), float(laser_cfg["bed_h_mm"])
+    assert dxf_w <= bed_w + 1e-3 and dxf_h <= bed_h + 1e-3, f"DXF CUT bbox {dxf_w:.2f}x{dxf_h:.2f} exceeds bed {bed_w}x{bed_h}"
+    report.append(
+        f"[PASS] RDWorks DXF ({doc.dxfversion}, mm): {len(ents)} entities {types}, "
+        f"ACI={sorted(colors)}, CUT={dxf_w:.2f}x{dxf_h:.2f} mm <= {bed_w:.0f}x{bed_h:.0f} mm."
+    )
 
     if plate_res["kerf_is_todo"]:
         report.append("[TODO] laser.kerf_mm is TODO (0.0 mm used for CUT paths).")

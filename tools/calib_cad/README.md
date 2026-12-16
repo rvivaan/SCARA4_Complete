@@ -51,10 +51,12 @@ From SolidWorks XML/STEP geometry + [`config.yaml`](config.yaml) (`pointer.clamp
 - **Coordinate System:** DXF geometry uses the exact **SolidWorks World coordinate system (mm)**. The plate bottom-left corner (`xmin, ymin`) is etched onto the bottom-left legend on the plate.
 - **Mounting:** The acrylic sheet drops around the `Base_Base` (`215 × 140 mm` rounded-right footprint + `2.0 mm` radial cutout clearance) while the robot stays bolted to the tabletop, and locates on two `Ø4.0 mm` dowel pins (`[-135, -70]` and `[140, -70] mm`).
 - **Material:** 5 mm **Cast Acrylic** (paper/plastic masking left on during engraving/cutting for crisp edges).
-- **Laser Settings to Fill In:**
-  - `CUT` (`Red #FF0000`): Vector cut (5 mm cast acrylic speed/power/passes — **TODO**)
-  - `ETCH_FILL` (`Black #000000`): Raster fill (dots `Ø1.5 mm`, IDs `T001..T150`, `V001..V050`, `SCALE 250.000`)
-  - `ETCH_LINE` (`Blue #0000FF`): Low-power vector mark (`Ø3.0 mm` rings, fiducials, base outline, arrows, 3×3 rack)
+- **Laser Software & DXF Format (RDWorks-ready):**
+  - `plate.dxf` uses **DXF `R2000` (`AC1015`)**, millimeter units (`$INSUNITS = 4`), explicit `$EXTMIN`/`$EXTMAX`, explicit ACI entity colors (`1`, `5`, `7`), **`0` `HATCH` entities**, and **`0` `TEXT`/`MTEXT` entities** (all 200 point IDs `T001..T150`, `V001..V050` and plate legends are converted to closed vector `LWPOLYLINE` glyph outlines so RDWorks never drops or shifts text).
+  - Recommended RDWorks layer modes (in execution order):
+    1. `ETCH_FILL` (`Black ACI 7`, `#000000`) -> **Scan** mode (fills `Ø1.5 mm` dots, `T001..V050` point IDs, `SCALE 250.000`, and legend text).
+    2. `ETCH_LINE` (`Blue ACI 5`, `#0000FF`) -> **Cut** mode at low mark power (vector `Ø3.0 mm` rings, fiducials, base outline, arrows).
+    3. `CUT` (`Red ACI 1`, `#FF0000`) -> **Cut** mode at through-cut power/speed for 5 mm cast acrylic — **cut LAST** (`738.90 × 598.00 mm` outer contour, base cutout, `Ø4.0 mm` dowel holes; cut speed/power/kerf **TODO**).
 
 ---
 
@@ -77,7 +79,7 @@ From SolidWorks XML/STEP geometry + [`config.yaml`](config.yaml) (`pointer.clamp
 Before cutting / final calibration, confirm and replace these `TODO` / provisional entries in [`config.yaml`](config.yaml):
 
 1. `laser.bed_w_mm` & `laser.bed_h_mm`: Set to `900.0 × 600.0 mm` (plate trimmed to `738.90 × 598.00 mm` to fit).
-2. `laser.software`: Fill in laser CAM software name (e.g., LightBurn / RDWorks / Epilog) and verify layer colors.
+2. `laser.software`: Set to `"RDWorks"` (`dxf_version: "R2000"`, `text_as_polylines: true`, `include_hatch: false`, `explicit_entity_colors: true`). Verify Scan (`ETCH_FILL`) / Cut (`ETCH_LINE`, `CUT`) power & speed in RDWorks before cutting.
 3. `laser.kerf_mm`: Measure actual 5 mm acrylic cut kerf (`~0.15–0.25 mm`) if not already compensated in your laser software (`0.0 mm` currently applied).
 4. `plate.dowel_pins.diameter_mm`: Confirm `4.0 mm` locating dowel pin diameter (and adjust `positions_world_mm` if your tabletop jig uses specific coordinates).
 5. `pointer.vbit.overall_length_mm` & `shank_d_mm`: Confirm CNC V-bit length (`38.0 mm`) and shank diameter (`2.700 mm +0.000/-0.020 mm`) with calipers after turning.

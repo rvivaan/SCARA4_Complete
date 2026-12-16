@@ -40,8 +40,12 @@ laser:
   thickness_mm: 5.0                     # Confirmed 5 mm cast acrylic
   bed_w_mm: 900.0                       # Laser bed width (mm)
   bed_h_mm: 600.0                       # Laser bed height (mm)
-  software: TODO                        # e.g., LightBurn / RDWorks / Epilog
+  software: "RDWorks"                   # Target laser CAM software (Ruida RDLaserWorks)
   kerf_mm: TODO                         # Total laser cut kerf width (mm); 0.0 used until filled in
+  dxf_version: "R2000"                  # AC1015 for maximum RDWorks compatibility
+  text_as_polylines: true               # Convert TEXT to closed vector LWPOLYLINE outlines
+  include_hatch: false                  # Omit HATCH (RDWorks Scan fills closed circles/loops directly)
+  explicit_entity_colors: true          # Write explicit ACI color on each entity (1=Red, 7=Black, 5=Blue)
   layers:
     CUT:
       aci: 1

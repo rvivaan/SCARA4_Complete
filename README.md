@@ -130,5 +130,5 @@ Real-robot calibration uses a `5 mm` cast acrylic plate (`738.90 x 598.00 mm` to
 | MATLAB calibration, plate sims, consistency, syntax smoke tests | Verified | `setup_paths; run_all_tests`, `s4_sim_calib_plate`, and `SCARA4_calib_capture_sim` all pass in R2025b |
 | Simscape Multibody full runs | Partially verified | `SCARA4_static_torque.m` ran on `SCARA4.xml`; `SCARA4_friction_margins_v2` / `SCARA4_ControlGUI` not re-run after restructure |
 | `firmware/src/hal_max32690.c` | Not compiled | Needs Analog Devices MSDK / CodeFusion Studio; pin map marked **ASSUMED** (except J1 `P0.7`/`P0.8`) |
-| Real-robot hardware calibration & open CAD/laser TODOs | Not done | Laser `software`/`kerf_mm` (`bed_w_mm`/`bed_h_mm` set to `900x600`), `4.0 mm` dowel pins, V-bit caliper check, `camera_mount`, `QLIM`, and `s4_capture_config.m` TODOs remain open |
+| Real-robot hardware calibration & open CAD/laser TODOs | Not done | Laser `kerf_mm` (`software = "RDWorks"`, `bed_w_mm`/`bed_h_mm = 900x600`), `4.0 mm` dowel pins, V-bit caliper check, `camera_mount`, `QLIM`, and `s4_capture_config.m` TODOs remain open |
 | Legacy context / CAD guide / control-stack PDF | Not present | Were not in repo; see `AUDIT.md` |
