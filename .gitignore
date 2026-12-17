@@ -53,3 +53,7 @@ firmware/host_test/s4_host_test.exe
 venv/
 __pycache__/
 *.pyc
+
+# MSDK / CodeFusion Studio build outputs for bring-up projects
+firmware/bringup/*/m4/build/
+firmware/bringup/*/m4/flash.log

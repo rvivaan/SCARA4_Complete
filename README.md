@@ -41,6 +41,7 @@ SCARA4_Complete/
 │   └── control/                 Pure-MATLAB firmware-equivalent control & capture sequence simulations
 ├── calibration/                 POE / POE-P / POE-GMM calibration, plate sim, dispensing demo, firmware header export
 ├── firmware/                    MAX32690 C firmware, HAL, TMC2209/MT6701 drivers, and gcc host_test suite
+│   └── bringup/test_motor/      3-axis open-loop bench firmware (CodeFusion Studio project; tested pin map)
 ├── tools/
 │   ├── calib_cad/               Python/CadQuery generator producing cad/calibration_fixtures/ from config.yaml
 │   └── capture/                 Serial interface, keyboard V-bit jog logger, and webcam dot capture
@@ -76,6 +77,7 @@ Which script answers which question:
 | Simulated POE-P-GMM calibration + dispensing demo | `calibration/run_all.m` |
 | Regenerate calibration plate & pointer CAD | `cd tools/calib_cad && .\.venv\Scripts\python.exe make_calib_cad.py` (`export_sw_parts.py` for 3D STEPs) |
 | Firmware build, wiring & bring-up | [`firmware/README_FIRMWARE.md`](firmware/README_FIRMWARE.md) |
+| Open-loop bench firmware, encoder/FOC plan | [`docs/test_motor_analysis.md`](docs/test_motor_analysis.md) |
 
 ## 5. Conventions
 

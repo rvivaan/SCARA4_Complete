@@ -47,3 +47,6 @@ There is no stop command, per the project rule.
 4. **Home:** `HOME`, then `LOOP CLOSED`, with gains at half (`GAIN`). Raise them while watching
    `STATUS` (lead, slips).
 5. **Calibrate:** collect the calibration data (see the main README), export, and flash again.
+
+## Bring-up project
+`bringup/test_motor/` is the 3-axis open-loop bench program with the tested pin map and TMC2209 addresses (J1 = 2, Z = 1, J2 = 0). It differs from the defaults above; see `docs/test_motor_analysis.md`.

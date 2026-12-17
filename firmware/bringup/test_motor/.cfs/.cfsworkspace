@@ -1,0 +1,12 @@
+{
+  "Soc": "MAX32690",
+  "Package": "TQFN",
+  "WorkspacePluginId": "com.analog.singlecore.msdk.helloworld",
+  "WorkspacePluginVersion": "1.2.0",
+  "WorkspaceName": "test_motor",
+  "Location": "c:\\Users\\rviva\\Desktop\\Anvesha\\Control_code",
+  "Board": "EvKit_V1",
+  "Projects": [],
+  "DataModelVersion": "1.3.893",
+  "DataModelSchemaVersion": "1.5.0"
+}

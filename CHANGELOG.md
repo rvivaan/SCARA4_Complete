@@ -63,3 +63,15 @@
 - Adjusted CNC V-bit shank OD to `2.700 mm (+0.000/-0.020 mm)` and FDM PETG pointer bore to `3.000 mm` (`+0.300 mm` CAD clearance, `1.8 mm` knockout hole) in `tools/calib_cad/` and regenerated `cad/calibration_fixtures/`.
 - Set `laser.bed_w_mm = 900.0`, `laser.bed_h_mm = 600.0`, and `plate.max_height_mm = 598.0` in `tools/calib_cad/config.yaml` + `kinematics.py`; regenerated `plate.dxf`, `plate.svg`, `points.csv`, and 3D STEPs at `738.90 x 598.00 mm` to fit the `900 x 600 mm` bed.
 - Configured `plate.dxf` for **RDWorks** compatibility (`laser.software = "RDWorks"`, `dxf_version = "R2000"`/`AC1015`, `$INSUNITS = 4`, explicit `$EXTMIN`/`$EXTMAX`, `text_as_polylines = true`, `include_hatch = false`, `explicit_entity_colors = true`) in `tools/calib_cad/config.yaml`, `plate_gen.py`, and `checks.py`, and regenerated `cad/calibration_fixtures/plate.dxf`.
+
+## 2026-12-17 - test_motor bring-up project
+
+### Moved
+- `test_motor/` (untracked CodeFusion Studio project) -> `firmware/bringup/test_motor/` (no source edits).
+
+### Added
+- `firmware/bringup/test_motor/README.md`, `docs/test_motor_analysis.md` (open-loop analysis, differences to `firmware/`, encoder and FOC plan).
+
+### Edited
+- `.gitignore`: ignore `firmware/bringup/*/m4/build/` and `flash.log`.
+- `README.md`: repo map and doc table.
