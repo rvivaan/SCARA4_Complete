@@ -13,7 +13,7 @@
 
 ## 2. Requirements
 
-- **Full simulation & Simscape Multibody:** MATLAB (**TODO: confirm release**), Simulink, Simscape, Simscape Multibody
+- **Full simulation & Simscape Multibody:** MATLAB **R2025b**, Simulink, Simscape, Simscape Multibody
 - **Calibration (`calibration/`) & pure-MATLAB control (`sim/control/`):** base MATLAB only (no toolboxes required)
 - **Camera capture (`tools/capture/s4_camera_capture.m`):** MATLAB Support Package for USB Webcams (`regionprops` from Image Processing Toolbox optional; plain centroid fallback included)
 - **Calibration plate / pointer CAD generator (`tools/calib_cad/`):** Python `3.12` with `tools/calib_cad/requirements.txt` (`pyyaml==6.0.4`, `numpy==2.5.5`, `matplotlib==3.11.2`, `ezdxf==1.4.5`, `cadquery==2.8.0`)
