@@ -75,3 +75,12 @@
 ### Edited
 - `.gitignore`: ignore `firmware/bringup/*/m4/build/` and `flash.log`.
 - `README.md`: repo map and doc table.
+
+## 2026-12-19 - FOC loop Simulink model
+
+### Added
+- `sim/control/SCARA4_foc_loop.slx`, `SCARA4_foc_build_model.m`, `scara4_foc_params.m`, `SCARA4_foc_sim.m`: single-axis FOC (position / speed / d-q current) loop on a two-phase stepper + drivetrain model, parameters from `scara4_ctrl_params.m`.
+- `docs/foc_simulink_model.md`: usage, structure, results, limitations.
+
+### Edited
+- `README.md`: script table and requirements.

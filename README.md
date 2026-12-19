@@ -7,14 +7,14 @@
 | Component | Specification |
 |---|---|
 | MCU | MAX32690 EV kit |
-| Stepper drivers | 4x TMC2209 on one shared UART bus (addresses `0`–`3` = `J1`, `Z`, `J2`, `J3`); syringe pump driver on `STEP`/`DIR` only (no UART) |
+| Stepper drivers | 4x TMC2209 on one shared UART bus (addresses `0`â€“`3` = `J1`, `Z`, `J2`, `J3`); syringe pump driver on `STEP`/`DIR` only (no UART) |
 | Motors | 17HS4401 NEMA17 on `J1`, `Z`, `J2`; pancake NEMA17 on `J3` (**ASSUMED** electrical/detent specs) |
 | Encoders | MT6701 14-bit magnetic encoders (SSI) on the motor shafts |
 
 ## 2. Requirements
 
 - **Full simulation & Simscape Multibody:** MATLAB **R2025b**, Simulink, Simscape, Simscape Multibody
-- **Calibration (`calibration/`) & pure-MATLAB control (`sim/control/`):** base MATLAB only (no toolboxes required)
+- **Calibration (`calibration/`) & pure-MATLAB control (`sim/control/`):** base MATLAB only (no toolboxes required); the FOC model `SCARA4_foc_loop.slx` needs Simulink
 - **Camera capture (`tools/capture/s4_camera_capture.m`):** MATLAB Support Package for USB Webcams (`regionprops` from Image Processing Toolbox optional; plain centroid fallback included)
 - **Calibration plate / pointer CAD generator (`tools/calib_cad/`):** Python `3.12` with `tools/calib_cad/requirements.txt` (`pyyaml==6.0.4`, `numpy==2.5.5`, `matplotlib==3.11.2`, `ezdxf==1.4.5`, `cadquery==2.8.0`)
 - **Firmware host test (`firmware/host_test/`):** `gcc` (`make -f Makefile.host`)
@@ -24,34 +24,34 @@
 
 ```
 SCARA4_Complete/
-├── README.md                    This file
-├── AUDIT.md                     Full file audit, helper inventory, and parameter comparison
-├── CHANGELOG.md                 Summary of moves, archives, deletions, and additions
-├── scara4_paths.m               Central path resolver (XML, STEP dirs, data/results, firmware/include)
-├── setup_paths.m                Adds active MATLAB folders and calls calibration/s4_setup
-├── cad/
-│   ├── simscape_export/         Protected SolidWorks Simscape Multibody XML export + 50 STEP parts + DataFile
-│   ├── solidworks/              Placeholder for native SolidWorks files (*.SLDPRT/*.SLDASM/*.SLDDRW)
-│   ├── stl/                     Placeholder for STL meshes
-│   └── calibration_fixtures/    Laser-cut plate (DXF/SVG), pointer holder (STL/STEP), V-bit STEP, points.csv, tip_params.csv, sw_views/
-├── sim/
-│   ├── simscape/                CAD-driven Simscape Multibody torque, friction-margin, and static-torque scripts
-│   │   ├── lib/                 Shared Simscape joint-mapping, rigging, geometry, and trajectory helpers
-│   │   └── control_gui/         Interactive closed- vs open-loop Simscape Multibody GUI + system block
-│   └── control/                 Pure-MATLAB firmware-equivalent control & capture sequence simulations
-├── calibration/                 POE / POE-P / POE-GMM calibration, plate sim, dispensing demo, firmware header export
-├── firmware/                    MAX32690 C firmware, HAL, TMC2209/MT6701 drivers, and gcc host_test suite
-│   └── bringup/test_motor/      3-axis open-loop bench firmware (CodeFusion Studio project; tested pin map)
-├── tools/
-│   ├── calib_cad/               Python/CadQuery generator producing cad/calibration_fixtures/ from config.yaml
-│   └── capture/                 Serial interface, keyboard V-bit jog logger, and webcam dot capture
-├── data/
-│   ├── measurements/            CSV templates (3-marker and single-point) and column specification
-│   └── results/                 Git-ignored output directory for generated .slx, .mat, .csv, .png, .mp4
-├── tests/                       Master test runner (run_all_tests.m)
-├── docs/                        Calibration procedure, wiring map, and friction-margin results figure
-├── archive/                     Superseded 28 Nov scripts (01-04, common, run_all) and AVI recordings
-└── .github/workflows/           CI workflow building and running firmware/host_test on push
+â”œâ”€â”€ README.md                    This file
+â”œâ”€â”€ AUDIT.md                     Full file audit, helper inventory, and parameter comparison
+â”œâ”€â”€ CHANGELOG.md                 Summary of moves, archives, deletions, and additions
+â”œâ”€â”€ scara4_paths.m               Central path resolver (XML, STEP dirs, data/results, firmware/include)
+â”œâ”€â”€ setup_paths.m                Adds active MATLAB folders and calls calibration/s4_setup
+â”œâ”€â”€ cad/
+â”‚   â”œâ”€â”€ simscape_export/         Protected SolidWorks Simscape Multibody XML export + 50 STEP parts + DataFile
+â”‚   â”œâ”€â”€ solidworks/              Placeholder for native SolidWorks files (*.SLDPRT/*.SLDASM/*.SLDDRW)
+â”‚   â”œâ”€â”€ stl/                     Placeholder for STL meshes
+â”‚   â””â”€â”€ calibration_fixtures/    Laser-cut plate (DXF/SVG), pointer holder (STL/STEP), V-bit STEP, points.csv, tip_params.csv, sw_views/
+â”œâ”€â”€ sim/
+â”‚   â”œâ”€â”€ simscape/                CAD-driven Simscape Multibody torque, friction-margin, and static-torque scripts
+â”‚   â”‚   â”œâ”€â”€ lib/                 Shared Simscape joint-mapping, rigging, geometry, and trajectory helpers
+â”‚   â”‚   â””â”€â”€ control_gui/         Interactive closed- vs open-loop Simscape Multibody GUI + system block
+â”‚   â””â”€â”€ control/                 Pure-MATLAB firmware-equivalent control & capture sequence simulations
+â”œâ”€â”€ calibration/                 POE / POE-P / POE-GMM calibration, plate sim, dispensing demo, firmware header export
+â”œâ”€â”€ firmware/                    MAX32690 C firmware, HAL, TMC2209/MT6701 drivers, and gcc host_test suite
+â”‚   â””â”€â”€ bringup/test_motor/      3-axis open-loop bench firmware (CodeFusion Studio project; tested pin map)
+â”œâ”€â”€ tools/
+â”‚   â”œâ”€â”€ calib_cad/               Python/CadQuery generator producing cad/calibration_fixtures/ from config.yaml
+â”‚   â””â”€â”€ capture/                 Serial interface, keyboard V-bit jog logger, and webcam dot capture
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ measurements/            CSV templates (3-marker and single-point) and column specification
+â”‚   â””â”€â”€ results/                 Git-ignored output directory for generated .slx, .mat, .csv, .png, .mp4
+â”œâ”€â”€ tests/                       Master test runner (run_all_tests.m)
+â”œâ”€â”€ docs/                        Calibration procedure, wiring map, and friction-margin results figure
+â”œâ”€â”€ archive/                     Superseded 28 Nov scripts (01-04, common, run_all) and AVI recordings
+â””â”€â”€ .github/workflows/           CI workflow building and running firmware/host_test on push
 ```
 
 ## 4. Quick start
@@ -72,6 +72,7 @@ Which script answers which question:
 | Basic CAD gravity + inertia torque check | `sim/simscape/SCARA4_cad_torque.m` |
 | Fast control gain tuning (pure MATLAB) | `sim/control/SCARA4_control_sim.m` |
 | Closed-loop capture sequence sim on calibration plate | `sim/control/SCARA4_calib_capture_sim.m` |
+| FOC (field-oriented) single-axis loop in Simulink (`AXIS = 1..4; SCARA4_foc_sim`) | `sim/control/SCARA4_foc_sim.m` + `SCARA4_foc_loop.slx` (see [docs/foc_simulink_model.md](docs/foc_simulink_model.md)) |
 | Closed- vs open-loop control on the 3D CAD model | `sim/simscape/control_gui/SCARA4_ControlGUI.m` |
 | Simulated calibration on the laser plate (`points.csv`) | `calibration/sim/s4_sim_calib_plate.m` |
 | Simulated POE-P-GMM calibration + dispensing demo | `calibration/run_all.m` |
@@ -90,7 +91,7 @@ Which script answers which question:
 ## 6. Key parameters
 
 - **Drive ratios (`[J1 Z J2 J3]`):** `20 / (2*pi/lead) / 16 / 4.5`
-- **Z leadscrew:** T8, 2 mm pitch x 4 starts = 8 mm lead, copper nut, efficiency `0.53–0.75` (**ASSUMED**); **NOT self-locking** — keep drivers enabled or Z will drop.
+- **Z leadscrew:** T8, 2 mm pitch x 4 starts = 8 mm lead, copper nut, efficiency `0.53â€“0.75` (**ASSUMED**); **NOT self-locking** â€” keep drivers enabled or Z will drop.
 - **Mass / inertia:** Z moving mass `1.842 kg`; J1 worst-case inertia `~0.10 kg*m^2`.
 - **17HS4401 (`J1`, `Z`, `J2`):** `0.40 N*m` holding torque at `1.7 A`, `1.5 ohm`, `2.8 mH`, rotor `54 g*cm^2`, detent `22 mN*m`. At `IRUN = 1.0 A`, available torque is `235 mN*m`.
 - **Controller:** `KP = [20 60 40 80]` `1/s`, `KI = KP^2/4 = [100 900 400 1600]` `1/s^2`; `1 kHz` control loop, `40 kHz` step generator ISR (`25 kHz` max STEP rate).
@@ -111,7 +112,7 @@ All axes pass the `2.0x` target across Low / Typical / High assumed friction cas
 ![Friction margins](docs/SCARA4_friction_margins.png)
 
 ### Kinematic calibration (simulated)
-- **3-marker (`calibration/run_all.m`):** nominal `~1.8 mm` -> POE-P `~0.19 mm` -> POE-P-GMM `~0.1 mm` (`0.08–0.12 mm` at 150 poses).
+- **3-marker (`calibration/run_all.m`):** nominal `~1.8 mm` -> POE-P `~0.19 mm` -> POE-P-GMM `~0.1 mm` (`0.08â€“0.12 mm` at 150 poses).
 - **Laser plate single-point (`s4_sim_calib_plate.m`, 150 train / 50 test dots @ `Z = -70.967 mm`):**
   - Same-direction approach: nominal `2.077 mm` -> POE-P `0.076 mm` -> POE-P-GMM `0.056 mm` (max `0.109 mm`).
   - Random-direction approach: backlash degrades POE-P-GMM to `0.409 mm` (max `0.750 mm`).
@@ -120,7 +121,7 @@ All axes pass the `2.0x` target across Low / Typical / High assumed friction cas
 
 ## 8. Calibration on the real robot
 
-Real-robot calibration uses a `5 mm` cast acrylic plate (`738.90 x 598.00 mm` to fit the `900 x 600 mm` laser bed, `150` train `T001..T150` + `50` test `V001..V050` dots in `cad/calibration_fixtures/points.csv`) and a 3D-printed PETG coaxial holder (`Ø3.000 mm` bore, `pointer.stl`) + CNC-turned V-bit pointer (`Ø2.700 mm +0/-0.02` shank, `30 deg`, `0.1 mm` tip, `vbit.step`). CAD-measured Z heights (`cad/calibration_fixtures/tip_params.csv`): J3 coupler bottom `+100.967 mm`, pointer protrusion `60.0 mm`, `R.tipZ = +40.967 mm` (replaces the older `0.120 m` ASSUMED value in `s4_params.m` during plate calibration), plate top `-30.000 mm`, contact `Z_joint = -70.967 mm`. Every point is approached from the **same direction** (`2 mm` Z pre-offset) before recording `POSE`, and fitted with `s4_calibrate_single_point.m` (camera variant planned later). See [`docs/calibration_procedure.md`](docs/calibration_procedure.md).
+Real-robot calibration uses a `5 mm` cast acrylic plate (`738.90 x 598.00 mm` to fit the `900 x 600 mm` laser bed, `150` train `T001..T150` + `50` test `V001..V050` dots in `cad/calibration_fixtures/points.csv`) and a 3D-printed PETG coaxial holder (`Ã˜3.000 mm` bore, `pointer.stl`) + CNC-turned V-bit pointer (`Ã˜2.700 mm +0/-0.02` shank, `30 deg`, `0.1 mm` tip, `vbit.step`). CAD-measured Z heights (`cad/calibration_fixtures/tip_params.csv`): J3 coupler bottom `+100.967 mm`, pointer protrusion `60.0 mm`, `R.tipZ = +40.967 mm` (replaces the older `0.120 m` ASSUMED value in `s4_params.m` during plate calibration), plate top `-30.000 mm`, contact `Z_joint = -70.967 mm`. Every point is approached from the **same direction** (`2 mm` Z pre-offset) before recording `POSE`, and fitted with `s4_calibrate_single_point.m` (camera variant planned later). See [`docs/calibration_procedure.md`](docs/calibration_procedure.md).
 
 ## 9. Verification status
 
